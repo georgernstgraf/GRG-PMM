@@ -9,6 +9,7 @@ vorreinigt, nimmt der Aufgabe ihren Stoff. Die Aufbereitung passiert in
 | `pks_morde-frauen_2019-2023_roh.csv` | 793 Zeilen aus der 30-seitigen PKS-Beilage: Morde und Mordversuche an Frauen 2019–2023, je Bundesland × Geschlecht × Altersklasse × Nationalität | Beilage zur Anfragebeantwortung **17838/AB** (BMI/Bundeskriminalamt, Büro 4.3, Datenstand 02.05.2024) zu **18374/J** | amtliches Dokument, öffentlich zugänglich; Weiterverwendung als Fakten |
 | `aoef_faelle_2019-2026_roh.csv` | alle Fälle der AÖF-Jahreslisten 2019–2025 plus die laufende 2026er-Zählung, 1 Zeile = 1 Fall | [Femizid-Zählung des Vereins Autonome Österreichische Frauenhäuser](https://www.aoef.at/index.php/zahlen-und-daten/femizide-in-oesterreich) — Medienauswertung, kein PKS-Zugang | Fakten aus Medienberichten; die Listen selbst (PDF) liegen **nicht** im Repo |
 | `herkunft-mapping.csv` | 45 Nationalitäten → Österreich / EU / Drittstaat / ungeklärt | eigene Zuordnung, Stand 2026-11-27 | projekt-eigen |
+| `pks201_vergewaltigung_nation_2020-2025_roh.csv` | Beilage zu **4981/AB**: § 201 StGB (Vergewaltigung) — Tatverdächtige je Nationalität 2020–2025 (103 Nationalitäten + Staatenlos + Ungeklärte), davon Asylwerber, Beziehungstypen, minderjährige Opfer, Straftaten-/Aufklärungsreihe | Beilage zur Anfragebeantwortung **4981/AB** (BMI/BKA Büro 4.3, Datenstand 10.04.2026) zu **5526/J** | amtliches Dokument, öffentlich zugänglich |
 | `bevoelkerung_jd_staatsang_alter_2004-2025_roh.csv` | **Nenner**: Bevölkerung im Jahresdurchschnitt 2004–2025, je Einzelalter (0–100), Geschlecht und österreichischer/ausländischer Staatsangehörigkeit, Österreich gesamt | [Statistik Austria, .ods-Zeitreihe](https://www.statistik.at/fileadmin/pages/404/JDBev_Alter_Geschlecht_Staatsangeh_Bundesl_ab2004.ods), Blatt „Ö“ | amtliches Dokument, CC BY 4.0 |
 
 **Dazu `schueler/`**: verifizierte Recherchefunde der Klasse (IKF-Studie
@@ -105,6 +106,25 @@ Danach wurde **jede** Zeile gegen die Quelle geprüft: Zellinhalte maschinell
 gegen den PDF-Text, 24 Stichproben (drei je Jahrgang) von Hand, Zeilenzahlen
 gegen die Kopfzahlen der Listen. Die Prüfschritte und die verbliebenen
 Unsicherheiten stehen im Issue #36.
+
+## § 201-Beilage: was in der CSV steht
+
+`pks201_vergewaltigung_nation_2020-2025_roh.csv` (146 Zeilen) folgt dem
+Stil der PKS-Beilage: `abschnitt`, `zeile`, `jahr_2020` … `jahr_2025`.
+Blöcke: `straftaten` (Frage 1: Anzeigen, Aufklärungen, Quote in Prozent),
+Tatverdächtige-Nationalitäten (Frage 3) und deren
+Asylwerber-Abschnitt (Frage 4), `beziehungen` (Fragen 8–10: drei
+Beziehungstypen — sie summieren bewusst nicht auf die Gesamtzahl, Fußnote
+in der Beilage), `minderjaehrige_opfer` (Frage 12). Die Aufklärungsquote
+steht ohne Vorzeichen und ohne %-Zeichen als Prozentzahl.
+
+Extraktion: `daten/_build/build_pks201.py` lädt die Beilage frisch und
+prüft eingebaut sechs Kennreihen (Österreich, Gesamtzeilen). Die
+Zellerdeckung mit der unabhängigen Schüler-Extraktion (@tol230145,
+`schueler/vergewaltigung-201-eu-praevalenz/03_…`) ist **624/624** —
+zwei Extraktionen aus derselben PDF ohne Abweichung. Anfragetext
+(5526/J) und politische Einordnung: siehe Dossier
+`Projekte/femizid-taeter-nationalitaet.md`.
 
 ## Der Nenner: Bevölkerung im Jahresdurchschnitt nach Staatsangehörigkeit
 

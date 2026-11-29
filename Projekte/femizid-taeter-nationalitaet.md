@@ -49,6 +49,64 @@ Balkendiagramme abzulesen.
 § 218), dazu Aufteilungen nach Aufenthaltsstatus (z. B. Asylwerber) für
 2024. Ergänzt die erste Anfrage um das Jahr 2024.
 
+### PA 5526/J (XXVIII. GP, beantwortet 2026-05-29 als 4981/AB)
+
+> **Titel:** „Syrer (19) soll 16-Jährige vergewaltigt haben"
+> **Eingebracht von:** Christian Lausch (FPÖ), Kolleginnen und Kollegen —
+> 30.03.2026, mitgeteilt in der 75. Sitzung (23.04.2026), beantwortet
+> 29.05.2026, einen Tag vor Fristablauf
+> **Beilage-PDF:** <https://www.parlament.gv.at/dokument/XXVIII/AB/4981/imfname_1761167.pdf>
+> (10 Seiten, BMI/BKA Büro 4.3, Datenstand 10.04.2026; Anfragetext:
+> [elektr. Fassung](https://www.parlament.gv.at/dokument/XXVIII/J/5526/fnameorig_1757765.html))
+
+**Der Anlass ist eine Schlagzeile.** Die Anfrage eröffnet wörtlich mit einem
+zitierten Medienbericht („exxpress", 18.03.2026, unter Berufung auf Kronen
+Zeitung): ein mutmaßlicher Fall in Wien, ein festgenommener 19-jähriger Syrer.
+Darauf folgen 12 Fragen — die Beilage antwortet mit Vollerhebungen, nicht mit
+dem Fall:
+
+1. § 201 StGB (Vergewaltigung): Anzeigen 2020–2025, davon Anklagen und
+   Verurteilungen
+2. geschätzte Dunkelziffer bei Sexualdelikten
+3. **Tatverdächtige nach Staatsangehörigkeit 2020–2025** (die Tabelle der
+   Beilage: 103 Nationalitäten + „Staatenlos" + „Ungeklärte", Gesamtzeile
+   867/943/1.019/1.125/1.196/1.147)
+4. davon Aufenthaltsstatus „Asylwerber", je Nationalität
+5.–11. weitere Aufschlüsselungen (Dunkelziffer, Schutzzonen, Ausweisungen u. a.)
+12. minderjährige Opfer nach Altersklasse (275/328/334/386/470/423)
+
+Dazu dieselbe Beilage: Beziehungstypen des Tatverdächtigen
+(Bekanntschaftsverhältnis, familiäre Beziehung, keine Beziehung — Fußnote:
+die Beziehung wird pro Tatverdächtigen gezählt, deshalb summieren die
+Kategorien nicht auf die Gesamtzahl).
+
+**Extraktion:** `unterricht/KM7-02-chi-quadrat-test/beispiele/femizide/daten/
+pks201_vergewaltigung_nation_2020-2025_roh.csv`, gebaut mit
+`daten/_build/build_pks201.py` (Prüfwerte im Skript). Die Zellerdeckung mit
+der unabhängigen Schüler-Extraktion (@tol230145) ist 624/624 — zwei
+Extraktionen aus derselben PDF, keine Abweichung.
+
+**Didaktische Perspektive:** Die Anfrage zeigt die Mechanik von der
+Medienmeldung zur amtlichen Tabelle — und dass die Antwort eine
+Deeskalationsform ist: Auf einen Einzelfall antwortet das Ministerium mit
+einer Jahresreihe, in der die österreichischen Tatverdächtigen die Mehrheit
+bleiben (609 von 1.147 im Jahr 2025). Wer die Titelzeile gegen die Beilage
+hält, hat den ganzen Methodik-Unterricht in einem Dokument.
+
+### Die Anfrage als Instrument (Prozessdaten beider Fälle)
+
+Beide Anfrage-Komplexe stammen aus demselben Parlamentsklub (FPÖ) — das
+Instrument „schriftliche Anfrage" (§§ 52 ff. GO-NR, Antwortfrist zwei Monate)
+wird hier als Datenbestell-Weg benutzt. Die Vorworte sind Teil der
+Kommunikation: 18374/J stellt Gewalt vorab „klar im Kontext zu Migration"
+und klagt „offizielle Daten über Frauenmorde sind veraltet"; 5526/J zitiert
+einen Presseartikel als Tatbestand. Die Beantwortungen geben in beiden
+Fällen die amtlichen Tabellen — und im Fall 18374/AB zusätzlich die
+Feststellung, „Femizid" sei „dem Strafgesetzbuch fremd". Daten, die über
+Anfragen bestellt werden, kommen mit der Interpretationsabsicht des
+Bestellers — und sind trotzdem dieselben Tabellen, die jede Auswertung
+braucht.
+
 ### Bezugsquelle der PKS selbst
 
 - **Polizeiliche Kriminalstatistik (PKS), Bundeskriminalamt:**
