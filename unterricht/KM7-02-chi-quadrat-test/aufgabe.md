@@ -340,3 +340,30 @@ für jede Tabelle bedeutet, die man aus diesen Zahlen baut.
 > keine „Täter" und keine Nationalitäten als Eigenschaft von Menschen. Die
 > Studie, aus der die Vergleichszahlen stammen, warnt ausdrücklich davor,
 > aus der Nationalität eine Risikogruppe zu konstruieren.
+
+**4h) Die Originaldokumente.** Lies in den echten Parlamentsdokumenten nach —
+sie sind öffentlich, und dieses Projekt existiert nur, weil sie es sind:
+
+- **Anfrage [18374/J](https://www.parlament.gv.at/gegenstand/XXVII/J/18374)**
+  (Rosa Ecker, FPÖ, April 2024) und ihre
+  **Beantwortung [17838/AB](https://www.parlament.gv.at/gegenstand/XXVII/AB/17838)**
+  mit der [30-seitigen Beilage](https://www.parlament.gv.at/dokument/XXVII/AB/17838/imfname_1636158.pdf)
+  — unsere PKS-Rohdaten. Finde im Antworttext den Satz, in dem das BMI
+  erklärt, warum es „Femizid" nicht zählt, und zitiere ihn wörtlich.
+- **Anfrage [5526/J](https://www.parlament.gv.at/gegenstand/XXVIII/J/5526)**
+  (Christian Lausch, FPÖ, März 2026, Titel: „Syrer (19) soll 16-Jährige
+  vergewaltigt haben") und ihre
+  **Beantwortung [4981/AB](https://www.parlament.gv.at/gegenstand/XXVIII/AB/4981)**
+  mit der [Beilage](https://www.parlament.gv.at/dokument/XXVIII/AB/4981/imfname_1761167.pdf):
+  Tatverdächtige nach § 201 StGB (Vergewaltigung) je Nationalität,
+  2020–2025. Vergleiche: Wie reagiert der Minister auf eine Einzelfall-
+  Schlagzeile — mit dem Fall oder mit einer Jahresreihe?
+- Die **[AÖF-Zählung](https://www.aoef.at/index.php/zahlen-und-daten/femizide-in-oesterreich)**
+  mit den [Jahreslisten als PDF](https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde-2022_Liste-AOEF.pdf)
+  und der zweiten Zählung „Fälle schwerer Gewalt".
+
+Aufgabe dazu (zwei Sätze je Dokument): Wer fragt — und was will die Frage
+erreichen? Was antwortet das Dokument — Zahlen, oder eine Absage in Zahlen?
+Schließlich: Welche der drei Quellen (PKS-Beilage, § 201-Beilage, AÖF-Liste)
+würdest du für welche Fragestellung einsetzen — und welche Zahl kann
+keine von ihnen liefern?

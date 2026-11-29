@@ -873,6 +873,72 @@ chisq.test(tab)   <span class="cmt"># X-squared = 13.678, df = 2, p-value = 0.00
 </section>
 
 <section>
+  <h2>Die Originaldokumente — wo diese Daten wirklich herkommen</h2>
+  <p>Keine Zahl in diesem Projekt kommt aus einem Datenportal. Sie kommen aus
+  <strong>Parlamentsdokumenten</strong> — und die kann jede:r lesen. Zwei
+  Anfrage-Komplexe tragen das gesamte Datenmaterial:</p>
+
+  <table>
+    <tr><th>Verfahren</th><th>Was das Dokument ist</th><th>Was es liefert</th></tr>
+    <tr>
+      <td><a href="https://www.parlament.gv.at/gegenstand/XXVII/J/18374">18374/J</a></td>
+      <td>Schriftliche Anfrage von Rosa Ecker (FPÖ) an Innenminister Karner,
+      April 2024 — „Herkunft der Täter von Frauenmorden". Antwortfrist:
+      exakt zwei Monate (GO-NR), eingehalten am 17.06.2024.</td>
+      <td>die Frage — und die Formulierung, der die Beantwortung
+      ausweicht</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.parlament.gv.at/gegenstand/XXVII/AB/17838">17838/AB</a></td>
+      <td>Die Beantwortung samt 30-seitiger Beilage des Bundeskriminalamts
+      (<a href="https://www.parlament.gv.at/dokument/XXVII/AB/17838/imfname_1636158.pdf">Beilage-PDF</a>,
+      Datenstand 02.05.2024)</td>
+      <td>unsere PKS-Rohdaten: Morde und Mordversuche an Frauen 2019–2023,
+      je Bundesland × Geschlecht × Alter × Nationalität; im Antworttext steht,
+      „Femizid" sei „dem Strafgesetzbuch fremd"</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.parlament.gv.at/gegenstand/XXVIII/J/5526">5526/J</a></td>
+      <td>Schriftliche Anfrage von Christian Lausch (FPÖ), März 2026 — der
+      Titel ist wörtlich eine Schlagzeile: „Syrer (19) soll 16-Jährige
+      vergewaltigt haben". Beantwortet am 29.05.2026, einen Tag vor Fristablauf.</td>
+      <td>die zweite Frage — gestellt über einen Einzelfall, beantwortet mit
+      sechs Jahren Vollerhebung</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.parlament.gv.at/gegenstand/XXVIII/AB/4981">4981/AB</a></td>
+      <td>Die Beantwortung samt 10-seitiger Beilage
+      (<a href="https://www.parlament.gv.at/dokument/XXVIII/AB/4981/imfname_1761167.pdf">Beilage-PDF</a>,
+      Datenstand 10.04.2026)</td>
+      <td>§ 201 StGB (Vergewaltigung): Tatverdächtige je Nationalität
+      2020–2025, 103 Nationalitäten, Asylwerber separat — gefunden und
+      in CSV überführt von @tol230145</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.aoef.at/index.php/zahlen-und-daten/femizide-in-oesterreich">AÖF-Zählung</a></td>
+      <td>Kein Parlamentsdokument: Eine NGO (Verein Autonome Österreichische
+      Frauenhäuser) zählt aus Medienberichten — <a
+      href="https://www.aoef.at/images/04a_zahlen-und-daten/Frauenmorde-2022_Liste-AOEF.pdf">Jahreslisten
+      als PDF</a>, seit 2026 als HTML-Tabelle, dazu eine zweite Zählung
+      „Fälle schwerer Gewalt"</td>
+      <td>unser zweites Messinstrument — Deutungshoheit ohne Staat</td>
+    </tr>
+  </table>
+
+  <div class="callout achtung">
+    <span class="label">Was man an diesen zwei PDFs lernt</span>
+    <p>Beide Anfragen kommen aus demselben Parlamentsklub — das Instrument
+    „schriftliche Anfrage" wird benutzt, um Daten zu bestellen, die es sonst
+    nicht öffentlich gibt. Im Fall 5526/J antwortet das Ministerium auf eine
+    Einzelfall-Schlagzeile nicht mit dem Fall, sondern mit einer
+    Jahresreihe: die Antwort ist die <em>Deeskalation</em> der Anfrage. Und
+    dieselbe Beilage, die für den Rohvergleich „Ausländeranteil" bestellt
+    wurde, ist es, die zeigt, warum der Rohvergleich mit dem falschen Nenner
+    gerechnet ist.</p>
+  </div>
+</section>
+
+<section>
   <h2>Zusammenfassung</h2>
   <table>
     <tr><th>Baustein</th><th>Wofür</th></tr>
