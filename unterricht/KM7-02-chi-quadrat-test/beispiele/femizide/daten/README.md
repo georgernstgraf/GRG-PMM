@@ -10,6 +10,10 @@ vorreinigt, nimmt der Aufgabe ihren Stoff. Die Aufbereitung passiert in
 | `aoef_faelle_2019-2026_roh.csv` | alle Fälle der AÖF-Jahreslisten 2019–2025 plus die laufende 2026er-Zählung, 1 Zeile = 1 Fall | [Femizid-Zählung des Vereins Autonome Österreichische Frauenhäuser](https://www.aoef.at/index.php/zahlen-und-daten/femizide-in-oesterreich) — Medienauswertung, kein PKS-Zugang | Fakten aus Medienberichten; die Listen selbst (PDF) liegen **nicht** im Repo |
 | `herkunft-mapping.csv` | 45 Nationalitäten → Österreich / EU / Drittstaat / ungeklärt | eigene Zuordnung, Stand 2026-11-27 | projekt-eigen |
 
+**Dazu `schueler/`**: verifizierte Recherchefunde der Klasse (IKF-Studie
+2023, § 201-Nationalitäten, Wien-MA57, AÖF-91) — Quelle, Rolle und
+Verifikationsstand siehe [`schueler/README.md`](schueler/README.md).
+
 **Nicht im Repo:** die Original-PDFs. Der Slot wird auf GitHub Pages
 deployt; fremde PDFs gehören nicht dorthin. Die Beilagen-PDF wird bei Bedarf
 frisch geladen — `daten/_build/build_pks.py` macht das und erzeugt die CSV
