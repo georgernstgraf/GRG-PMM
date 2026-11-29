@@ -9,6 +9,7 @@ vorreinigt, nimmt der Aufgabe ihren Stoff. Die Aufbereitung passiert in
 | `pks_morde-frauen_2019-2023_roh.csv` | 793 Zeilen aus der 30-seitigen PKS-Beilage: Morde und Mordversuche an Frauen 2019–2023, je Bundesland × Geschlecht × Altersklasse × Nationalität | Beilage zur Anfragebeantwortung **17838/AB** (BMI/Bundeskriminalamt, Büro 4.3, Datenstand 02.05.2024) zu **18374/J** | amtliches Dokument, öffentlich zugänglich; Weiterverwendung als Fakten |
 | `aoef_faelle_2019-2026_roh.csv` | alle Fälle der AÖF-Jahreslisten 2019–2025 plus die laufende 2026er-Zählung, 1 Zeile = 1 Fall | [Femizid-Zählung des Vereins Autonome Österreichische Frauenhäuser](https://www.aoef.at/index.php/zahlen-und-daten/femizide-in-oesterreich) — Medienauswertung, kein PKS-Zugang | Fakten aus Medienberichten; die Listen selbst (PDF) liegen **nicht** im Repo |
 | `herkunft-mapping.csv` | 45 Nationalitäten → Österreich / EU / Drittstaat / ungeklärt | eigene Zuordnung, Stand 2026-11-27 | projekt-eigen |
+| `bevoelkerung_jd_staatsang_alter_2004-2025_roh.csv` | **Nenner**: Bevölkerung im Jahresdurchschnitt 2004–2025, je Einzelalter (0–100), Geschlecht und österreichischer/ausländischer Staatsangehörigkeit, Österreich gesamt | [Statistik Austria, .ods-Zeitreihe](https://www.statistik.at/fileadmin/pages/404/JDBev_Alter_Geschlecht_Staatsangeh_Bundesl_ab2004.ods), Blatt „Ö“ | amtliches Dokument, CC BY 4.0 |
 
 **Dazu `schueler/`**: verifizierte Recherchefunde der Klasse (IKF-Studie
 2023, § 201-Nationalitäten, Wien-MA57, AÖF-91) — Quelle, Rolle und
@@ -104,6 +105,33 @@ Danach wurde **jede** Zeile gegen die Quelle geprüft: Zellinhalte maschinell
 gegen den PDF-Text, 24 Stichproben (drei je Jahrgang) von Hand, Zeilenzahlen
 gegen die Kopfzahlen der Listen. Die Prüfschritte und die verbliebenen
 Unsicherheiten stehen im Issue #36.
+
+## Der Nenner: Bevölkerung im Jahresdurchschnitt nach Staatsangehörigkeit
+
+`bevoelkerung_jd_staatsang_alter_2004-2025_roh.csv` (19 998 Zeilen) ist die
+Bezugsgröße für Ratenfragen: wer ist überhaupt „da“, je Altersjahr, Geschlecht
+und Staatsangehörigkeit. Spalten: `jahr` (2004–2025), `staatsang`
+(`zusammen` / `Österreich` / `Ausland`), `geschlecht` (`Männer und Frauen` /
+`Männer` / `Frauen`), `alter` (0–100), `bevoelkerung` (Jahresdurchschnitt,
+drei Dezimalstellen, so veröffentlicht).
+
+Quelle ist die frei ladbare .ods-Zeitreihe der Statistik Austria (Blatt „Ö“,
+die neun Bundesland-Blätter bleiben ungenutzt); das Blatt „Tabellenverzeichnis“
+enthält Verweis-Formeln auf alte interne Dateien — ignoriert. Der
+**Jahresdurchschnitt** ist die richtige Bezugsgröße für Raten, nicht der
+Jahresanfangsstand; er ist `(J₁ + 2·Q₁ + 2·Q₂ + 2·Q₃ + J₁′) / 8`. Das
+Build-Skript `daten/_build/build_nenner.py` lädt das .ods frisch und überführt
+die Hierarchie in die lange Tabelle; für **jeden Block und jedes Jahr** muss
+die Summe der Alterszeilen exakt der gedruckten Gesamtzeile entsprechen
+(Summenprobe im Skript, Toleranz 0,01).
+
+**Grenze, bewusst ehrlich:** Die freie Zeitreihe trennt nur **dichotom**
+(österreichisch / ausländisch). Die Dreiteilung Österreich / EU / Drittstaat
+für den Bevölkerungsnenner gibt es nur über STATcube (lizenzpflichtig) — der
+Anpassungstest im Runbook benutzt deshalb die IKF-Sozialanteile (85,9 / 7,3 /
+6,8 %, Tab. A 13). Alterstandardisiert vergleichen lässt sich damit sauber
+**Österreich vs. Ausland**; für die EU/Drittstaat-Trennung müsste der Zähler
+zusammengefasst werden — oder der Horizont reicht in STATcube hinein.
 
 ## Warum es keine amtliche Femizid-Statistik gibt
 
