@@ -13,6 +13,7 @@
 
 ## Aufgaben ganzes Semester
 
+- 2026-12-01: HÜ Chi-Quadrat (R-Projekt bis `tab` + Excel-Auswertung im gleichen Tabellenblatt), fällig am **2026-12-15** (am 8.12. kein Unterricht) → [2026-12-01__chisq_excel/Aufgabe.md](./2026-12-01__chisq_excel/Aufgabe.md)
 - 2026-11-17: Schulübung zu Hause fertig machen
 - 2026-11-10_rtooling: Recherchiere eigenständig, wie du
 das eingelesene Betriebsdaten‑File
