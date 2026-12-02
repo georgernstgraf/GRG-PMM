@@ -2,8 +2,23 @@
 
 # Tests
 
-- 13.1.2027 (Umfang: Wintersemester 2026/27)
-- 20.1.2027 (Ersatztermin)
+- 9.12.
+
+Setup: R-Studio.
+Angabe: R-Projekt mit daten/xxxx.yyyy.csv
+
+- csv einlesen (tidyverse). Üben: mit unterschiedlichen Trennhzeichen.
+  trenner: ";", ",", "|"  ...
+- NA Werte korrekt "mutate-n"
+- anhand von Kriterien ("Toleranz") eine neue Spalte erstellen ("iok")
+- chisq Test ausführen (Befehl in R: `table`)
+- Das Ergebnis interpretieren Verständnisfragen:
+- was bedeutet ein sehr hohes chisq vs. hohe df, versus `p-Wert`
+- Folie KM7-02 IST KEY
+
+## 13.1.2027 (Umfang: Wintersemester 2026/27)
+
+## 20.1.2027 (Ersatztermin)
 
 ## Aufgaben
 
