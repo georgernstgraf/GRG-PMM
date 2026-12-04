@@ -15,7 +15,7 @@ Die exakte Frage wurde im Nationalrat bereits parlamentarisch behandelt. Die
 Anfragebeantwortungen enthalten **Rohdaten der Polizeilichen Kriminalstatistik
 (PKS)** — nicht nur fertige Prozentwerte, sondern voll disaggregierte Tabellen.
 
-### PA 18374/J (XXVII. GP, beantwortet 2024-04-17)
+### PA 18374/J (XXVII. GP, Anfrage eingebracht 17.04.2024, beantwortet 17.06.2024)
 
 > **Titel:** Herkunft der Täter von Frauenmorden, Jänner bis Dezember, Jahr 2019 bis 2023
 > **Beilage-PDF:** <https://www.parlament.gv.at/dokument/XXVII/AB/17838/imfname_1636158.pdf>

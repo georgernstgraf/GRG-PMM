@@ -301,6 +301,11 @@ cd beispiele/femizide
 Rscript runbook.R
 ```
 
+Wer die Rohdaten sehen darf und warum die Kreuztabelle aus der Anfrage
+stammt, behandelt die Parallel-Lektion
+[SA-08 — Wer darf die Daten sehen?](../SA-08-wer-darf-die-daten-sehen/lesson.html)
+mit ihrer eigenen [Aufgabe](../SA-08-wer-darf-die-daten-sehen/aufgabe.md).
+
 **4a) Starten und lesen.** Führe `runbook.R` aus. Notiere: Wie viele Zeilen
 haben die Rohdaten, wie viele Fälle bleiben am Ende für jede der drei
 Tafeln übrig — und welche Zeilen fallen unterwegs weg? Warum?

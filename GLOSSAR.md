@@ -237,6 +237,26 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | KM-/SA-<NN>-slug | — | Ordnername vor Datumsfixierung: KM-Präfix (z.B. `KM5-01-…`) bzw. `SA` für schulautonom, `<NN>` läuft pro KM/Gruppe; datiert wird zu `YYYY-MM-DD__thema/` |
 | YYYY-MM-DD | ISO 8601 | Datumsformat für alle Unterrichtsordner und datierten Dokumente |
 
+## 8. Daten, Recht & Kontrolle
+
+| Begriff | Bedeutung | Kurzerklärung & Kontext |
+|---|---|---|
+| Amtsverschwiegenheit | auch: Amtsgeheimnis | Pflicht der Organe zur Geheimhaltung; bis 31.8.2025 in Art. 20 Abs. 3 B-VG, daneben die Auskunftspflicht (Abs. 4); seit 1.9.2025 durch das Recht auf Zugang zu Informationen (Art. 22a B-VG) ersetzt; SA-08 |
+| ARGE DATEN | Österreichische Gesellschaft für Datenschutz | 1983 gegründeter, gemeinnütziger und parteipolitisch unabhängiger Verein („Aktion Feigenblatt" 1988); kontrolliert, ob Firmen und Behörden das Auskunftsrecht ernst nehmen; SA-08 |
+| BStatG | Bundesstatistikgesetz 2000 (BGBl. I Nr. 163/1999) | Regelt die Bundesstatistik als „nicht personenbezogenes Informationssystem" (§ 1); § 17 Statistikgeheimnis, § 19 Veröffentlichung ohne Rückschluss auf Personen; SA-08 |
+| DSG | Datenschutzgesetz (2000) | Österreichisches Gesetz; Art. 1 § 1 enthält das Grundrecht auf Datenschutz als Verfassungsbestimmung (Geheimhaltung, Auskunft, Richtigstellung, Löschung); SA-08 |
+| DSGVO | Datenschutz-Grundverordnung (Verordnung (EU) 2016/679) | Datenschutzrecht der Europäischen Union; nach Angabe anwendbar ab 25.5.2018; Art. 15 regelt das Auskunftsrecht der betroffenen Person; SA-08 |
+| EMRK | Europäische Menschenrechtskonvention | Art. 8 schützt das Privat- und Familienleben, Art. 10 die Meinungsäußerung; in Österreich als BGBl. Nr. 210/1958 kundgemacht; SA-08 |
+| IFG | Informationsfreiheitsgesetz | Seit 1.9.2025 in Kraft; regelt den Zugang zu Informationen (gebührenfrei, Frist vier Wochen, sieben Versagungsgründe, Bescheid und Verwaltungsgericht); SA-08 |
+| Informationsfreiheit | Recht auf Zugang zu Informationen | „Jedermann" hat gegenüber den mit Bundes- oder Landesverwaltung betrauten Organen ein Recht auf Zugang (Art. 22a Abs. 2 B-VG); kein Recht auf Einsicht in jeden Akteninhalt; SA-08 |
+| Konvention 108 | Übereinkommen des Europarats | Schutz personenbezogener Daten (nach Angabe 1981); 2018 als Konvention 108+ geöffnet — nicht mit einem Recht der Europäischen Union zu verwechseln; SA-08 |
+| Open Data | Open Government Data (OGD) | Der Staat veröffentlicht Daten von sich aus (Portal data.gv.at, präsentiert am 20. April 2012); laut RIS ohne personenbezogene Daten; SA-08 |
+| Personenbezogene Daten | — | Angaben, die eine bestimmte Person betreffen; kein Anspruch auf Geheimhaltung, wenn sie allgemein verfügbar oder nicht rückführbar sind (Art. 1 § 1 DSG); SA-08 |
+| Rechnungshof | Rechnungshof Österreich | Organ des Parlaments zur Überprüfung der Gebarung (Art. 121–127 B-VG); sieht Daten, die sonst niemand sieht, und berichtet öffentlich; SA-08 |
+| RHG 1948 | Rechnungshofgesetz 1948 (BGBl. Nr. 144/1948) | Rechte des Rechnungshofs: § 3 Abs. 2 (Auskunft, Vorlage von Unterlagen, Einsicht an Ort und Stelle, Lokalerhebungen), § 4 Mitwirkungspflicht, § 3a Verarbeitung personenbezogener Daten; SA-08 |
+| Statistikgeheimnis | § 17 BStatG | Daten dürfen nicht so ausgewertet werden, dass Merkmale personenbezogen dargestellt werden; seit 1.9.2025 als „Pflicht zur Geheimhaltung gemäß § 310 StGB"; SA-08 |
+| ZVR | Zentrales Vereinsregister | Register für Vereine in Österreich; die ZVR-Nummer ist ihr Registrierungszeichen (z. B. ARGE DATEN: 774004629); SA-08 |
+
 ---
 
 *Erstellt 2026-07-23 · Issue #6 · Pflege: neue Abkürzungen bei erster
