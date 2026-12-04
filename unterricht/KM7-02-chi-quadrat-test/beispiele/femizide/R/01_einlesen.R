@@ -26,8 +26,10 @@ print(pks_roh, n = 4)
 cat("\n== Abschnitte der Beilage:\n")
 print(table(pks_roh$abschnitt))
 
+# Achtung: str_count("^\\s+") zählt Treffer (0 oder 1 je Zeile), nicht
+# Leerzeichen — die Tiefe steht in der Länge des Treffers.
 cat("\n== Einrückung sichtbar machen (Tiefe = führende Leerzeichen):\n")
-print(table(stringr::str_count(pks_roh$zeile, "^\\s+")))
+print(table(str_length(str_extract(pks_roh$zeile, "^\\s+")), useNA = "ifany"))
 
 cat("\n== AÖF-Rohdaten:", nrow(aoef_roh), "Zeilen,", ncol(aoef_roh), "Spalten\n")
 print(names(aoef_roh))

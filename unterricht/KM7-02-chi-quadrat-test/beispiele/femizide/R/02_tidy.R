@@ -13,7 +13,8 @@ altersklasse_re <- "^(unter 6|6 bis|10 bis|14 bis|18 bis|21 bis|25 bis|40 bis|40
 
 pks <- pks_roh |>
   mutate(
-    tiefe = str_count(zeile, "^\\s+"),
+    # Die Tiefe wird bewusst NICHT als Spalte mitgeführt: sie ist unzuverlässig
+    # (Falle 2), deshalb entscheidet unten das Label über die Ebene.
     label = str_squish(zeile)
   ) |>
   group_by(abschnitt) |>
