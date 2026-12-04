@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodik zu KM7-02 — Eine Frage, mehrere Antworten</title>
+<script>(function(){var s=location.pathname.split("/");s.pop();(function t(){if(!s.length)return;var r=s.join("/")+"/",e=document.createElement("script");e.src=r+"assets/loader.js";e.setAttribute("data-css","lesson.css");e.setAttribute("data-js","quiz.js,theme.js");e.onerror=function(){s.pop();t()};e.onload=function(){if(!window.__SITE_ROOT__){s.pop();t()}};document.head.appendChild(e)})()})();</script>
+
+</head>
+<body>
+
+<header class="meta">
+  <button type="button" class="theme-toggle" id="theme-toggle"
+          aria-pressed="false">Dunkel</button>
+  <span class="kicker">Methodik · Zusatz zur Lektion KM7-02</span>
+  <h1>Eine Frage, mehrere Antworten</h1>
+  <p class="subtitle">Leitfrage: „Wie viele Tatverdächtige welcher
+  Staatsangehörigkeit — und was sagt das aus?" Diese Seite beantwortet
+  sie siebenmal, jedes Mal mit einer anderen Herangehensweise. Jede Zahl
+  auf dieser Seite kannst du mit <code>Rscript runbook.R</code> im
+  Projektordner nachrechnen.</p>
+</header>
+
+<section id="einstieg">
+  <h2>Wie diese Seite aufgebaut ist</h2>
+  <p>Dies ist eine Lese-Seite mit Quizfragen, keine Lektion im Format
+  einer Doppelstunde. Du kannst sie in einem Zug lesen oder nur jenen
+  Abschnitt, der dich interessiert. Den Projektordner mit den Rohdaten
+  und den Skripten beschreibt die <a href="README.md">README des
+  Projekts</a>; woher jede Datei stammt, steht in der
+  <a href="daten/README.md">README der Daten</a>. Die Lektion selbst ist
+  die <a href="../../lesson.html">Lektion KM7-02 — Der Chi-Quadrat-Test</a>,
+  die Aufgabe dazu steht in der <a href="../../aufgabe.md">Aufgabe
+  KM7-02</a>.</p>
+  <p><strong>Überblick:</strong>
+  <a href="#ausgangszahl">Die Ausgangszahl</a> ·
+  <a href="#antwort-1">1 Nur zählen</a> ·
+  <a href="#antwort-2">2 Mit Nenner rechnen</a> ·
+  <a href="#antwort-3">3 Unsicherheit</a> ·
+  <a href="#antwort-4">4 Mindestgröße</a> ·
+  <a href="#antwort-5">5 Gruppen bilden</a> ·
+  <a href="#antwort-6">6 Alter bereinigen</a> ·
+  <a href="#antwort-7">7 Instrument und Zeitraum</a> ·
+  <a href="#chi-quadrat">Der Chi-Quadrat-Test</a> ·
+  <a href="#horizont">Grenzen des Horizonts</a> ·
+  <a href="#checkliste">Checkliste</a></p>
+  <p>Ein Wort kommt auf dieser Seite häufig vor:
+  <strong>Tatverdächtige</strong>. Das sind Personen, denen eine Tat zur
+  Last gelegt wird. Verurteilt sind sie damit nicht. Gezählt werden
+  <strong>angezeigte</strong> Fälle: Was niemand meldet, kommt in keiner
+  Zahl vor.</p>
+  <p>Der rote Faden ist die Methode, nicht das Ergebnis. Es gibt hier
+  keinen Sieger und am Schluss keine Rangliste, sondern eine Checkliste.
+  Alle Zahlen haben den Stand vom 4. Dezember 2026.</p>
+</section>
+
+<section id="ausgangszahl">
+  <h2>Die Ausgangszahl</h2>
+  <p>Am Anfang steht eine Zählung. Die Beilage zur Anfragebeantwortung
+  <a href="https://www.parlament.gv.at/dokument/XXVIII/AB/4981/imfname_1761167.pdf">4981/AB</a>
+  zählt für die Jahre 2020 bis 2025, wie viele Tatverdächtige nach
+  § 201 StGB (Vergewaltigung) welche Staatsangehörigkeit haben.</p>
+  <table>
+    <tr><th>Gruppe</th><th>Tatverdächtige 2020–2025</th></tr>
+    <tr><td>Österreichische Staatsangehörigkeit</td><td>3 473</td></tr>
+    <tr><td>Nichtösterreichische Staatsangehörigkeit, einer Gruppe zuordenbar</td><td>2 714</td></tr>
+    <tr><td>Ohne eigene Zeile in der Bevölkerungstabelle: Palästina, Ungeklärte Staatsangehörigkeit</td><td>110</td></tr>
+    <tr><td><strong>Gesamt</strong></td><td><strong>6 297</strong></td></tr>
+  </table>
+  <p class="fussnote">Quelle: Ausgabedateien <code>ergebnisse/raten201_gruppen.csv</code>
+  (Zeilen „Zweiteilung") und <code>ergebnisse/raten201_land.csv</code>
+  (Spalte <code>gruppe</code>); Skript-Schritt 06, „Tatverdächtige je
+  Gruppe". Die Zahlen je Jahr stehen im Lauf von <code>runbook.R</code>,
+  Schritt 06, „Gesamtzeile gegen Summe der Länderzeilen".</p>
+  <p>Jahr für Jahr sind das 867, 943, 1 019, 1 125, 1 196 und 1 147
+  Tatverdächtige. Die Gruppe ohne eigene Zeile hat keinen Nenner und
+  fehlt deshalb in den meisten der folgenden Tabellen.</p>
+  <div class="callout tipp">
+    <span class="label">Frage an dich</span>
+    <p><strong>Viel oder wenig?</strong> Diese Frage lässt sich aus der
+    Tabelle nicht beantworten. Eine Zahl allein ist weder viel noch
+    wenig. Dafür braucht sie einen Vergleichsmaßstab: eine zweite Zahl,
+    mit der man sie vergleicht. Die folgenden Abschnitte probieren aus,
+    was passiert, wenn man verschiedene Maßstäbe wählt.</p>
+  </div>
+</section>
+
+<section id="antwort-1">
+  <h2>Antwort 1 — Nur zählen</h2>
+  <p>Die erste Herangehensweise ist die einfachste: zählen, was in der
+  Beilage steht, und nach Größe ordnen.</p>
+  <p>Die Tabelle zeigt, wie viele angezeigte Tatverdächtige mit welcher
+  Staatsangehörigkeit in der Beilage stehen. Sie sagt nichts über die
+  Menschen mit dieser Staatsangehörigkeit.</p>
+  <h3>Rangfolge nach Anzahl: die zehn häufigsten Einträge</h3>
+  <table>
+    <tr><th>Rang</th><th>Staatsangehörigkeit laut Beilage</th><th>Tatverdächtige 2020–2025</th></tr>
+    <tr><td>1</td><td>Österreich</td><td>3 473</td></tr>
+    <tr><td>2</td><td>Syrien</td><td>361</td></tr>
+    <tr><td>3</td><td>Afghanistan</td><td>282</td></tr>
+    <tr><td>4</td><td>Türkei</td><td>256</td></tr>
+    <tr><td>5</td><td>Rumänien</td><td>233</td></tr>
+    <tr><td>6</td><td>Serbien</td><td>180</td></tr>
+    <tr><td>7</td><td>Deutschland</td><td>148</td></tr>
+    <tr><td>8</td><td>Ungeklärte Staatsangehörigkeit</td><td>108</td></tr>
+    <tr><td>9</td><td>Irak</td><td>101</td></tr>
+    <tr><td>10</td><td>Bosnien-Herzegowina</td><td>99</td></tr>
+  </table>
+  <p class="fussnote">Quelle: Ausgabedatei <code>ergebnisse/raten201_ranglisten.csv</code>,
+  Liste „A nur zählen"; Skript-Schritt 07, Abschnitt A.</p>
+  <p>Ein Eintrag ist keine Nationalität: „Ungeklärte Staatsangehörigkeit"
+  bedeutet, dass die Beilage die Angabe nicht kennt. Sie steht trotzdem
+  auf Platz 8.</p>
+  <div class="callout achtung">
+    <span class="label">Merke</span>
+    <p>Zählen ergibt eine Rangfolge der Größe. Große Gruppen stehen oben:
+    Die Bevölkerung mit österreichischer Staatsangehörigkeit stellt
+    81,7 % der Personenjahre (Antwort 5). Die Rangfolge nach Anzahl misst
+    aber nur, wie viele Tatverdächtige gezählt wurden. Diese Zahl hängt
+    auch davon ab, wie viele Menschen mit dieser Staatsangehörigkeit in
+    Österreich leben — und die Rangfolge nach Anzahl ist nicht dieselbe
+    wie die nach Bevölkerungsgröße. Mehr sagt die Rangfolge nicht.</p>
+  </div>
+</section>
+
+<section id="antwort-2">
+  <h2>Antwort 2 — Mit Nenner rechnen</h2>
+  <p>Anders als bisher: Die Zählung bleibt dieselbe, aber jede Zahl wird
+  durch eine zweite geteilt. Diese zweite Zahl heißt <strong>Nenner</strong>.
+  Er sagt, auf wie viele Menschen sich die gezählten Fälle verteilen.</p>
+  <p>Der Nenner hier sind die <strong>Personenjahre</strong>. Ein
+  Personenjahr heißt: Eine Person zählt ein Jahr lang zur Bevölkerung.
+  Für die Jahre 2020 bis 2025 sind die Personenjahre eines Landes die
+  Summe seiner sechs Bevölkerungsstände zu Jahresbeginn. Das ist eine
+  Näherung an die Zahl der Menschen, die in diesen Jahren da waren.</p>
+  <p>Geteilt ergibt das eine <strong>Rate</strong>: angezeigte
+  Tatverdächtige je 100 000 Einwohnerinnen und Einwohner, gerechnet in
+  Personenjahren.</p>
+
+  <div class="callout achtung">
+    <span class="label">Was diese Zahlen sind — und was nicht</span>
+    <p>Die folgenden Tabellen zeigen <strong>angezeigte Tatverdächtige je
+    Einwohner</strong>. Sie sind keine Aussage über Menschen eines
+    Landes. Drei Einflüsse stecken in jeder Rate, und zu keinem der drei
+    liegen hier Daten vor:</p>
+    <ul>
+      <li><strong>Anzeigeverhalten:</strong> In der Zahl steht nur, was
+      angezeigt wurde. Ob eine Tat angezeigt wird, kann zwischen Gruppen
+      und Zeiten verschieden sein.</li>
+      <li><strong>Alters- und Geschlechtsstruktur:</strong> Der Nenner
+      zählt alle Menschen einer Staatsangehörigkeit, alle Altersgruppen,
+      Frauen und Männer. Wie groß diese Gruppen sind, ist je
+      Staatsangehörigkeit verschieden.</li>
+      <li><strong>Staatsbürgerschaftsrecht:</strong> Welche Staatsangehörigkeit
+      eine Person führt, hängt auch davon ab, wann und wie sie erworben
+      oder verloren wird.</li>
+    </ul>
+    <p>Die Skripte rechnen Verhältnisse. Sie deuten sie nicht.</p>
+  </div>
+
+  <p>Die Tabelle zeigt für die zehn häufigsten Einträge mit Nenner die
+  Personenjahre und die Rate: angezeigte Tatverdächtige je Einwohner,
+  keine Aussage über Menschen dieses Landes.</p>
+  <h3>Dieselbe Zählung mit Nenner: Anzahl, Personenjahre, Rate</h3>
+  <table>
+    <tr><th>Rang nach Anzahl</th><th>Staatsangehörigkeit laut Beilage</th><th>Tatverdächtige</th><th>Personenjahre</th><th>Rate je 100 000 Einwohnerinnen und Einwohner</th></tr>
+    <tr><td>1</td><td>Österreich</td><td>3 473</td><td>44 283 283</td><td>7,84</td></tr>
+    <tr><td>2</td><td>Syrien</td><td>361</td><td>457 414</td><td>78,92</td></tr>
+    <tr><td>3</td><td>Afghanistan</td><td>282</td><td>280 807</td><td>100,42</td></tr>
+    <tr><td>4</td><td>Türkei</td><td>256</td><td>721 374</td><td>35,49</td></tr>
+    <tr><td>5</td><td>Rumänien</td><td>233</td><td>850 323</td><td>27,40</td></tr>
+    <tr><td>6</td><td>Serbien</td><td>180</td><td>732 297</td><td>24,58</td></tr>
+    <tr><td>7</td><td>Deutschland</td><td>148</td><td>1 322 659</td><td>11,19</td></tr>
+    <tr><td>9</td><td>Irak</td><td>101</td><td>79 962</td><td>126,31</td></tr>
+    <tr><td>10</td><td>Bosnien-Herzegowina</td><td>99</td><td>589 982</td><td>16,78</td></tr>
+    <tr><td>11</td><td>Kroatien</td><td>63</td><td>585 741</td><td>10,76</td></tr>
+  </table>
+  <p class="fussnote">Quelle: Ausgabedatei <code>ergebnisse/raten201_land.csv</code>
+  (Spalten <code>personenjahre</code>, <code>rate</code>,
+  <code>rang_anzahl</code>); Skript-Schritt 07, Abschnitte A und B.</p>
+  <p>Ein Eintrag der ersten Tabelle fehlt hier: „Ungeklärte
+  Staatsangehörigkeit" hat keinen Nenner und fällt heraus. An seiner
+  Stelle rückt Kroatien nach. Auch das ist eine Entscheidung mit Wirkung:
+  Wer keinen Nenner hat, verschwindet aus jeder Tabelle mit Rate.</p>
+  <p>Die Reihenfolge hat sich geändert. Österreich steht nach Anzahl
+  weiter auf Platz 1, nach Rate aber an 99. Stelle von 101
+  Nationalitäten mit Nenner. Irak steht nach Anzahl erst auf Platz 9,
+  nach Rate aber vor allen anderen Einträgen dieser Tabelle.</p>
+
+  <p>Die nächste Tabelle ordnet alle Nationalitäten mit Nenner nach Rate.
+  Gezeigt werden angezeigte Tatverdächtige je Einwohner, keine Aussage
+  über Menschen dieser Länder.</p>
+  <h3>Rangfolge nach Rate: die drei höchsten Raten</h3>
+  <table>
+    <tr><th>Rang nach Rate</th><th>Staatsangehörigkeit laut Beilage</th><th>Tatverdächtige</th><th>Personenjahre</th><th>Rate je 100 000 Einwohnerinnen und Einwohner</th><th>Rang nach Anzahl</th></tr>
+    <tr><td>1</td><td>Komoren</td><td>1</td><td>8</td><td>12 500,00</td><td>85</td></tr>
+    <tr><td>2</td><td>Katar</td><td>1</td><td>111</td><td>900,90</td><td>85</td></tr>
+    <tr><td>3</td><td>Uruguay</td><td>2</td><td>433</td><td>461,89</td><td>66</td></tr>
+  </table>
+  <p class="fussnote">Quelle: Ausgabedatei <code>ergebnisse/raten201_land.csv</code>
+  (Spalten <code>rang_rate</code>, <code>rang_anzahl</code>);
+  Skript-Schritt 07, Abschnitt B („Die drei höchsten Raten").</p>
+  <p>Das ist der Kern des Kontrasts. Die Komoren stehen mit einem
+  einzigen Tatverdächtigen an der Spitze, weil nur acht Personenjahre als
+  Nenner übrig bleiben. Ein einziger Fall macht hier den Unterschied
+  zwischen „ganz oben" und „gar nicht in der Tabelle". Dieselbe Zählung,
+  geteilt durch einen sehr kleinen Nenner, ergibt eine sehr große Zahl.</p>
+  <div class="callout achtung">
+    <span class="label">Merke</span>
+    <p>Dieselbe Zählung, andere Reihenfolge. Was oben steht, hängt davon
+    ab, ob man zählt oder teilt. Eine hohe Rate aus einer kleinen Zählung
+    ist kein Befund, sondern eine kleine Zahl mit einem weiten Intervall.
+    Um dieses Intervall geht es als Nächstes.</p>
+  </div>
+</section>
+
+<section id="antwort-3">
+  <h2>Antwort 3 — Die Unsicherheit dazuholen</h2>
+  <p>Anders als bisher: Zu jeder Rate kommt jetzt eine Angabe, wie
+  unsicher sie ist. Rate und Unsicherheit zusammen heißen
+  <strong>Konfidenzintervall</strong>: ein Bereich, der in 95 von 100
+  solchen Rechnungen den wahren Wert enthält. Hier ist die
+  Wahrscheinlichkeit 95 %.</p>
+  <p>Grobe Regel: Je weniger Fälle hinter einer Rate stehen, desto weiter
+  ist das Intervall. Bei vielen Fällen wird es schmal. Das Intervall der
+  Komoren reicht von 316,47 bis 69 645,54 je 100 000 Einwohnerinnen und
+  Einwohner. Das Intervall Österreichs reicht von 7,58 bis 8,11.</p>
+  <p>Die Tabelle zeigt für die zehn häufigsten Einträge mit Nenner die
+  Rate mit Intervall. Dazu kommt eine zweite Rangfolge, der <strong>Rang
+  an den Intervallgrenzen</strong>: Setzt man für einen Eintrag statt
+  seiner Rate die obere Intervallgrenze in die Reihe ein, rückt er nach
+  oben; mit der unteren Grenze rückt er nach unten. Gezeigt werden
+  angezeigte Tatverdächtige je Einwohner, keine Aussage über Menschen
+  dieses Landes.</p>
+  <h3>Die zehn häufigsten Einträge mit Rate, Intervall und Rangbereich</h3>
+  <table>
+    <tr><th>Staatsangehörigkeit laut Beilage</th><th>Tatverdächtige</th><th>Rate je 100 000 Einwohnerinnen und Einwohner</th><th>95-%-Intervall derselben Einheit</th><th>Rang nach Rate</th><th>Rang an den Intervallgrenzen, unten bis oben</th></tr>
+    <tr><td>Österreich</td><td>3 473</td><td>7,84</td><td>7,58 bis 8,11</td><td>99</td><td>95 bis 101</td></tr>
+    <tr><td>Syrien</td><td>361</td><td>78,92</td><td>70,99 bis 87,50</td><td>30</td><td>23 bis 36</td></tr>
+    <tr><td>Afghanistan</td><td>282</td><td>100,42</td><td>89,04 bis 112,86</td><td>20</td><td>17 bis 23</td></tr>
+    <tr><td>Türkei</td><td>256</td><td>35,49</td><td>31,27 bis 40,11</td><td>58</td><td>55 bis 59</td></tr>
+    <tr><td>Rumänien</td><td>233</td><td>27,40</td><td>24,00 bis 31,15</td><td>62</td><td>59 bis 68</td></tr>
+    <tr><td>Serbien</td><td>180</td><td>24,58</td><td>21,12 bis 28,45</td><td>66</td><td>61 bis 71</td></tr>
+    <tr><td>Deutschland</td><td>148</td><td>11,19</td><td>9,46 bis 13,14</td><td>89</td><td>84 bis 93</td></tr>
+    <tr><td>Irak</td><td>101</td><td>126,31</td><td>102,88 bis 153,48</td><td>15</td><td>14 bis 20</td></tr>
+    <tr><td>Bosnien-Herzegowina</td><td>99</td><td>16,78</td><td>13,64 bis 20,43</td><td>76</td><td>72 bis 83</td></tr>
+    <tr><td>Kroatien</td><td>63</td><td>10,76</td><td>8,26 bis 13,76</td><td>90</td><td>83 bis 95</td></tr>
+  </table>
+  <p class="fussnote">Quelle: Ausgabedatei <code>ergebnisse/raten201_land.csv</code>
+  (Spalten <code>rate_unten</code>, <code>rate_oben</code>,
+  <code>rang_rate</code>, <code>rang_unten</code>, <code>rang_oben</code>);
+  Skript-Schritt 07, Abschnitt C.</p>
+  <p>Drei Beobachtungen aus dieser Tabelle:</p>
+  <ul>
+    <li><strong>44 von 100</strong> Nationalitäten mit Nenner außer
+    Österreich überschneiden sich mit dem Intervall Österreichs. Bei
+    ihnen lässt sich nicht einmal sagen, ob ihre Rate über oder unter
+    der Österreichs liegt.</li>
+    <li>Unter den zehn häufigsten Einträgen überschneidet sich keiner der
+    neun anderen mit Österreichs Intervall: 0 von 9.</li>
+    <li>Der Rang schwankt. Syrien steht nach Rate auf Platz 30, an den
+    Intervallgrenzen auf Platz 23 bis 36. Kroatien: Platz 90, an den
+    Grenzen 83 bis 95. Rumänien: Platz 62, an den Grenzen 59 bis 68.</li>
+  </ul>
+  <div class="callout achtung">
+    <span class="label">Merke</span>
+    <p>Eine Rate ohne Intervall sieht sicherer aus, als sie ist. Eine
+    Zahl mit einem weiten Intervall ist keine genaue Messung, sondern
+    eine offene Frage.</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: zaehlen-rechnen-unsicherheit">
+    <fieldset class="frage">
+      <legend class="frage-text">Eine Nationalität steht nach Rate ganz
+      oben, nach Anzahl aber weit unten. Was ist die wahrscheinlichste
+      Erklärung?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-02-methodik-q1" value="0" data-richtig data-grund="Richtig — die Komoren haben einen Tatverdächtigen und acht Personenjahre. Geteilt ergibt das eine Rate von 12 500 je 100 000; nach Anzahl stehen sie erst an 85. Stelle (Antwort 2)."> Ihre Bevölkerung in Österreich ist sehr klein</label>
+        <label><input type="checkbox" name="km7-02-methodik-q1" value="1" data-grund="Falsch — die Zahlen zeigen angezeigte Tatverdächtige je Einwohner. Sie sagen nichts über die Menschen einer Nationalität (Antwort 2, Kasten „Was diese Zahlen sind")."> Ihre Staatsangehörigen werden häufiger angezeigt</label>
+        <label><input type="checkbox" name="km7-02-methodik-q1" value="2" data-grund="Falsch — die Zählung ist in beiden Tabellen dieselbe. Geändert hat sich nur der Nenner, mit dem gerechnet wird (Antwort 1 und Antwort 2)."> Die Beilage hat diese Nationalität falsch gezählt</label>
+        <label><input type="checkbox" name="km7-02-methodik-q1" value="3" data-grund="Falsch — ohne Bevölkerungszahl gäbe es gar keine Rate. Die Rate ist die Anzahl geteilt durch die Personenjahre (Antwort 2)."> Die Rate wurde ohne Bevölkerungszahl gerechnet</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Was braucht eine Zahl, damit man sagen
+      kann, sie sei „viel" oder „wenig"?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-02-methodik-q2" value="0" data-grund="Falsch — Nachkommastellen machen eine Zahl nicht vergleichbar. Die 6 297 Tatverdächtigen bleiben ohne zweite Zahl weder viel noch wenig (Abschnitt „Die Ausgangszahl")."> Eine Zahl mit möglichst vielen Nachkommastellen</label>
+        <label><input type="checkbox" name="km7-02-methodik-q2" value="1" data-grund="Falsch — eine Quelle sagt, woher eine Zahl kommt, nicht ob sie groß ist. Dafür braucht es etwas zum Vergleichen (Abschnitt „Die Ausgangszahl")."> Eine Zahl aus einer öffentlich zugänglichen Quelle</label>
+        <label><input type="checkbox" name="km7-02-methodik-q2" value="2" data-richtig data-grund="Richtig — ohne Vergleichsmaßstab lässt sich „viel oder wenig?" nicht beantworten. Die Antworten 1 bis 5 probieren verschiedene Maßstäbe aus."> Eine zweite Zahl, mit der man vergleicht</label>
+        <label><input type="checkbox" name="km7-02-methodik-q2" value="3" data-grund="Falsch — auch eine lange Reihe von Zahlen sagt für sich allein nicht, ob ein Wert viel ist. Sie braucht ebenfalls etwas zum Vergleichen (Antwort 7)."> Eine Zahl aus einer möglichst langen Zeitreihe</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zum Konfidenzintervall
+      stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-02-methodik-q3" value="0" data-grund="Falsch — es ist umgekehrt: Je mehr Fälle, desto schmaler das Intervall. Österreich mit 3 473 Fällen: 7,58 bis 8,11. Komoren mit einem Fall: 316,47 bis 69 645,54 (Antwort 3)."> Je größer die Anzahl, desto weiter das Intervall</label>
+        <label><input type="checkbox" name="km7-02-methodik-q3" value="1" data-richtig data-grund="Richtig — ein weites Intervall gehört zu einer unsicheren Schätzung. Bei den Komoren reicht es von 316,47 bis 69 645,54 (Antwort 3)."> Ein weites Intervall zeigt eine unsichere Schätzung</label>
+        <label><input type="checkbox" name="km7-02-methodik-q3" value="2" data-richtig data-grund="Richtig — 44 von 100 Nationalitäten überschneiden sich mit dem Intervall Österreichs. Bei ihnen ist nicht einmal die Richtung sicher (Antwort 3)."> Überschneiden sich zwei Intervalle, ist die Richtung nicht sicher</label>
+        <label><input type="checkbox" name="km7-02-methodik-q3" value="3" data-grund="Falsch — das Intervall gilt mit 95 % Wahrscheinlichkeit, nicht sicher. Es ist ein Bereich, kein garantierter Wert (Antwort 3)."> Das Intervall sagt, zwischen welchen Werten die Zahl sicher liegt</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Rangfolge für Österreich gehört zu
+      welcher Herangehensweise?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-02-methodik-q4" value="0" data-richtig data-grund="Richtig — mit 3 473 Tatverdächtigen ist Österreich der häufigste Eintrag der Beilage (Antwort 1)."> Nur zählen: Österreich auf Platz 1</label>
+        <label><input type="checkbox" name="km7-02-methodik-q4" value="1" data-grund="Falsch — nach Rate liegt Österreich nicht an der Spitze. Sein Rang ist 99 von 101 (Antwort 2)."> Mit Nenner: Österreich auf Platz 1</label>
+        <label><input type="checkbox" name="km7-02-methodik-q4" value="2" data-grund="Falsch — nach Anzahl steht Österreich auf Platz 1, nicht auf Platz 99 (Antwort 1)."> Nur zählen: Österreich auf Platz 99</label>
+        <label><input type="checkbox" name="km7-02-methodik-q4" value="3" data-richtig data-grund="Richtig — die Rate Österreichs ist 7,84 je 100 000. 98 Nationalitäten mit Nenner liegen damit über Österreich (Antwort 2)."> Mit Nenner: Österreich auf Platz 99</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section id="antwort-4">
+  <h2>Antwort 4 — Eine Mindestgröße setzen</h2>
+  <p>Anders als bisher: Kleine Zahlen werden durch eine Regel
+  ausgeschlossen. Die Regel lautet: Eine Nationalität kommt nur vor, wenn
+  sie <strong>mindestens 20 Tatverdächtige und mindestens 50 000
+  Personenjahre</strong> hat. Diese Regel ist eine Demonstration, keine
+  Empfehlung. Sie zeigt nur, wie stark die Spitze einer Rangfolge von
+  einer solchen Regel abhängt.</p>
+  <p>Von 101 Nationalitäten mit Nenner erfüllen 22 die Regel. 79 fallen
+  weg: 65 an beiden Bedingungen, 9 nur an der Zahl der Tatverdächtigen,
+  5 nur an den Personenjahren.</p>
+  <p>Die Tabelle zeigt für jede Art des Wegfallens ein Beispiel: angezeigte
+  Tatverdächtige je Einwohner, keine Aussage über Menschen dieses
+  Landes.</p>
+  <h3>Was die Regel ausschließt: vier Beispiele</h3>
+  <table>
+    <tr><th>Staatsangehörigkeit laut Beilage</th><th>Tatverdächtige</th><th>Personenjahre</th><th>Rate je 100 000 Einwohnerinnen und Einwohner</th><th>Rang nach Rate ohne Regel</th><th>Weggefallen an</th></tr>
+    <tr><td>Algerien</td><td>21</td><td>7 467</td><td>281,24</td><td>6</td><td>den Personenjahren</td></tr>
+    <tr><td>Nigeria</td><td>38</td><td>45 270</td><td>83,94</td><td>25</td><td>den Personenjahren</td></tr>
+    <tr><td>Slowenien</td><td>17</td><td>138 389</td><td>12,28</td><td>84</td><td>der Zahl der Tatverdächtigen</td></tr>
+    <tr><td>Tunesien</td><td>18</td><td>16 775</td><td>107,30</td><td>18</td><td>beiden Bedingungen</td></tr>
+  </table>
+  <p class="fussnote">Quelle: Ausgabedatei <code>ergebnisse/raten201_land.csv</code>
+  (Spalte <code>in_mindestgroesse</code>); Skript-Schritt 07, Abschnitt D
+  („Weggefallen" und „Die Weggefallenen mit den meisten
+  Tatverdächtigen").</p>
+  <p>Algerien stand ohne Regel auf Platz 6 nach Rate, mit 21
+  Tatverdächtigen und 7 467 Personenjahren. Mit der Regel fehlt es. Alle
+  drei in Antwort 2 gezeigten Spitzenreiter nach Rate fallen heraus, und
+  mit ihnen alle weiteren bis zum zehnten Platz.</p>
+  <p>Die nächste Tabelle zeigt die neuen Spitzenplätze: angezeigte
+  Tatverdächtige je Einwohner, keine Aussage über Menschen dieses
+  Landes.</p>
+  <h3>Rangfolge nach Rate mit Mindestgröße: die ersten fünf Plätze</h3>
+  <table>
+    <tr><th>Rang</th><th>Staatsangehörigkeit laut Beilage</th><th>Tatverdächtige</th><th>Personenjahre</th><th>Rate je 100 000 Einwohnerinnen und Einwohner</th><th>95-%-Intervall derselben Einheit</th></tr>
+    <tr><td>1</td><td>Irak</td><td>101</td><td>79 962</td><td>126,31</td><td>102,88 bis 153,48</td></tr>
+    <tr><td>2</td><td>Afghanistan</td><td>282</td><td>280 807</td><td>100,42</td><td>89,04 bis 112,86</td></tr>
+    <tr><td>3</td><td>Somalia</td><td>50</td><td>53 352</td><td>93,72</td><td>69,56 bis 123,55</td></tr>
+    <tr><td>4</td><td>Syrien</td><td>361</td><td>457 414</td><td>78,92</td><td>70,99 bis 87,50</td></tr>
+    <tr><td>5</td><td>Iran</td><td>52</td><td>97 992</td><td>53,07</td><td>39,63 bis 69,59</td></tr>
+  </table>
+  <p class="fussnote">Quelle: Ausgabedatei <code>ergebnisse/raten201_ranglisten.csv</code>,
+  Liste „D nach Rate mit Mindestgröße"; Skript-Schritt 07, Abschnitt D
+  („Spitze der Rangfolge nach Rate ohne und mit Regel").</p>
+  <div class="callout achtung">
+    <span class="label">Merke</span>
+    <p>Schon die Regel, wen man mitzählt, ändert die Liste. Eine solche
+    Regel ist immer eine Entscheidung. Wer eine Rangfolge liest, sollte
+    nach ihr fragen: Welche Mindestgröße gilt, und warum?</p>
+  </div>
+</section>
+
+<section id="antwort-5">
+  <h2>Antwort 5 — Gruppen bilden statt Länder vergleichen</h2>
+  <p>Anders als bisher: Einzelne Länder werden nicht mehr miteinander
+  verglichen. Sie werden zu Gruppen zusammengefasst — einmal zu zweien
+  (Österreich gegen alle anderen) und einmal zu dreien (Österreich, EU
+  und EFTA, Drittstaaten).</p>
+  <p>Der Nenner einer Gruppe ist die Gruppenzeile der Bevölkerungstabelle,
+  nicht die Summe der Länder in der Beilage. Die Beilage führt nämlich
+  nur Nationalitäten mit mindestens einem Tatverdächtigen. Aus dem
+  Nenner der Drittstaaten rechnen die Skripte die Zeilen „Unbekannt" und
+  „Ungeklärt" heraus.</p>
+  <p>Die Tabelle zeigt angezeigte Tatverdächtige je Einwohner für die
+  Gruppen. Sie sind keine Aussage über die Menschen in diesen Gruppen.</p>
+  <h3>Zweiteilung und Dreiteilung mit Rate und Intervall</h3>
+  <table>
+    <tr><th>Einteilung</th><th>Gruppe</th><th>Tatverdächtige</th><th>Personenjahre</th><th>Anteil an den Personenjahren</th><th>Rate je 100 000 Einwohnerinnen und Einwohner</th><th>95-%-Intervall derselben Einheit</th></tr>
+    <tr><td>Zweiteilung</td><td>Österreich</td><td>3 473</td><td>44 283 283</td><td>81,7 %</td><td>7,84</td><td>7,58 bis 8,11</td></tr>
+    <tr><td>Zweiteilung</td><td>nicht Österreich</td><td>2 714</td><td>9 901 253</td><td>18,3 %</td><td>27,41</td><td>26,39 bis 28,46</td></tr>
+    <tr><td>Dreiteilung</td><td>Österreich</td><td>3 473</td><td>44 283 283</td><td>81,7 %</td><td>7,84</td><td>7,58 bis 8,11</td></tr>
+    <tr><td>Dreiteilung</td><td>EU und EFTA</td><td>812</td><td>5 198 281</td><td>9,6 %</td><td>15,62</td><td>14,56 bis 16,73</td></tr>
+    <tr><td>Dreiteilung</td><td>Drittstaaten</td><td>1 902</td><td>4 702 972</td><td>8,7 %</td><td>40,44</td><td>38,65 bis 42,30</td></tr>
+  </table>
+  <p class="fussnote">Quelle: Ausgabedatei <code>ergebnisse/raten201_gruppen.csv</code>;
+  Skript-Schritt 07, Abschnitt E.</p>
+  <p>In den Gruppen liegen mehr Fälle, und die Intervalle werden schmaler:
+  Kein Intervall der Tabelle überlappt ein anderes. Das macht den
+  Vergleich stabiler als der Vergleich von 101 Nationalitäten. Die drei
+  Einflüsse aus Antwort 2 gelten aber auch hier weiter.</p>
+  <p>Jetzt kommt der Chi-Quadrat-Test dazu, und zwar als
+  <strong>Anpassungstest</strong>. Er prüft, ob sich die Tatverdächtigen
+  so auf die Gruppen verteilen wie die Bevölkerung. Dafür braucht er eine
+  <strong>Sollverteilung</strong>: die Anteile, die zu erwarten wären.
+  Sie stammen aus zwei Quellen — aus den Bevölkerungsanteilen derselben
+  Jahre oder aus den Anteilen der IKF-Studie für die Bevölkerung 2010
+  bis 2020.</p>
+  <h3>Anpassungstests: X² und p</h3>
+  <table>
+    <tr><th>Vergleich</th><th>Fälle (n)</th><th>X²</th><th>Freiheitsgrade</th><th>p</th></tr>
+    <tr><td>Zweiteilung gegen Bevölkerungsanteile 2020–2025</td><td>6 187</td><td>2 713,6</td><td>1</td><td>kleiner als 0,001</td></tr>
+    <tr><td>Dreiteilung gegen Bevölkerungsanteile 2020–2025</td><td>6 187</td><td>4 045,9</td><td>2</td><td>kleiner als 0,001</td></tr>
+    <tr><td>Dreiteilung gegen IKF-Anteile (85,9 %, 7,3 %, 6,8 %)</td><td>6 187</td><td>6 141,1</td><td>2</td><td>kleiner als 0,001</td></tr>
+    <tr><td>Schritt 05: Morde und Mordversuche 2019–2023 gegen IKF-Anteile</td><td>406</td><td>199,1</td><td>2</td><td>kleiner als 0,001</td></tr>
+  </table>
+  <p class="fussnote">Quelle: Lauf von <code>runbook.R</code>, Skript-Schritt
+  07, Abschnitt E („Anpassungstest gegen die Bevölkerungsanteile" und
+  „Zum Vergleich dieselbe Dreiteilung gegen die IKF-Anteile"); die Zahl
+  6 187 ist die Summe der Tatverdächtigen in
+  <code>ergebnisse/raten201_gruppen.csv</code>.</p>
+  <p>Alle vier Tests sind signifikant. Der p-Wert gibt an, wie wahrscheinlich
+  eine mindestens so große Abweichung allein durch Zufall wäre, wenn es
+  in Wirklichkeit keinen Unterschied gäbe. Signifikant heißt: Der p-Wert
+  liegt unter 0,05.</p>
+  <p>Warum das hier fast nichts heißt:</p>
+  <ul>
+    <li><strong>Die Testgröße wächst mit der Zahl der Fälle.</strong> Bei
+    derselben Verteilung und mehr Fällen wird X² größer. Irgendwann ist
+    jeder noch so kleine Unterschied signifikant.</li>
+    <li><strong>„Signifikant" sagt nichts über die Größe.</strong> Der
+    Test beantwortet nur die Frage: Weicht die Verteilung über die
+    Zufallsschwankung hinaus ab?</li>
+    <li><strong>„Signifikant" sagt nichts über Ursachen.</strong> Dass
+    eine Verteilung nicht zur Bevölkerung passt, kann viele Gründe
+    haben. An den drei Einflüssen aus Antwort 2 zum Beispiel, die hier
+    unbereinigt bleiben.</li>
+    <li><strong>Das Ergebnis hängt an der Sollverteilung.</strong>
+    Dieselbe Dreiteilung ergibt gegen die Bevölkerungsanteile
+    X² = 4 045,9, gegen die IKF-Anteile X² = 6 141,1. Die IKF-Anteile
+    stammen aus einem anderen Zeitraum als die Zählung.</li>
+  </ul>
+  <div class="callout achtung">
+    <span class="label">Merke</span>
+    <p>Gruppen machen die Zahlen stabiler. Aber „signifikant" heißt hier
+    nur: Die Verteilung der Tatverdächtigen entspricht nicht der
+    Verteilung der Bevölkerung. Warum das so ist, sagt der Test nicht.</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: mindestgroesse-und-gruppen">
+    <fieldset class="frage">
+      <legend class="frage-text">Warum steht nach der Mindestgrößenregel
+      eine andere Nationalität an der Spitze der Rangfolge nach
+      Rate?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-02-methodik-q5" value="0" data-grund="Falsch — die Regel ändert keine Gewichte. Sie entscheidet nur, welche Nationalitäten überhaupt vorkommen (Antwort 4)."> Die großen Gruppen werden stärker gewichtet</label>
+        <label><input type="checkbox" name="km7-02-methodik-q5" value="1" data-grund="Falsch — die Raten werden mit denselben Personenjahren gerechnet wie zuvor. Nur die Liste der Nationalitäten ist kürzer geworden (Antwort 4)."> Die Raten werden mit anderen Personenjahren gerechnet</label>
+        <label><input type="checkbox" name="km7-02-methodik-q5" value="2" data-grund="Falsch — die Regel sortiert weiterhin nach Rate. Nur die Nationalitäten mit kleinen Zahlen fehlen in der Liste (Antwort 4)."> Die Regel sortiert nach Anzahl statt nach Rate</label>
+        <label><input type="checkbox" name="km7-02-methodik-q5" value="3" data-richtig data-grund="Richtig — die Regel schließt 79 von 101 Nationalitäten aus, darunter alle zehn Spitzenreiter nach Rate ohne Regel. Kleine Zählungen mit weiten Intervallen fehlen jetzt (Antwort 4)."> Kleine Zählungen mit weiten Intervallen fehlen jetzt</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Was bedeutet „signifikant" beim
+      Anpassungstest der Gruppen in Antwort 5?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-02-methodik-q6" value="0" data-richtig data-grund="Richtig — der Test vergleicht die gezählte Verteilung mit der Sollverteilung. Bei der Dreiteilung ergibt das X² = 4 045,9 (Antwort 5)."> Die Verteilung der Tatverdächtigen entspricht nicht der Bevölkerungsverteilung</label>
+        <label><input type="checkbox" name="km7-02-methodik-q6" value="1" data-grund="Falsch — der Test prüft nicht, wie groß ein Unterschied ist, sondern ob er über die Zufallsschwankung hinausgeht. Die Größe misst ein anderes Maß, Cramérs V (Abschnitt zum Chi-Quadrat-Test)."> Der Test misst die Größe des Unterschieds zwischen den Gruppen</label>
+        <label><input type="checkbox" name="km7-02-methodik-q6" value="2" data-richtig data-grund="Richtig — der Test sagt nichts über Ursachen. Anzeigeverhalten, Alters- und Geschlechtsstruktur und Staatsbürgerschaftsrecht bleiben unbereinigt (Antwort 5)."> Der Test sagt nichts darüber, warum die Verteilung so aussieht</label>
+        <label><input type="checkbox" name="km7-02-methodik-q6" value="3" data-grund="Falsch — mehr Fälle machen einen Test nicht wichtiger. Sie machen schon kleine Abweichungen signifikant; hier liegen 6 187 Fälle vor (Antwort 5)."> Der Test wird mit mehr Fällen auch immer wichtiger</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Warum ist der Vergleich von Gruppen
+      belastbarer als der Vergleich von einzelnen Nationalitäten?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-02-methodik-q7" value="0" data-grund="Falsch — die Einflüsse aus Antwort 2 gelten für Gruppen genauso weiter. Sie verschwinden nicht durch das Zusammenfassen (Antwort 5)."> In Gruppen verschwinden die drei Einflüsse aus Antwort 2</label>
+        <label><input type="checkbox" name="km7-02-methodik-q7" value="1" data-richtig data-grund="Richtig — in den Gruppen liegen mehr Fälle, deshalb sind die Intervalle schmaler. Kein Intervall der Gruppentabelle überlappt ein anderes (Antwort 5)."> In einer Gruppe liegen mehr Fälle, das Intervall wird schmaler</label>
+        <label><input type="checkbox" name="km7-02-methodik-q7" value="2" data-grund="Falsch — auch Gruppen haben eine Rate je 100 000 Einwohnerinnen und Einwohner. Sie wird genauso gerechnet wie für Länder (Antwort 5)."> Gruppen haben keine Rate mehr, sondern nur noch Zahlen</label>
+        <label><input type="checkbox" name="km7-02-methodik-q7" value="3" data-grund="Falsch — der Nenner einer Gruppe ist die Gruppenzeile der Bevölkerungstabelle, nicht die Summe der Beilagen-Einträge. Die Beilage führt nur Nationalitäten mit mindestens einem Tatverdächtigen (Antwort 5)."> Die Nenner der Gruppen werden aus der Beilage abgelesen</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section id="antwort-6">
+  <h2>Antwort 6 — Das Alter bereinigen</h2>
+  <p>Anders als bisher: Jetzt werden zwei <strong>verschiedene
+  Zählungen</strong> nebeneinandergelegt und beide nach Alter
+  <strong>bereinigt</strong>. Bereinigen heißt: Man rechnet so, als
+  hätten die verglichenen Gruppen dieselbe Altersstruktur.</p>
+  <ul>
+    <li><strong>Opfer vollendeter Morde an Frauen, 2019 bis 2023</strong>,
+    aus der Beilage zur Anfragebeantwortung
+    <a href="https://www.parlament.gv.at/gegenstand/XXVII/AB/17838">17838/AB</a>.
+    In der Auswertung stehen 184 Opfer; drei Fälle mit ungeklärter
+    Staatsangehörigkeit bleiben draußen. Der Nenner sind die
+    Frauenjahre derselben Jahre — Personenjahre, gezählt nur für
+    Frauen.</li>
+    <li><strong>Tatverdächtige, 2010 bis 2020</strong>, aus Tabelle A 40
+    der IKF-Studie: Tatverdächtige bei Morden und Mordversuchen mit
+    weiblichen Opfern, Zahlen der Polizeilichen Kriminalstatistik. In der
+    Auswertung stehen 722 Tatverdächtige; 45 mit
+    staatenloser, ungeklärter oder unbekannter Herkunft bleiben draußen.
+    Der Nenner ist die Gesamtbevölkerung dieser Jahre im Alter von 10
+    bis 99 Jahren.</li>
+  </ul>
+  <p>Beide Auswertungen vergleichen dasselbe: die Rate der Gruppe mit
+  nichtösterreichischer Staatsangehörigkeit mit der Rate der Gruppe mit
+  österreichischer. Das Ergebnis ist ein <strong>Verhältnis</strong>. Ein
+  Verhältnis von 1 heißt: Beide Raten sind gleich hoch. Über 1 heißt:
+  Die Rate der nichtösterreichischen Gruppe ist höher. Unter 1 heißt:
+  Sie ist niedriger.</p>
+  <h3>Die Idee in drei Schritten</h3>
+  <ol>
+    <li><strong>Roh.</strong> Man zählt alle Fälle und alle Personenjahre
+    der beiden Gruppen zusammen und teilt die eine Rate durch die
+    andere.</li>
+    <li><strong>Je Altersgruppe.</strong> Man rechnet das Verhältnis
+    getrennt für jede Altersgruppe. So wird sichtbar, wo welche Gruppe
+    viele Fälle hat und wo wenige.</li>
+    <li><strong>Zusammengefasst.</strong> Man fasst die Verhältnisse der
+    Altersgruppen zu einer Zahl zusammen, so dass beide Gruppen dieselbe
+    Altersstruktur bekommen.</li>
+  </ol>
+  <p>Die Tabelle zeigt Schritt 2 für die Opfer-Zählung in drei
+  Altersklassen: getötete Frauen je Frauenjahr, keine Aussage über
+  Menschen eines Landes.</p>
+  <h3>Opfer nach Altersklasse: drei von neun Klassen</h3>
+  <table>
+    <tr><th>Altersklasse</th><th>Opfer, nichtösterreichische Staatsangehörigkeit</th><th>Frauenjahre, nichtösterreichische Staatsangehörigkeit</th><th>Opfer, österreichische Staatsangehörigkeit</th><th>Frauenjahre, österreichische Staatsangehörigkeit</th><th>Verhältnis der Raten</th></tr>
+    <tr><td>25 bis unter 40 Jahre</td><td>18</td><td>1 206 189</td><td>25</td><td>3 282 870</td><td>1,96</td></tr>
+    <tr><td>40 bis unter 65 Jahre</td><td>8</td><td>1 308 154</td><td>46</td><td>6 674 336</td><td>0,89</td></tr>
+    <tr><td>65 Jahre und älter</td><td>0</td><td>295 903</td><td>50</td><td>4 602 808</td><td>0,00</td></tr>
+  </table>
+  <p class="fussnote">Quelle: Ausgabedatei <code>ergebnisse/opfer_stratifiziert.csv</code>,
+  Zeilen „je Schicht"; Skript-Schritt 08, Abschnitt F. Die Beilage führt
+  neun Altersklassen.</p>
+  <p>Die Gruppe mit nichtösterreichischer Staatsangehörigkeit hat
+  vergleichsweise wenige Frauenjahre ab 65 Jahren: 295 903 gegenüber
+  4 602 808. Vor der Bereinigung zählt diese Altersklasse bei ihr also
+  weniger. Das kann ein rohes Verhältnis verzerren.</p>
+  <p>Die nächste Tabelle zeigt für beide Zählungen die drei Verfahren:
+  roh, nach dem <strong>Mantel-Haenszel-Verfahren</strong> (eine
+  Zusammenfassung der Verhältnisse je Altersgruppe) und standardisiert
+  (die Raten beider Gruppen, umgerechnet auf dieselbe
+  Altersstruktur).</p>
+  <h3>Zwei Zählungen, drei Verfahren</h3>
+  <table>
+    <tr><th>Zählung</th><th>Verfahren</th><th>Verhältnis</th><th>95-%-Intervall</th></tr>
+    <tr><td>Opfer, Beilage 2019–2023</td><td>roh</td><td>1,22</td><td>0,85 bis 1,75</td></tr>
+    <tr><td>Opfer, Beilage 2019–2023</td><td>Mantel-Haenszel</td><td>1,28</td><td>0,87 bis 1,89</td></tr>
+    <tr><td>Opfer, Beilage 2019–2023</td><td>standardisiert</td><td>0,97</td><td>—</td></tr>
+    <tr><td>Tatverdächtige, IKF-Tabelle 2010–2020</td><td>roh</td><td>2,84</td><td>2,42 bis 3,32</td></tr>
+    <tr><td>Tatverdächtige, IKF-Tabelle 2010–2020</td><td>Mantel-Haenszel</td><td>2,56</td><td>2,18 bis 3,02</td></tr>
+    <tr><td>Tatverdächtige, IKF-Tabelle 2010–2020</td><td>standardisiert</td><td>2,34</td><td>—</td></tr>
+  </table>
+  <p class="fussnote">Quelle: Ausgabedateien <code>ergebnisse/opfer_stratifiziert.csv</code>
+  und <code>ergebnisse/ikf_a40_stratifiziert.csv</code>, Zeilen „roh",
+  „Mantel-Haenszel" und „standardisiert"; Skript-Schritt 08. Für das
+  standardisierte Verhältnis rechnen die Skripte kein Intervall.</p>
+  <p>Die beiden Zählungen verhalten sich unterschiedlich:</p>
+  <ul>
+    <li><strong>Bei den Opfern</strong> ändern die Berechnung je
+    Altersgruppe und die Standardisierung das Bild. Roh und nach
+    Mantel-Haenszel liegt das Verhältnis über 1, standardisiert mit 0,97
+    darunter. Beide Intervalle schließen den Wert 1 ein. Ob über oder
+    unter 1, lässt sich bei diesen Zahlen nicht entscheiden. Die Richtung
+    hängt am Verfahren, nicht an den Fällen.</li>
+    <li><strong>Bei den Tatverdächtigen der IKF-Tabelle</strong> bleiben
+    alle drei Verfahren über 1. Das Mantel-Haenszel-Verhältnis liegt 9,6 %
+    unter dem rohen Verhältnis; die Größenordnung ändert sich nicht. Die
+    Intervalle schließen den Wert 1 nicht ein.</li>
+  </ul>
+  <div class="callout tipp">
+    <span class="label">Simpson-Paradoxon — eine Möglichkeit</span>
+    <p>Ein Simpson-Paradoxon liegt vor, wenn ein Vergleich für die ganze
+    Gruppe in eine Richtung zeigt und in den Untergruppen in die andere.
+    In den beiden Auswertungen dieser Seite ist das nicht zu beobachten:
+    Die Verhältnisse je Altersgruppe liegen teils über und teils unter
+    dem rohen Wert, sie zeigen aber nicht durchgehend in die
+    entgegengesetzte Richtung. Das Paradoxon bleibt eine Möglichkeit, auf
+    die man prüfen muss — keine Tatsache dieses Datensatzes.</p>
+  </div>
+  <p>Eine Grenze bleibt: Eine Bereinigung nach Alter und Geschlecht ist
+  nur für die Zweiteilung möglich. Die Bevölkerungstabelle je Staat
+  kennt weder Alter noch Geschlecht. Nach Alter bereinigte Raten je Land
+  oder je Staatengruppe gibt es in diesem Projekt daher nicht.</p>
+  <div class="callout achtung">
+    <span class="label">Merke</span>
+    <p>Dasselbe Verfahren ergibt je nach Zählung ein anderes Bild: Bei den
+    Opfern dreht erst die Standardisierung das Verhältnis unter 1; das
+    Mantel-Haenszel-Verhältnis bleibt mit 1,28 über 1. Bei den
+    Tatverdächtigen der IKF-Tabelle bleiben alle drei Verfahren deutlich
+    über 1. Eine Bereinigung reicht immer nur so weit wie die Daten.</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: alter-bereinigen">
+    <fieldset class="frage">
+      <legend class="frage-text">Was bedeutet es, ein Verhältnis nach
+      Alter zu bereinigen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-02-methodik-q8" value="0" data-grund="Falsch — die Altersklassen bleiben alle in der Rechnung, auch die jüngeren. Bereinigt wird die Gewichtung der Klassen, nicht ihre Auswahl (Antwort 6)."> Man lässt bei der Rechnung nur volljährige Tatverdächtige mit</label>
+        <label><input type="checkbox" name="km7-02-methodik-q8" value="1" data-grund="Falsch — geteilt wird durch die Personenjahre, nicht durch die Zahl der Altersgruppen. Die Zusammenfassung gewichtet jede Gruppe (Antwort 6)."> Man teilt die Fälle durch die Zahl der Altersgruppen</label>
+        <label><input type="checkbox" name="km7-02-methodik-q8" value="2" data-grund="Falsch — verglichen werden die beiden Gruppen in jeder Altersstufe miteinander. Die Gesamtbevölkerung dient nur als Nenner (Antwort 6)."> Man vergleicht die Fälle jeder Altersgruppe mit der Gesamtbevölkerung</label>
+        <label><input type="checkbox" name="km7-02-methodik-q8" value="3" data-richtig data-grund="Richtig — bereinigen heißt: So rechnen, als hätten beide Gruppen dieselbe Altersstruktur. In Schritt 2 steht für jede Altersklasse ein eigenes Verhältnis (Antwort 6)."> Man rechnet so, als hätten beide Gruppen dieselbe Altersstruktur</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Zwei Zählungen, dieselbe Auswertung: Was
+      stimmt über die Ergebnisse in Antwort 6?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-02-methodik-q9" value="0" data-grund="Falsch — in der Auswertung der Opfer liegen roh 1,22 und Mantel-Haenszel 1,28 über 1, standardisiert 0,97 darunter. Das ist keine Umkehrung in beiden Auswertungen (Antwort 6)."> Die Bereinigung dreht in beiden Auswertungen das Verhältnis um</label>
+        <label><input type="checkbox" name="km7-02-methodik-q9" value="1" data-richtig data-grund="Richtig — bei den Opfern reichen die Intervalle von 0,85 bis 1,75 und von 0,87 bis 1,89. Beide schließen den Wert 1 ein (Antwort 6)."> Bei den Opfern schließt jedes Intervall den Wert 1 ein</label>
+        <label><input type="checkbox" name="km7-02-methodik-q9" value="2" data-grund="Falsch — ein standardisiertes Verhältnis hat in den Ausgabedateien kein Intervall. Die Skripte rechnen es dort nicht (Antwort 6)."> Ein standardisiertes Verhältnis hat in der Auswertung immer ein Intervall</label>
+        <label><input type="checkbox" name="km7-02-methodik-q9" value="3" data-richtig data-grund="Richtig — bei den Tatverdächtigen der IKF-Tabelle liegen die Verhältnisse bei 2,84, 2,56 und 2,34. Alle drei liegen deutlich über 1 (Antwort 6)."> Bei den Tatverdächtigen der IKF-Tabelle bleiben alle Verfahren über 1</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Warum ist eine Bereinigung nach Alter in
+      diesem Projekt nur für die Zweiteilung möglich?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-02-methodik-q10" value="0" data-richtig data-grund="Richtig — die Bevölkerungstabelle je Staat kennt weder Alter noch Geschlecht. Deshalb geht die Bereinigung nur für Österreich gegen nicht Österreich (Antwort 6)."> Die Bevölkerungstabelle je Staat kennt kein Alter und kein Geschlecht</label>
+        <label><input type="checkbox" name="km7-02-methodik-q10" value="1" data-grund="Falsch — das Verfahren fasst Verhältnisse über beliebig viele Schichten zusammen. Hier sind es in beiden Auswertungen je neun Altersgruppen (Antwort 6)."> Das Mantel-Haenszel-Verfahren braucht mehr als zwei Gruppen</label>
+        <label><input type="checkbox" name="km7-02-methodik-q10" value="2" data-grund="Falsch — die Beilage führt neun Altersklassen von „unter 6 J." bis „65 und älter". Die letzte Klasse ist offen (Antwort 6)."> Die Altersklassen der Beilage enden schon bei 65 Jahren</label>
+        <label><input type="checkbox" name="km7-02-methodik-q10" value="3" data-grund="Falsch — die Personenjahre je Altersklasse sind groß genug, zum Beispiel 4 602 808 Frauenjahre ab 65. Das Hindernis sind die fehlenden Angaben je Staat (Antwort 6)."> Die Personenjahre in den Altersklassen sind zu klein</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section id="antwort-7">
+  <h2>Antwort 7 — Das Messinstrument und den Zeitraum wechseln</h2>
+  <p>Anders als bisher: Nicht mehr die Herangehensweise an derselben
+  Zählung wechselt, sondern die Zählung selbst. Zwei Stellen zählen zum
+  selben Thema und kommen auf verschiedene Zahlen.</p>
+  <h3>Ein Jahr, zwei Instrumente: 2023</h3>
+  <table>
+    <tr><th>Instrument</th><th>Was gezählt wird</th><th>Zahl für 2023</th></tr>
+    <tr><td>Polizeiliche Kriminalstatistik (PKS)</td><td>Vollendete Tötungen weiblicher Opfer, alle Tötungen nach § 75 StGB</td><td>42</td></tr>
+    <tr><td>Femizid-Zählung der AÖF (Autonome Österreichische Frauenhäuser), Hauptliste</td><td>Femizide laut Medienauswertung, gezählt in Zeilen</td><td>25</td></tr>
+    <tr><td>Dieselbe AÖF-Liste, gezählt in Nummern</td><td>Eine Zeile der Liste führt zwei Nummern („11/12")</td><td>26</td></tr>
+  </table>
+  <p class="fussnote">Quelle: Ausgabedatei <code>ergebnisse/instrumente_zeitraum.csv</code>
+  und Lauf von <code>runbook.R</code>, Skript-Schritt 09, Abschnitt H.</p>
+  <p>Die Differenz zwischen PKS und AÖF-Hauptliste beträgt 17 Fälle. Die
+  Skripte geben sie als AÖF-Zahl minus PKS-Zahl aus: −17.</p>
+  <p>Beide Zahlen sind richtig. Sie messen nur nicht dasselbe. Die PKS
+  zählt nach dem Straftatbestand: jede vollendete Tötung eines weiblichen
+  Opfers. Die AÖF wertet Medienberichte nach ihrer Femizid-Definition
+  aus. Österreich kennt keinen eigenen Straftatbestand „Femizid". Was
+  unter dem Wort verstanden wird, entscheidet also, welche Fälle
+  gezählt werden.</p>
+  <p>Ein drittes Instrument misst wieder anders: Die IKF-Studie wertet
+  Gerichtsakten aus und ordnet die Fälle nach einer festgelegten
+  Definition des Begriffs Femizid ein. Sie berichtet über andere
+  Zeiträume als die Beilage und die Liste.</p>
+  <h3>Sieben Jahre, zwei Reihen: 2019 bis 2025</h3>
+  <p>Jetzt wechselt der Zeitraum. Die PKS-Beilage endet 2023, die
+  AÖF-Liste reicht bis 2025. Für 2024 und 2025 gibt es daher nur die
+  AÖF-Zahl.</p>
+  <table>
+    <tr><th>Jahr</th><th>PKS: vollendete Tötungen weiblicher Opfer</th><th>95-%-Intervall</th><th>AÖF: Zeilen der Hauptliste</th><th>Nummern der Liste</th><th>95-%-Intervall</th></tr>
+    <tr><td>2019</td><td>39</td><td>27,7 bis 53,3</td><td>20</td><td>22</td><td>12,2 bis 30,9</td></tr>
+    <tr><td>2020</td><td>31</td><td>21,1 bis 44,0</td><td>24</td><td>24</td><td>15,4 bis 35,7</td></tr>
+    <tr><td>2021</td><td>36</td><td>25,2 bis 49,8</td><td>30</td><td>31</td><td>20,2 bis 42,8</td></tr>
+    <tr><td>2022</td><td>39</td><td>27,7 bis 53,3</td><td>29</td><td>29</td><td>19,4 bis 41,6</td></tr>
+    <tr><td>2023</td><td>42</td><td>30,3 bis 56,8</td><td>25</td><td>26</td><td>16,2 bis 36,9</td></tr>
+    <tr><td>2024</td><td>—</td><td>—</td><td>27</td><td>27</td><td>17,8 bis 39,3</td></tr>
+    <tr><td>2025</td><td>—</td><td>—</td><td>17</td><td>18</td><td>9,9 bis 27,2</td></tr>
+  </table>
+  <p class="fussnote">Quelle: Ausgabedatei <code>ergebnisse/instrumente_zeitraum.csv</code>;
+  Skript-Schritt 09, Abschnitt I.</p>
+  <p>Das Jahr ist das Jahr der Tat laut Datum, nicht das Jahr der Liste.
+  Eine Zeile der Liste 2024 trägt ein Datum aus dem Jahr 2025; sie zählt
+  deshalb dort.</p>
+  <p>Die Intervalle von Nachbarjahren überlappen überall: bei der PKS in
+  4 von 4 Paaren, bei der AÖF in 6 von 6 Paaren. Überlappen sich zwei
+  Intervalle, liegt der Jahresunterschied noch im Bereich der
+  Zufallsschwankung. Das ist ein grobes Kriterium: Aus überlappenden
+  Intervallen kann man nicht schließen, dass die Zahlen gleich sind. Aus
+  nicht überlappenden nicht, dass sie sich unterscheiden.</p>
+  <p>Die Skripte rechnen dazu eine grobe Schätzung: Um wie viele Fälle
+  müsste ein Jahr über dem Vorjahr liegen, damit sich die Intervalle
+  nicht mehr überlappen? Nach den exakten Intervallen sind das bei der
+  PKS 27 bis 31 Fälle mehr, bei der AÖF 23 bis 27 Fälle mehr. Eine
+  Faustregel (rund das Vierfache der Wurzel der Zahl) ergibt mit 24
+  und 20 Fällen eine ähnliche, etwas kleinere Größenordnung. Das ist
+  eine Größenordnung und keine Schwelle — eine grobe Schätzung.</p>
+  <div class="callout achtung">
+    <span class="label">Merke</span>
+    <p>Dieselbe Frage, ein anderes Messinstrument oder ein anderer
+    Zeitraum: Schon stehen andere Zahlen in der Tabelle. Wer zwei Zahlen
+    vergleicht, fragt zuerst: Wurde zweimal dasselbe gezählt, im selben
+    Zeitraum?</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: instrument-und-zeitraum">
+    <fieldset class="frage">
+      <legend class="frage-text">Für 2023 stehen zwei Zahlen nebeneinander:
+      42 und 26. Was stimmt?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-02-methodik-q11" value="0" data-richtig data-grund="Richtig — die PKS zählt 42 vollendete Tötungen weiblicher Opfer, die AÖF-Liste führt 26 Nummern. Beide Zahlen sind richtig, sie messen Verschiedenes (Antwort 7)."> Beide Zahlen sind richtig, sie zählen Verschiedenes</label>
+        <label><input type="checkbox" name="km7-02-methodik-q11" value="1" data-grund="Falsch — die eine Zahl zählt Tötungen nach dem Straftatbestand, die andere Femizide nach einer Definition aus Medienberichten. Keine ist die genauere (Antwort 7)."> Die kleinere Zahl ist die genauere von den beiden</label>
+        <label><input type="checkbox" name="km7-02-methodik-q11" value="2" data-richtig data-grund="Richtig — die PKS zählt Tötungen nach dem Straftatbestand Mord, die AÖF wertet Medienberichte nach ihrer Femizid-Definition aus (Antwort 7)."> Die eine zählt Tötungen, die andere Femizide laut Definition</label>
+        <label><input type="checkbox" name="km7-02-methodik-q11" value="3" data-grund="Falsch — die Differenz ist der Abstand zweier Zählungen, keine Zahl ungeklärter Fälle. Die Skripte geben AÖF-Hauptliste minus PKS-Zahl mit −17 an (Antwort 7)."> Die Differenz zwischen den Zahlen sind ungeklärte Fälle</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Ein Jahr liegt mit seiner Zahl über dem
+      Vorjahr. Was folgt daraus?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-02-methodik-q12" value="0" data-grund="Falsch — der Zeitraum entscheidet mit, welche Zahlen es überhaupt gibt. Die PKS-Beilage endet 2023, die AÖF-Liste reicht bis 2025 (Antwort 7)."> Der Zeitraum ändert nichts an der Aussage</label>
+        <label><input type="checkbox" name="km7-02-methodik-q12" value="1" data-richtig data-grund="Richtig — das ist ein grobes Kriterium. Hier überlappen alle Paare: PKS 4 von 4, AÖF 6 von 6 (Antwort 7)."> Überlappende Intervalle deuten auf einen Unterschied im Bereich der Zufallsschwankung</label>
+        <label><input type="checkbox" name="km7-02-methodik-q12" value="2" data-grund="Falsch — nach den exakten Intervallen braucht es bei der PKS 27 bis 31 und bei der AÖF 23 bis 27 Fälle mehr, bis die Intervalle auseinanderliegen (Antwort 7, grobe Schätzung)."> Ein Unterschied von wenigen Fällen genügt schon</label>
+        <label><input type="checkbox" name="km7-02-methodik-q12" value="3" data-richtig data-grund="Richtig — die PKS-Beilage endet 2023, die AÖF-Liste reicht bis 2025. Für 2024 und 2025 gibt es nur eine Reihe (Antwort 7)."> Zwei Quellen mit verschiedenen Zeiträumen sind nicht direkt vergleichbar</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">In der PKS stehen für 2022 und 2023 die
+      Zahlen 39 und 42. Was lässt sich daraus sagen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-02-methodik-q13" value="0" data-grund="Falsch — die Intervalle reichen von 27,7 bis 53,3 und von 30,3 bis 56,8. Sie überlappen deutlich; ein Anstieg lässt sich nicht ausmachen (Antwort 7)."> Die Tötungen haben zugenommen, denn 42 ist mehr als 39</label>
+        <label><input type="checkbox" name="km7-02-methodik-q13" value="1" data-grund="Falsch — die Zahlen stammen aus derselben Beilage und derselben Zählung. Sie sind vergleichbar, nur ihre Unsicherheit ist groß (Antwort 7)."> Die beiden Zahlen sind nicht vergleichbar, denn sie stammen aus zwei Quellen</label>
+        <label><input type="checkbox" name="km7-02-methodik-q13" value="2" data-richtig data-grund="Richtig — die Intervalle überlappen sich (27,7 bis 53,3 und 30,3 bis 56,8). Der Unterschied von drei Fällen liegt im Bereich der Zufallsschwankung (Antwort 7)."> Die Intervalle überlappen sich, ein Anstieg ist nicht auszumachen</label>
+        <label><input type="checkbox" name="km7-02-methodik-q13" value="3" data-grund="Falsch — ob die Tötungen stabil bleiben, zeigt erst die Reihe über mehrere Jahre. Hier überlappen alle vier Nachbarjahrespaare ihre Intervalle (Antwort 7)."> Die Zahlen sind stabil, weil sie so nah beieinanderliegen</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section id="chi-quadrat">
+  <h2>Was der Chi-Quadrat-Test kann und was nicht</h2>
+  <p>Die Lektion KM7-02 hat den Chi-Quadrat-Test eingeführt. Hier blickt
+  die Seite auf die drei Tafeln und den Anpassungstest aus Schritt 05
+  zurück und fragt: Was leistet der Test bei diesen Daten, und wo hört
+  er auf?</p>
+  <p>Das Zeichen X² steht für die Testgröße. Je weiter das Beobachtete
+  vom Erwarteten abweicht, desto größer wird sie. Die
+  <strong>Freiheitsgrade</strong> geben an, wie viele Zellen einer
+  Tabelle frei schwanken können, wenn die Randsummen feststehen. Der
+  p-Wert sagt, wie wahrscheinlich eine mindestens so große Abweichung
+  allein durch Zufall wäre.</p>
+  <p>Die Tabelle zeigt, was die Tests aus Schritt 05 ergeben haben.</p>
+  <h3>Die Tests aus Schritt 05 im Rückblick</h3>
+  <table>
+    <tr><th>Tafel</th><th>Gezählt</th><th>n</th><th>X²</th><th>p</th><th>Bemerkung</th></tr>
+    <tr><td>Tafel 1: Herkunft × Delikt</td><td>Tatverdächtige, PKS-Beilage 2019–2023</td><td>406</td><td>13,7</td><td>0,0011</td><td>Alle erwarteten Häufigkeiten liegen über 5. Cramérs V: 0,18.</td></tr>
+    <tr><td>Tafel 2: Bundesland × Jahr</td><td>Opfer vollendeter Morde an Frauen, PKS-Beilage 2019–2023</td><td>187</td><td>31,7</td><td>0,48</td><td>69 % der erwarteten Häufigkeiten liegen unter 5: Die Faustregel ist verletzt. Per Simulation gerechnet ergibt sich p von 0,4954.</td></tr>
+    <tr><td>Tafel 3: Beziehung × Herkunft</td><td>Fälle der AÖF-Listen 2019–2026</td><td>87</td><td>5,3</td><td>0,26</td><td>44 % der erwarteten Häufigkeiten liegen unter 5. Exakter Test nach Fisher, simuliert: p von 0,2447 (der Zufallsgenerator ist festgelegt, das Ergebnis ist bei jedem Lauf gleich).</td></tr>
+    <tr><td>Anpassungstest (Schritt 05)</td><td>Tatverdächtige 2019–2023 gegen drei Bevölkerungsanteile</td><td>406</td><td>199,1</td><td>kleiner als 0,001</td><td>Sollverteilung: Anteile der IKF-Studie für die Bevölkerung 2010 bis 2020 (85,9 %, 7,3 %, 6,8 %).</td></tr>
+  </table>
+  <p class="fussnote">Quelle: Ausgabedatei <code>ergebnisse/tests.csv</code>
+  (X² und p der Tafeln 1 bis 3) und Lauf von <code>runbook.R</code>,
+  Schritt 05 (n, Anteile der erwarteten Häufigkeiten unter 5, Cramérs V,
+  simulierte p-Werte, Anpassungstest); n der Tafeln aus
+  <code>ergebnisse/tafel1_herkunft_delikt.csv</code>,
+  <code>ergebnisse/tafel2_bundesland_jahr.csv</code> und
+  <code>ergebnisse/tafel3_beziehung_herkunft.csv</code>.</p>
+  <p>Bei Tafel 2 ist die Faustregel verletzt: Liegen viele erwartete
+  Häufigkeiten unter 5, stimmt die Näherung des Tests nicht mehr. Zwei
+  Auswege führen weiter. Man kann den p-Wert per Simulation bestimmen:
+  Der Computer zieht zehntausend zufällige Tabellen mit denselben
+  Randsummen und zählt, wie oft sie mindestens so stark abweichen. Oder
+  man wechselt zum exakten Test nach Fisher, der bei größeren Tafeln
+  ebenfalls simuliert wird.</p>
+  <p>Zur Faustregel gehört auch, was sie nicht sagt: Sie prüft nur, ob
+  die Näherung trägt. Ein p-Wert über 0,05 bedeutet, dass kein
+  Zusammenhang über die Zufallsschwankung hinaus nachweisbar ist. Er
+  bedeutet nicht, dass es keinen gibt.</p>
+  <h3>Was der Test kann</h3>
+  <ul>
+    <li>Er braucht nur eine Tabelle mit gezählten Fällen — keinen Nenner
+    und keine Messreihe.</li>
+    <li>Er beantwortet die Frage, ob ein Zusammenhang über die
+    Zufallsschwankung hinausgeht.</li>
+    <li>Die erwarteten Häufigkeiten zeigen, wie die Tabelle ohne
+    Zusammenhang aussehen würde. Die standardisierten Residuen zeigen, in
+    welchen Zellen die Tabelle davon abweicht.</li>
+    <li>Für die Größe des Zusammenhangs gibt es ein eigenes Maß, Cramérs
+    V. Bei den drei Tafeln liegt es bei 0,18, 0,21 und 0,17 — jeweils
+    nahe an null, also ein schwacher Zusammenhang.</li>
+  </ul>
+  <h3>Was der Test nicht kann</h3>
+  <ul>
+    <li><strong>Er braucht genug große erwartete Häufigkeiten.</strong>
+    Sonst stimmt seine Näherung nicht mehr (Tafel 2 und Tafel 3).</li>
+    <li><strong>Er reagiert auf die Fallzahl.</strong> Mit vielen Fällen
+    wird auch eine kleine Abweichung signifikant (Antwort 5:
+    n = 6 187).</li>
+    <li><strong>Er sagt nichts über Richtung, Größe und Ursachen.</strong>
+    Ein kleiner p-Wert nennt keine Richtung und keinen Grund.</li>
+    <li><strong>Er erwartet unabhängige Beobachtungen.</strong> Ein
+    Tatverdächtiger kann in mehreren Jahren gezählt werden; dieselbe
+    Person steckt dann mehrfach in derselben Zahl.</li>
+    <li><strong>Ein Anpassungstest ist nur so gut wie seine
+    Sollverteilung.</strong> Wechselt die Sollverteilung, wechselt X²
+    (Antwort 5: 4 045,9 gegenüber 6 141,1).</li>
+  </ul>
+  <div class="callout achtung">
+    <span class="label">Merke</span>
+    <p>Ein Chi-Quadrat-Test sagt, ob gezählte Zahlen zusammenhängen. Er
+    sagt nicht, warum. Und bei vielen Fällen sagt er schnell ja.</p>
+  </div>
+</section>
+
+<section id="horizont">
+  <h2>Grenzen unseres Horizonts</h2>
+  <p>Dieses Projekt ist nicht das Ende der Statistik. Die folgenden
+  Verfahren leisten mehr als das, was diese Seite zeigt. Sie stehen hier
+  nicht oder nur am Rand drin.</p>
+  <h3>Poisson-Modell mit Verschiebung (Offset)</h3>
+  <p>Die Intervalle für Anzahlen und Raten auf dieser Seite stammen aus
+  der Poisson-Verteilung; die Intervalle der Verhältnisse in Antwort 6
+  sind Näherungen. Die Poisson-Verteilung beschreibt, wie oft ein
+  seltenes Ereignis in einer festen Zeit eintritt. Ein Poisson-Modell kann mehrere Einflüsse gleichzeitig
+  rechnen, etwa Altersgruppe und Staatsangehörigkeit. Der „Offset" ist
+  dabei der Nenner: Er geht als bekannte Größe in die Rechnung ein. In
+  diesem Projekt fehlt dafür die Gliederung nach Alter je Staat. Das
+  Modell bliebe deshalb bei der Zweiteilung.</p>
+  <h3>Standardisierte Mortalitäts- oder Inzidenzratio (SMR/SIR)</h3>
+  <p>Die standardisierte Ratio vergleicht die beobachteten Fälle mit den
+  Fällen, die zu erwarten wären, hätte eine Gruppe in jeder Altersgruppe
+  die Rate der Gesamtbevölkerung. Anders als das standardisierte
+  Verhältnis in Antwort 6 hat sie ein Intervall. Für die Zweiteilung
+  ließe sie sich aus den Tabellen von Schritt 08 rechnen. Die Skripte
+  tun das bislang nicht.</p>
+  <h3>Mantel-Haenszel</h3>
+  <p>Das Mantel-Haenszel-Verfahren fasst Verhältnisse über Schichten
+  hinweg zusammen. In Schritt 08 ist es von Hand gerechnet: eine Formel
+  für das Verhältnis und eine für seine Unsicherheit. Es bereinigt nur
+  nach den Schichten, die man ihm vorgibt — hier nach dem Alter. Nach
+  dem Anzeigeverhalten oder nach dem Staatsbürgerschaftsrecht bereinigt
+  es nicht, weil dafür die Daten fehlen.</p>
+  <h3>Gerichtete azyklische Graphen (DAGs)</h3>
+  <p>Ein DAG ist eine Zeichnung aus Pfeilen: Was beeinflusst was? Er
+  hilft zu überlegen, welche Größe man bereinigen muss und welche nicht.
+  Er zeigt keine Ursachen — denken muss man sie selbst. Für dieses
+  Projekt ließe sich ein DAG mit den drei Einflüssen aus Antwort 2
+  skizzieren. Prüfen lässt er sich hier nur zum Teil.</p>
+  <h3>Empirisches Bayes (kleine Flächen)</h3>
+  <p>Verfahren für „kleine Flächen" sind für seltene Ereignisse in kleinen
+  Gruppen gemacht. Sie leihen sich Information von der Gesamtzahl: Die
+  Rate einer kleinen Gruppe wird in Richtung des Gesamtwerts gezogen,
+  je kleiner die Gruppe, desto stärker. Das passt zu Antwort 2 und
+  Antwort 3: Es schätzt eine kleine Zahl neu, statt sie
+  auszuschließen. Hier kommt nur die einfachere Regel aus Antwort 4 zum
+  Einsatz.</p>
+  <h3>Survey-Gewichte</h3>
+  <p>Umfragen erreichen manche Gruppen besser als andere. Survey-Gewichte
+  heben die Antworten unterrepräsentierter Gruppen an, damit die
+  Stichprobe der Bevölkerung ähnlicher wird. Sie gehören zu Befragungen,
+  nicht zu einer Statistik wie der PKS, die alle angezeigten Fälle
+  erfasst. Hier kommen sie nicht vor. Die Frage nach den nicht
+  angezeigten Fällen bleibt aber auch ohne sie bestehen.</p>
+  <h3>Statistikgeheimnis</h3>
+  <p>Das Statistikgeheimnis regelt den Umgang mit Einzelangaben aus
+  Bundesstatistiken. Was es erlaubt und was es verbietet, steht mit den
+  Gesetzesstellen belegt in der
+  <a href="../../../SA-08-wer-darf-die-daten-sehen/lesson.html">Lektion SA-08 —
+  Wer darf die Daten sehen?</a>; hier wird es nicht wiederholt. Für
+  diese Seite heißt es nur so viel: Eine Auswertung kann an den Daten
+  scheitern, bevor die Rechnung beginnt. Ob das Statistikgeheimnis der
+  Grund dafür ist, lässt sich von hier aus nicht sagen.</p>
+
+  <div class="quiz" data-titel="Quiz: chi-quadrat-und-grenzen">
+    <fieldset class="frage">
+      <legend class="frage-text">Wann ist der Chi-Quadrat-Test nach der
+      Faustregel nicht mehr brauchbar?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-02-methodik-q14" value="0" data-grund="Falsch — Tafel 1 hat zwei Spalten und besteht den Test sauber: Alle erwarteten Häufigkeiten liegen über 5 (Abschnitt zum Chi-Quadrat-Test)."> Wenn die Tabelle mehr als zwei Spalten hat</label>
+        <label><input type="checkbox" name="km7-02-methodik-q14" value="1" data-grund="Falsch — eine hohe Fallzahl macht einen Test nicht unbrauchbar. Sie macht kleine Abweichungen signifikant; das ist eine andere Schwäche (Antwort 5)."> Wenn die Fallzahl sehr groß ist</label>
+        <label><input type="checkbox" name="km7-02-methodik-q14" value="2" data-grund="Falsch — ein p-Wert über 0,05 heißt: Kein Zusammenhang über die Zufallsschwankung hinaus nachweisbar. Der Test war trotzdem brauchbar (Tafel 2: p = 0,48)."> Wenn der p-Wert über 0,05 liegt</label>
+        <label><input type="checkbox" name="km7-02-methodik-q14" value="3" data-richtig data-grund="Richtig — bei Tafel 2 liegen 69 % der erwarteten Häufigkeiten unter 5. Dann stimmt die Näherung nicht mehr; Auswege sind Simulation oder der exakte Test (Abschnitt zum Chi-Quadrat-Test)."> Wenn viele erwartete Häufigkeiten unter 5 liegen</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen über den
+      Anpassungstest stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-02-methodik-q15" value="0" data-richtig data-grund="Richtig — der Test vergleicht die gezählte Verteilung mit der Sollverteilung. Weicht sie ab, wird X² groß (Antwort 5)."> Die Verteilung der Tatverdächtigen weicht von der Sollverteilung ab</label>
+        <label><input type="checkbox" name="km7-02-methodik-q15" value="1" data-grund="Falsch — ein Test stellt keine Ursachen fest. Anzeigeverhalten, Alters- und Geschlechtsstruktur und Staatsbürgerschaftsrecht bleiben unbereinigt (Antwort 2 und Antwort 5)."> Die Herkunft ist die Ursache der Tat</label>
+        <label><input type="checkbox" name="km7-02-methodik-q15" value="2" data-richtig data-grund="Richtig — dieselbe Dreiteilung ergibt gegen die Bevölkerungsanteile X² = 4 045,9 und gegen die IKF-Anteile X² = 6 141,1 (Antwort 5)."> Das Ergebnis hängt an der gewählten Sollverteilung</label>
+        <label><input type="checkbox" name="km7-02-methodik-q15" value="3" data-grund="Falsch — X² wächst mit der Fallzahl. Die Größe des Zusammenhangs misst Cramérs V; bei den drei Tafeln liegt es bei 0,18, 0,21 und 0,17 (Abschnitt zum Chi-Quadrat-Test)."> Die Höhe von X² zeigt, wie groß der Zusammenhang ist</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Schwächen des Chi-Quadrat-Tests
+      treffen auf dieses Projekt zu?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-02-methodik-q16" value="0" data-richtig data-grund="Richtig — die Skripte weisen darauf hin: Ein Tatverdächtiger kann in mehreren Jahren gezählt werden. Dieselbe Person steckt dann mehrfach in einer Zahl (Skript-Schritt 06, Regel für die Personenjahre)."> Ein Tatverdächtiger kann in mehreren Jahren gezählt werden</label>
+        <label><input type="checkbox" name="km7-02-methodik-q16" value="1" data-richtig data-grund="Richtig — in Antwort 5 stehen 6 187 Fälle hinter den Tests. Bei so vielen Fällen wird auch eine kleine Abweichung signifikant (Antwort 5)."> Die Fallzahl macht auch kleine Abweichungen signifikant</label>
+        <label><input type="checkbox" name="km7-02-methodik-q16" value="2" data-grund="Falsch — der Test prüft, ob gezählte Zahlen zusammenhängen, nicht warum. Für Ursachen braucht es mehr als einen p-Wert (Antwort 5)."> Der Test prüft Ursachen, wenn die Fallzahl ausreicht</label>
+        <label><input type="checkbox" name="km7-02-methodik-q16" value="3" data-richtig data-grund="Richtig — ein kleiner p-Wert nennt weder eine Richtung noch einen Grund. Die Richtung steht erst in den Zellen der Tafel selbst (Abschnitt zum Chi-Quadrat-Test)."> Der Test sagt nichts über die Richtung des Zusammenhangs</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section id="checkliste">
+  <h2>Checkliste: Darf man dieser Statistik trauen?</h2>
+  <p>Sieben Fragen. Jede führt zu dem Abschnitt, der sie zeigt.</p>
+  <ol>
+    <li><strong>Wer hat gezählt, und was genau?</strong> — PKS, AÖF und
+    IKF-Studie zählen Verschiedenes, und die Beilage zählt Tatverdächtige,
+    nicht Verurteilte (<a href="#antwort-7">Antwort 7</a>).</li>
+    <li><strong>Fehlt der Nenner?</strong> — Ohne zweiten Maßstab gibt es
+    kein „viel" und kein „wenig"
+    (<a href="#ausgangszahl">Die Ausgangszahl</a> und
+    <a href="#antwort-2">Antwort 2</a>).</li>
+    <li><strong>Wie unsicher ist die Zahl?</strong> — Zu jeder Rate gehört
+    ein Intervall (<a href="#antwort-3">Antwort 3</a>).</li>
+    <li><strong>Wer wurde weggelassen oder zusammengefasst?</strong> —
+    Mindestgrößen und Gruppen ändern die Liste
+    (<a href="#antwort-4">Antwort 4</a> und
+    <a href="#antwort-5">Antwort 5</a>).</li>
+    <li><strong>Wurde bereinigt, und wonach?</strong> — Das Verhältnis
+    hängt an der Zählung und an den Schichten, nach denen bereinigt
+    wurde (<a href="#antwort-6">Antwort 6</a>).</li>
+    <li><strong>Welches Messinstrument, welcher Zeitraum?</strong> — Zwei
+    Quellen zählen dasselbe Thema verschieden und über verschiedene
+    Jahre (<a href="#antwort-7">Antwort 7</a>).</li>
+    <li><strong>Was behauptet die Schlagzeile darüber hinaus?</strong> —
+    Ein Test zeigt Abweichungen, keine Ursachen
+    (<a href="#antwort-5">Antwort 5</a> und
+    <a href="#chi-quadrat">der Abschnitt zum Chi-Quadrat-Test</a>).</li>
+  </ol>
+</section>
+
+<footer class="navi">
+  <p><strong>Quellen dieser Seite (Stand 4. Dezember 2026):</strong>
+  Beilage zur Anfragebeantwortung
+  <a href="https://www.parlament.gv.at/dokument/XXVIII/AB/4981/imfname_1761167.pdf">4981/AB</a>
+  · Beilage zur Anfragebeantwortung
+  <a href="https://www.parlament.gv.at/gegenstand/XXVII/AB/17838">17838/AB</a>
+  zur Anfrage <a href="https://www.parlament.gv.at/gegenstand/XXVII/J/18374">18374/J</a>
+  · <a href="https://www.aoef.at/index.php/zahlen-und-daten/femizide-in-oesterreich">Femizid-Zählung der AÖF</a>
+  · Statistik Austria:
+  <a href="https://www.statistik.at/fileadmin/pages/407/Bev_Staatsangeh_Bundesland_Zeitreihe.ods">Bevölkerung zu Jahresbeginn nach Staatsangehörigkeit</a>
+  und <a href="https://www.statistik.at/fileadmin/pages/404/JDBev_Alter_Geschlecht_Staatsangeh_Bundesl_ab2004.ods">Bevölkerung im Jahresdurchschnitt nach Alter, Geschlecht und Staatsangehörigkeit</a>
+  · IKF-Studie: Haller, Birgitt / Eberhardt, Viktoria / Temel, Brigitte
+  (2023): <em>Untersuchung Frauenmorde — eine quantitative und
+  qualitative Analyse</em>. Wien.</p>
+  <p>Jede Zahl stammt aus einem Lauf von <code>Rscript runbook.R</code>
+  im Projektordner am 4. Dezember 2026. Die Skripte rechnen
+  Verhältnisse. Sie deuten sie nicht.</p>
+  <p>Zurück: <a href="README.md">README des Projekts</a> ·
+  <a href="daten/README.md">README der Daten</a> ·
+  <a href="../../lesson.html">Lektion KM7-02 — Der Chi-Quadrat-Test</a> ·
+  <a href="../../aufgabe.md">Aufgabe KM7-02</a> ·
+  <a href="../../../SA-08-wer-darf-die-daten-sehen/lesson.html">Lektion
+  SA-08 — Wer darf die Daten sehen?</a></p>
+</footer>
+
+</body>
+</html>

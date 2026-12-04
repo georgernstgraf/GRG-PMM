@@ -82,6 +82,8 @@ in jeder Antwort: Es sind **angezeigte** Tatverdächtige je Einwohner, und sie
 hängen ab vom **Anzeigeverhalten**, von der **Alters- und Geschlechtsstruktur**
 und vom **Staatsbürgerschaftsrecht** — zu keinem der drei liegen hier Daten
 vor. Die Grenzen des Nenners je Staat stehen in [`daten/README.md`](daten/README.md).
+Als Lese-Seite mit Quizfragen führt [`methodik.html`](methodik.html) durch
+diese sieben Antworten („Eine Frage, mehrere Antworten").
 
 ## Warum diese Daten
 
