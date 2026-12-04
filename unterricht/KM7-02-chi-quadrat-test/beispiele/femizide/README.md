@@ -1,9 +1,8 @@
 # Femizide in Österreich — ein Chi-Quadrat-Projekt
 
 Zusatzprojekt zu [Lektion KM7-02](../../lesson.html) und
-[Aufgabe KM7-02](../../aufgabe.md). Es beginnt bei den **Rohdaten** — zwei
-unbearbeiteten CSV-Dateien aus amtlichen bzw. zivilgesellschaftlichen Quellen —
-und endet bei `chisq.test()`.
+[Aufgabe KM7-02](../../aufgabe.md). Es beginnt bei den **Rohdaten** — unbearbeiteten CSV-Dateien aus amtlichen
+bzw. zivilgesellschaftlichen Quellen — und endet bei `chisq.test()`.
 
 Alles, was du brauchst, liegt in diesem Ordner. Kein Download, keine
 Installation, keine Internetverbindung.
@@ -19,18 +18,27 @@ In RStudio: Projekt aus diesem Ordner öffnen und `runbook.R` **sourcen**
 (Strg+Shift+S). Persönliches Arbeitsverzeichnis genügt —
 `here::here()` findet den Ordner über die Datei `.here`.
 
-Voraussetzung: R mit `tidyverse`, `broom` und `here`. Sonst nichts.
+Voraussetzung: R mit `tidyverse`, `broom` und `here`. Sonst nichts. Die
+Build-Skripte unter `daten/_build/` brauchen zusätzlich Python — sie sind
+nur nötig, wenn eine Roh-CSV aus der Quelle neu entstehen soll.
+`build_nenner_land.py` kommt mit der Standardbibliothek aus, `build_nenner.py`
+braucht `odfpy`.
 
 ## Aufbau
 
 ```
-runbook.R        Einstiegspunkt, sourced die fünf Schritte
+runbook.R        Einstiegspunkt, sourced die neun Schritte
 R/01_einlesen.R  read_csv, trim_ws, glimpse — was ist angekommen?
 R/02_tidy.R      Einrückung → Spalten, pivot_longer, Summenprobe
 R/03_kodieren.R  Freitext → Kategorien (Beziehung, Herkunft, Bundesland)
 R/04_kontingenz.R die drei Kreuztabellen
 R/05_chisq.R     drei Unabhängigkeitstests + ein Anpassungstest
-daten/           Rohdaten, Mapping, Quellen (siehe daten/README.md)
+R/06_nenner.R    drei Nenner: Bevölkerung je Staat, Jahresdurchschnitt nach Alter, die § 201-Zählung
+R/07_raten.R     § 201: nur zählen, mit Nenner rechnen, Unsicherheit, Mindestgröße, Gruppen
+R/08_stratifiziert.R dasselbe Verhältnis mit Alter bereinigt (Opfer 2019–2023, IKF-Tabelle A 40)
+R/09_instrumente.R PKS gegen AÖF für 2023, Zeitraum 2019–2025 mit Intervallen
+daten/           Rohdaten, zwei Mappings, Quellen (siehe daten/README.md)
+daten/_build/    Build-Skripte: laden die Quellen frisch und erzeugen die Roh-CSVs
 ergebnisse/      Output der Skripte (nicht versioniert)
 ```
 
@@ -59,6 +67,21 @@ ergebnisse/      Output der Skripte (nicht versioniert)
 Dazu der Anpassungstest: Verteilung der Tatverdächtigen gegen die
 Bevölkerungsanteile. Er beantwortet die Frage aus der parlamentarischen
 Anfrage — und zeigt, was ein Chi-Quadrat-Test **nicht** beantwortet.
+
+## Eine Frage, mehrere Antworten
+
+Die Schritte 06–09 nehmen die Frage „Wie viele Tatverdächtige welcher
+Staatsangehörigkeit — und was sagt das aus?" und beantworten sie mehrfach,
+jedes Mal anders: nur zählen, mit Nenner rechnen, die Unsicherheit
+dazuholen, eine Mindestgröße setzen, Gruppen statt Länder vergleichen, das
+Alter bereinigen, Messinstrument und Zeitraum wechseln. Jede Antwort hängt
+an der Herangehensweise — dieselbe Zählung ergibt andere Rangfolgen, je
+nachdem ob man zählt oder rechnet, und kleine Zahlen tragen weite Intervalle.
+Die Skripte rechnen Verhältnisse, sie deuten sie nicht. Drei Grenzen bleiben
+in jeder Antwort: Es sind **angezeigte** Tatverdächtige je Einwohner, und sie
+hängen ab vom **Anzeigeverhalten**, von der **Alters- und Geschlechtsstruktur**
+und vom **Staatsbürgerschaftsrecht** — zu keinem der drei liegen hier Daten
+vor. Die Grenzen des Nenners je Staat stehen in [`daten/README.md`](daten/README.md).
 
 ## Warum diese Daten
 
