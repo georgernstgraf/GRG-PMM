@@ -224,7 +224,9 @@ will den Rechnungshof einschalten. Der Fall ist fiktiv.
 Die feine Tabelle aus Schritt 6 der Lektion zählt Tatverdächtige nach
 Bundesland, Nationalität und Jahr. Arbeitsverzeichnis ist der Projektordner des
 [Zusatzprojekts „Femizide in Österreich"](../KM7-02-chi-quadrat-test/beispiele/femizide/README.md)
-zu Lektion KM7-02.
+zu Lektion KM7-02. Wie sehr das Ergebnis davon abhängt, wie man die Daten
+auswertet, zeigt die
+[Methodik-Seite „Eine Frage, mehrere Antworten"](../KM7-02-chi-quadrat-test/beispiele/femizide/methodik.html).
 
 **Vorhersage:** Notiere vor dem Ausführen: Wie viele Zellen dieser Tabelle
 zeigen eine „1"? Ordne danach: „vorher gesagt" und „R gezählt".

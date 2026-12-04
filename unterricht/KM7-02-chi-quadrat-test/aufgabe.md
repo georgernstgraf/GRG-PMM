@@ -301,6 +301,16 @@ cd beispiele/femizide
 Rscript runbook.R
 ```
 
+**Vertiefung (optional):** Die
+[Methodik-Seite „Eine Frage, mehrere Antworten"](beispiele/femizide/methodik.html)
+nimmt dieselbe Frage — wie viele Tatverdächtige welcher
+Staatsangehörigkeit — und beantwortet sie siebenmal, jedes Mal mit einer
+anderen Herangehensweise: nur zählen, mit Nenner rechnen, die Unsicherheit
+dazuholen, eine Mindestgröße setzen, Gruppen bilden, das Alter bereinigen,
+das Messinstrument wechseln. Lies einen Abschnitt deiner Wahl und
+beantworte seine Quizfragen. Notiere danach in zwei Sätzen, welche Antwort
+sich durch die Herangehensweise geändert hat — und welche nicht.
+
 Wer die Rohdaten sehen darf und warum die Kreuztabelle aus der Anfrage
 stammt, behandelt die Parallel-Lektion
 [SA-08 — Wer darf die Daten sehen?](../SA-08-wer-darf-die-daten-sehen/lesson.html)
