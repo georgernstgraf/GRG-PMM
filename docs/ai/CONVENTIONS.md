@@ -3,7 +3,7 @@ type: Conventions
 title: CONVENTIONS — GRG-PMM
 description: Fortlaufende Regeln — Naming, Language, Git, Repo-Struktur, Quizzes, Lernplattform, Assets, Tabellen, Datenquellen
 tags: [pmm, konventionen, pages, lessons]
-generated: { by: opencode/knowledge-persistence, at: 2026-11-08T09:26:51Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-04T08:55:56Z }
 verified: { by: opencode/knowledge-persistence, at: 2026-11-27T10:27:30Z }
 status: stable
 sources:
@@ -148,6 +148,11 @@ teach-skill lesson quizzes (`quiz.js`, single-correct) in `selbststudium/`.
   nur Fakten-CSVs plus Quellenlink im `daten/README.md`; keine
   personenbezogenen Daten. Ein Nachtrag braucht **keine neue Entscheidung**,
   nur die Checkliste in `DECISIONS.md` („Nachträge zu Lessons").
+  Eine HTML-Seite im Slot (z. B. `methodik.html`) nutzt den gemeinsamen
+  Bootstrap und das Quiz-Format 2.1, ist von der `README.md` des Slots, aus
+  `lesson.html` und aus `aufgabe.md` verlinkt und bleibt aus dem Navigator;
+  ihre Zahlen sind statisch und werden vor dem Commit gegen einen frischen
+  Skript-Lauf geprüft (#57, 2026-12-04).
 - **lehrplan-Ebenen (2026-09-29, #21):** **Fach-Ebene** am `lehrplan/`-Root =
   `METADATA.md`, `RIS/`, `kompetenzmodule/` (KM-Steckbriefe) und KM-keyed
   Ressourcen (`ressourcen-matrix.md`, `r4ds-abdeckung.md`) — formunabhängig.

@@ -3,7 +3,7 @@ type: Decisions
 title: DECISIONS — GRG-PMM
 description: Chronologische Entscheidungen — Ablage, Assets, Pages, Lehrplan-Layout, Quiz-Format
 tags: [pmm, entscheidungen, pages, lessons]
-generated: { by: opencode/knowledge-persistence, at: 2026-11-08T09:26:51Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-04T08:55:56Z }
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T09:26:51Z }
 status: stable
 sources:
@@ -754,3 +754,28 @@ Each entry documents WHAT was decided and WHY.
   Regel absichtsbasiert statt wortlautgebunden und hält die
   Lernplattform frei von Build-Artefakten. Erstanwendung:
   `KM7-02-chi-quadrat-test/beispiele/femizide/` (#36).
+
+## 2026-12-04: Femizid-Auswertung zeigt Herangehensweisen statt eines Rankings (#57)
+
+- **Choice:** Die Auswertung der Femizid-Daten (Schritte 06–09 und
+  `methodik.html` im Nachtrag `KM7-02-chi-quadrat-test/beispiele/femizide/`)
+  beantwortet die Frage „Wie viele Tatverdächtige welcher
+  Staatsangehörigkeit — und was sagt das aus?" siebenmal mit verschiedener
+  Herangehensweise (zählen, Nenner, Unsicherheit, Mindestgröße, Gruppen,
+  Alter bereinigen, Messinstrument/Zeitraum). Es gibt kein „aggressivstes
+  Land": Ranglisten heißen „Rangfolge nach Anzahl" oder „nach Rate", jedes
+  Land bleibt ohne Eigenschaftswort, jede Ländern-Tabelle beginnt mit dem
+  Satz, was die Zahlen sind (angezeigte Tatverdächtige je Einwohner) und was
+  nicht. Jede Rate steht mit 95-%-Intervall. Die Seite endet mit einer
+  Checkliste, nicht mit einer Rangliste.
+- **Why:** Die Lehrperson will als Kernthema zeigen, dass Ergebnisse je nach
+  Herangehensweise sehr unterschiedlich aussehen und statistischen Aussagen
+  nur mit Vorsicht zu trauen ist. Ohne Nenner hat das Thema keinen
+  Lehrstoff; ein Ranking wäre aber eine Aussage über Menschen und widerspräche
+  dem Ton-Hinweis des Issues („keine Risikogruppen-Konstruktion").
+- **Tradeoff:** Auch die methodisch saubere Fassung zeigt belastete Zahlen
+  (z. B. Raten je Staatsangehörigkeit) auf der öffentlichen Lernplattform.
+  Deshalb bleibt die Sichtung durch die Lehrperson vor dem Einsatz
+  Bedingung (`HANDOFF.md`). Zahlen auf der Seite sind statisch: Nach jeder
+  Änderung an den Skripten sind sie mit einem frischen `Rscript runbook.R`
+  nachzuziehen.

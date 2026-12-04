@@ -3,7 +3,7 @@ type: State
 title: STATE — GRG-PMM
 description: Aktueller Projektstatus — Fokus, abgeschlossene Zyklen, offene Punkte
 tags: [pmm, status]
-generated: { by: opencode/knowledge-persistence, at: 2026-11-25T09:19:24Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-04T08:55:56Z }
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T14:00:00Z }
 status: stable
 sources:
@@ -23,10 +23,27 @@ sources:
 
 # Project State
 
-Current status as of 2026-11-08.
+Current status as of 2026-12-04.
 
 ## Current Focus
-**SA-08 „Wer darf die Daten sehen?" (#57 Etappe 5 gebaut, Etappen 3 und 4 offen, 2026-12-04):**
+**Femizid-Projekt „Eine Frage, mehrere Antworten" (#57 abgeschlossen, 2026-12-04):**
+Das Zusatzprojekt zu KM7-02 (`unterricht/KM7-02-chi-quadrat-test/beispiele/femizide/`)
+hat neun Runbook-Schritte und eine Methodik-Seite `methodik.html`. Leitfrage:
+„Wie viele Tatverdächtige welcher Staatsangehörigkeit — und was sagt das aus?"
+Sieben Herangehensweisen (zählen, Nenner, Unsicherheit, Mindestgröße, Gruppen,
+Alter bereinigen, Messinstrument/Zeitraum) liefern sieben Antworten; der rote
+Faden ist die Methode, nicht die Schlagzeile. Neu: Nenner je Staat (freie
+.ods-Tabelle der Statistik Austria, Jahresbeginn 2002–2026,
+`daten/_build/build_nenner_land.py`), `daten/staatsang-mapping.csv`, Schritte
+06–09, `set.seed` in Schritt 05, korrigierte Jahreszuordnung in Schritt 03.
+Verifikation: `Rscript runbook.R` grün, Ergebnisse 01–05 unverändert, alle
+Tabellenzahlen und Quiz-Markierungen von `methodik.html` in einer Blindprobe
+bestätigt, `check-links.sh --strict` grün. Verlinkt aus KM7-02 (Lesson, Aufgabe)
+und SA-08 (Lesson, Aufgabe); der Navigator bleibt unverändert. Commits
+`a5c8ade`, `c33bb08`, `acb4c43`, `9677e39`. Offene Entscheidungen und die
+Sichtung vor dem Unterrichtseinsatz stehen in `HANDOFF.md`.
+
+**SA-08 „Wer darf die Daten sehen?" (#57 Etappe 5, 2026-12-04; #57 geschlossen):**
 Erste schulautonome Lesson ohne R-Toolchain-Thema — Parallel-Lektion zu
 KM7-02 und dessen Femizid-Zusatzprojekt. Ablage
 `unterricht/SA-08-wer-darf-die-daten-sehen/` (`lesson.html` + `aufgabe.md`),
@@ -52,7 +69,9 @@ Lessons dürfen nachträglich um Zusatzbeispiele wachsen — in **einem** Slot
 `create-lesson`-Skill (opencode-helpers `7234ae1`). Erstanwendung:
 `KM7-02-chi-quadrat-test/beispiele/femizide/` — zwei Rohdatensätze
 (PKS-Beilage 17838/AB: 793 Zeilen; AÖF-Listen 2019–2026: 200 Zeilen),
-`runbook.R` + fünf Skripte, drei Kreuztafeln, ein Anpassungstest.
+`runbook.R` + fünf Skripte, drei Kreuztafeln, ein Anpassungstest — seit
+2026-12-04 (#57) neun Schritte (dazu Nenner je Staat, Raten und Rangfolgen,
+Stratifizierung, Messinstrumente) und die Methodik-Seite `methodik.html`.
 `Rscript runbook.R` läuft grün: Herkunft × Delikt X² 13,678 / p 0,0011,
 Bundesland × Jahr p 0,48 **mit** Voraussetzungsverstoß (23/45 Zellen < 5),
 Beziehung × Herkunft p 0,26 (Fisher 0,24), Anpassungstest X² 199,1.

@@ -2,7 +2,7 @@
 
 ## Open Tasks
 
-### SA-08 „Wer darf die Daten sehen?": offene Punkte nach dem Bau (#57)
+### SA-08 „Wer darf die Daten sehen?": offene Punkte nach dem Bau (#57, Issue geschlossen)
 **Priority:** medium (vor dem ersten Einsatz im Unterricht)
 **Context:** Lesson gebaut und nach Blindprobe korrigiert (`7373f47`, `c92b766`).
 Offen: (a) Browser-Prüfung — Quiz-Klickablauf, Dunkelmodus, Beamer-Darstellung
@@ -18,14 +18,40 @@ Lehrperson vor dem Einsatz zu sichten.
 **Action:** (a)–(c) bei Gelegenheit nachziehen, (d) mit der Lehrperson klären.
 Dossier und Auftragsdateien lagen in `/tmp/pmm-57/` (flüchtig).
 
-### `beispiele/femizide/R/01_einlesen.R`: Tiefe wird möglicherweise falsch angezeigt (#57)
+### `methodik.html` des Femizid-Projekts: Sichtung und Browser-Prüfung vor dem Einsatz (#57, Issue geschlossen)
+**Priority:** medium (vor dem ersten Einsatz im Unterricht)
+**Context:** Die Seite `unterricht/KM7-02-chi-quadrat-test/beispiele/femizide/methodik.html`
+(`9677e39`) zeigt Raten von Tatverdächtigen je Staatsangehörigkeit — bewusst
+mit Intervallen, Nenner und Grenzen, aber politisch sensibel. Geprüft sind
+alle Tabellenzahlen gegen die Ausgabedateien und alle Quiz-Markierungen
+(Blindprobe). Nicht geprüft: Darstellung im Browser (Quiz-Klickablauf,
+Dunkelmodus, Beamer, schmales Leerzeichen als Tausendertrennzeichen).
+**Action:** Vor dem Einsatz im Unterricht lesen; bei Änderungen an Skripten
+die Zahlen auf der Seite mit einem frischen `Rscript runbook.R` nachziehen.
+
+### Femizid-Projekt: zwei Entscheidungen der Lehrperson (#57, Issue geschlossen)
 **Priority:** low
-**Context:** Der Bau-Agent meldete (nicht selbst verifiziert): Das Skript zeigt
-die Einrückungstiefe für alle Zeilen als 1, weil dort Treffer statt
-Leerzeichen gezählt werden. Die Ergebnisse des Runbooks sind laut Meldung
-nicht betroffen.
-**Action:** `R/01_einlesen.R` ansehen, Befund bestätigen oder verwerfen, bei
-Bestätigung korrigieren und `Rscript runbook.R` erneut laufen lassen.
+**Context:** (a) `daten/herkunft-mapping.csv` führt die Schweiz als
+Drittstaat, die Statistik Austria in der Gruppe EU-, EFTA-Staaten. Die
+Tafeln aus Schritt 04 und die Raten aus Schritt 07 folgen damit
+unterschiedlichen Regeln. Nicht geändert, weil sich sonst die Ergebnisse
+der Tafeln 1 und 3 ändern (X² 13,678 / 5,2967 stehen in Lesson, Aufgabe und
+`STATE.md`). (b) Die PKS-Beilage endet 2023; die Zeitreihe in Schritt 09
+hat für 2024/2025 nur AÖF-Werte.
+**Action:** (a) Regel festlegen und Mapping oder Doku anpassen;
+(b) bei Bedarf neuere Beilage beschaffen (`daten/_build/build_pks.py`).
+
+### Rechner claw: `/tmp/opencode` nicht schreibbar, `odfpy` fehlt (Host-Thema)
+**Priority:** low
+**Context:** Beobachtet 2026-12-04 auf claw: `/tmp/opencode` gehört dem User
+`catchlogx` (sticky bit), für `georg` nicht beschreibbar — die
+Agent-Umgebung nennt den Ordner trotzdem als Arbeitsverzeichnis. Gearbeitet
+wurde unter `/tmp/pmm-57/`. Außerdem ist `odfpy` nicht installiert; das
+bestehende `daten/_build/build_nenner.py` im Femizid-Projekt braucht es (das
+neuere `build_nenner_land.py` kommt mit der Standardbibliothek aus).
+**Action:** Gehört in die Host-Kenntnisse unter `~/svn/georg/docs/ai/`
+(dort eintragen); dort klären, ob `/tmp/opencode` für `georg` geöffnet oder
+der Hinweis in der Umgebung korrigiert wird.
 
 ### `chi-quadrat-explained.xlsx` liegt im Lesson-Root statt in `daten/` (#54)
 **Priority:** low

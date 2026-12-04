@@ -1,6 +1,11 @@
 # Persistence Log
 
 ## 2026-12-04
+* **Update**: [STATE.md](STATE.md) — Current Focus: Femizid-Projekt „Eine Frage, mehrere Antworten" (#57 abgeschlossen): Schritte 06–09, Nenner je Staat, `methodik.html`, Verifikation.
+* **Update**: [HANDOFF.md](HANDOFF.md) — erledigte Tiefenanzeige entfernt; 3 neue Aufgaben: Sichtung/Browser-Prüfung `methodik.html`, zwei Entscheidungen der Lehrperson (Schweiz-Mapping, PKS ab 2024), Host-Befund `/tmp/opencode`/`odfpy`.
+* **Update**: [PITFALLS.md](PITFALLS.md) — 6 Einträge (`str_count` zählt Treffer; `parse_number` bei Tausender-Leerzeichen; `set.seed` für simulierte p-Werte; Medienbericht-Datum in Freitextzelle; Zahlen in Subagenten-Berichten nachrechnen; `WARN [429]` beim Link-Check).
+* **Update**: [DECISIONS.md](DECISIONS.md) — Entscheidung „Femizid-Auswertung zeigt Herangehensweisen statt eines Rankings".
+* **Update**: [CONVENTIONS.md](CONVENTIONS.md) — HTML-Seite im Nachtrag-Slot (Bootstrap, Quiz 2.1, Verlinkung, kein Navigator-Eintrag). (#57 Abschluss)
 * **Update**: [STATE.md](STATE.md) — Current Focus: SA-08 „Wer darf die Daten sehen?" gebaut (#57 Etappe 5), Arbeitsweise, offene Punkte.
 * **Update**: [HANDOFF.md](HANDOFF.md) — 2 Aufgaben: offene Punkte zu SA-08 (Browser-Prüfung, unbelegte Stellen, Sichtung Kriminalstatistik-Block); mögliche falsche Tiefenanzeige in `beispiele/femizide/R/01_einlesen.R`.
 * **Update**: [PITFALLS.md](PITFALLS.md) — 3 Einträge (EUR-Lex-ELI-Links; `check-links.sh` sieht nur getrackte Dateien; Blindprobe bei Rechtsstoff).
