@@ -29,7 +29,14 @@ aoef <- aoef_roh |>
   mutate(
     # Datum: "3.1.2025" steht in der Zelle, "Tat vermutlich 12/2025" auch.
     # Wo kein Tagesdatum steht, bleibt datum NA — das Jahr kommt aus der Liste.
-    datum = dmy(str_extract(datum_roh, "\\d{1,2}\\.\\d{1,2}\\.\\d{4}")),
+    # Falle: Bei "Tat vermutlich 12/2025 (Medienbericht vom 09.02.2026)" ist
+    # das erste Datum der Medienbericht, nicht die Tat. Dort darf die Zelle
+    # kein Datum liefern, sonst wandert der Fall ins falsche Jahr.
+    datum = if_else(
+      str_starts(str_trim(datum_roh), "Tat vermutlich"),
+      NA_Date_,
+      dmy(str_extract(datum_roh, "\\d{1,2}\\.\\d{1,2}\\.\\d{4}"))
+    ),
     jahr = coalesce(year(datum), as.integer(liste_jahr)),
 
     bundesland = map_chr(ort_norm(ort_roh), finde_bundesland),

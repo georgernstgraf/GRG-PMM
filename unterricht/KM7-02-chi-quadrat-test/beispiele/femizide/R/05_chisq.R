@@ -31,6 +31,10 @@ print(round(test1$residuals, 2))
 cat("\n================ Test 2: Bundesland × Jahr (Tafel 2)\n")
 print(tafel_bundesland_jahr)
 
+# Der Zufallsgenerator wird festgelegt, damit der simulierte p-Wert bei
+# jedem Lauf derselbe ist — sonst kann niemand eine Ausgabe nachrechnen.
+set.seed(20261204)
+
 test2 <- chisq.test(tafel_bundesland_jahr)   # absichtlich ohne suppressWarnings
 print(test2)
 cat("Anteil Zellen mit Erwartungswert < 5:", erwartet_anteil_unter_5(tafel_bundesland_jahr), "\n")
