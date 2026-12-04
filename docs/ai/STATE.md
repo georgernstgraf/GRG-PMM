@@ -26,6 +26,24 @@ sources:
 Current status as of 2026-11-08.
 
 ## Current Focus
+**SA-08 „Wer darf die Daten sehen?" (#57 Etappe 5 gebaut, Etappen 3 und 4 offen, 2026-12-04):**
+Erste schulautonome Lesson ohne R-Toolchain-Thema — Parallel-Lektion zu
+KM7-02 und dessen Femizid-Zusatzprojekt. Ablage
+`unterricht/SA-08-wer-darf-die-daten-sehen/` (`lesson.html` + `aufgabe.md`),
+Navigator-Block „SA — Schulautonom: Daten, Recht & Gesellschaft",
+GLOSSAR-Abschnitt „8. Daten, Recht & Kontrolle" (15 Begriffe). Inhalt: zwei
+Rechte (Datenschutz, Informationsfreiheit), Zeitstrahl Österreich/EU,
+ARGE DATEN, Rechte des Rechnungshofs nach dem **Rechnungshofgesetz 1948**
+(§ 3 Abs. 2, § 4, § 3a), Statistikgeheimnis (§ 19 Abs. 2 BStatG), Ist-Stand,
+aktuelle Debatte (Stand 4.12.2026, positionsbasiert ohne Bewertung).
+Arbeitsweise: Recherche-Dossier mit Quellenmarkierungen (`[P]`/`[S]`/`[?]`)
+→ Bau-Subagent → eigene Nachprüfung → Blindprobe-Subagent → Korrektur-Subagent.
+Commits `7373f47`, `c92b766`. Nicht geprüft: Darstellung im Browser
+(Quiz-Klickablauf, Dunkelmodus, Beamer). Unbelegt und deshalb nicht in der
+Lesson: was Art. 10 EMRK schützt, Verhältnis Anzeigen- zu Kriminalstatistik,
+Unterdrückung kleiner Zellen bei Statistik Austria, Beginn des Zeitstrahls
+vor 1978. Offene Punkte stehen in `HANDOFF.md`.
+
 **Nachtrag-Slot für Lessons + Femizid-Projekt (#56 geschlossen, #36 offen, 2026-11-27):**
 Lessons dürfen nachträglich um Zusatzbeispiele wachsen — in **einem** Slot
 `unterricht/<LESSON>/beispiele/<slug>/`, mit der Hellwig-Regel als Grenze

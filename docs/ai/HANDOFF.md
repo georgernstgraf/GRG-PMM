@@ -2,6 +2,31 @@
 
 ## Open Tasks
 
+### SA-08 „Wer darf die Daten sehen?": offene Punkte nach dem Bau (#57)
+**Priority:** medium (vor dem ersten Einsatz im Unterricht)
+**Context:** Lesson gebaut und nach Blindprobe korrigiert (`7373f47`, `c92b766`).
+Offen: (a) Browser-Prüfung — Quiz-Klickablauf, Dunkelmodus, Beamer-Darstellung
+wurden nie angesehen; (b) zwei Stellen bleiben bewusst offen, weil das
+Recherche-Dossier sie nicht belegt: was Art. 10 EMRK schützt, und ob die
+„Polizeiliche Anzeigenstatistik" eine andere Statistik ist als die
+„Polizeiliche Kriminalstatistik" aus KM7-02; (c) der Zeitstrahl beginnt erst
+1978 (Verschwiegenheitspatent 1793, Amtsgeheimnis 1925, erste Sitzung der
+Datenschutzkommission 1979 unbelegt); (d) der Block zur Kriminalstatistik in
+Schritt 8 (47,7 % ausländische Staatsbürger unter den Tatverdächtigen,
+Polizeiliche Anzeigenstatistik 2025) ist politisch heikel und von der
+Lehrperson vor dem Einsatz zu sichten.
+**Action:** (a)–(c) bei Gelegenheit nachziehen, (d) mit der Lehrperson klären.
+Dossier und Auftragsdateien lagen in `/tmp/pmm-57/` (flüchtig).
+
+### `beispiele/femizide/R/01_einlesen.R`: Tiefe wird möglicherweise falsch angezeigt (#57)
+**Priority:** low
+**Context:** Der Bau-Agent meldete (nicht selbst verifiziert): Das Skript zeigt
+die Einrückungstiefe für alle Zeilen als 1, weil dort Treffer statt
+Leerzeichen gezählt werden. Die Ergebnisse des Runbooks sind laut Meldung
+nicht betroffen.
+**Action:** `R/01_einlesen.R` ansehen, Befund bestätigen oder verwerfen, bei
+Bestätigung korrigieren und `Rscript runbook.R` erneut laufen lassen.
+
 ### `chi-quadrat-explained.xlsx` liegt im Lesson-Root statt in `daten/` (#54)
 **Priority:** low
 **Context:** `lesson.html` verlinkte `daten/chi-quadrat-explained.xlsx`,

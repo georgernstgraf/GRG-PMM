@@ -133,8 +133,9 @@ user wants to learn R, statistics, or any PMM-relevant topic.
   **flach** unter `unterricht/` als `<PREFIX>-<NN>-<slug>/` (`KM<#>` =
   Kompetenzmodul, `SA` = schulautonom; `<NN>` läuft **pro KM**) mit
   `lesson.html` (zugleich Präsentation — kein separater Foliensatz),
-  `aufgabe.md` (Aufgabe = Mitarbeit, Abschnitt auch am Lesson-Ende) und
-  Tages-README-Vorlage `<PREFIX>-<NN>-<slug>.md`; ein eigener
+  `aufgabe.md` (Aufgabe = Mitarbeit, Abschnitt auch am Lesson-Ende); eine
+  Tages-README-Vorlage wird **nicht** erzeugt (das Kohorten-README pflegt die
+  Lehrperson selbst, Stand 2026-12-04: keine Lesson enthält eine); ein eigener
   `daten/`-Unterordner pro Lesson ist erlaubt (Schüler-Downloads — nur
   `unterricht/` wird auf GitHub Pages deployt; Übungs-Rohmaterial bleibt
   bewusst roh, 🎓). Semesterpläne liegen in `lehrplan/pmm-hwit/`.

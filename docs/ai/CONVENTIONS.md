@@ -173,6 +173,12 @@ teach-skill lesson quizzes (`quiz.js`, single-correct) in `selbststudium/`.
   `selbststudium/`, `lehrplan/`, `Unterlagen/` usw. werden **nicht** deployt.
 - Der Root-`index.html` verlinkt ausschließlich `unterricht/`-Lessons (Block je
   `KM<#>`/`SA`). Neue Lessons werden im selben Commit dort eingetragen.
+- **SA-Blöcke nach Thema, nicht nur nach Präfix (#57, 2026-12-04):** Der Block
+  „SA — Schulautonom: R-Grundlagen" führt SA-00–SA-04 (R-Toolchain). Lessons ohne
+  R-Toolchain-Thema kommen in den eigenen Block
+  „SA — Schulautonom: Daten, Recht & Gesellschaft" (erster Eintrag: SA-08). Die
+  SA-Nummer läuft über beide Blöcke fort; SA-05–SA-07 sind für die
+  Datenaufbereitungs-Reihe (#37) vorgemerkt.
 - **README-Top-Link (#28, 2026-10-06):** Jedes Unterrichtsrepo verlinkt die
   Lernplattform ganz oben im Projekt-`README.md` als Blockquote
   `> **Lernplattform (GitHub Pages):** <URL> — veröffentlicht werden nur die

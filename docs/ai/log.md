@@ -1,5 +1,12 @@
 # Persistence Log
 
+## 2026-12-04
+* **Update**: [STATE.md](STATE.md) — Current Focus: SA-08 „Wer darf die Daten sehen?" gebaut (#57 Etappe 5), Arbeitsweise, offene Punkte.
+* **Update**: [HANDOFF.md](HANDOFF.md) — 2 Aufgaben: offene Punkte zu SA-08 (Browser-Prüfung, unbelegte Stellen, Sichtung Kriminalstatistik-Block); mögliche falsche Tiefenanzeige in `beispiele/femizide/R/01_einlesen.R`.
+* **Update**: [PITFALLS.md](PITFALLS.md) — 3 Einträge (EUR-Lex-ELI-Links; `check-links.sh` sieht nur getrackte Dateien; Blindprobe bei Rechtsstoff).
+* **Update**: [CONVENTIONS.md](CONVENTIONS.md) — Navigator: zwei SA-Blöcke nach Thema (#57).
+* **Update**: `AGENTS.md` — Drift behoben: keine Tages-README-Vorlage in Lessons.
+
 ## 2026-11-27
 * **Update**: [CONVENTIONS.md](CONVENTIONS.md) — Git-Regel: Office-Lockdateien projektweit statt pfadgenau ignorieren (`.~lock.*#`, `~$*`); echte `.xlsx`-Lehrmaterialien bleiben getrackt (#55).
 
