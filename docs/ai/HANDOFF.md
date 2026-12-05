@@ -5,10 +5,13 @@
 ### 5AHWIT: Praxistest 9. 12. — nach dem Test nachziehen (#59)
 **Priority:** high (nach dem Test am 2026-12-09)
 **Context:** Der Test ist im privaten Prüfungsrepo gebaut und gepusht
-(GRG-PMM-T #8, `5ahwit/2026-12-09__test/`): 80 Minuten, open book, 40 Punkte.
-Aufgabe 1 „Bäckerei" (Teiglinge, 80 g ± 1,5 g, Spalte `is_ok`, `;`-Datei mit
-Dezimalkomma, 28 P), Aufgabe 2 „Studierende" (Eurostat `educ_uoe_enrt03`,
-Österreich 2023, Kreuztabelle 10 × 6, 12 P). Musterlösung per `Rscript` grün.
+(GRG-PMM-T #8, `5ahwit/2026-12-09__test/`, Stand `b989fc1`): 80 Minuten,
+open book, 40 Punkte, vier Aufgaben — Bäckerei in R (4 Linien, 400 Teiglinge,
+Spalte `is_ok`), dieselbe Auswertung in Excel von Hand, Zusammenhang von
+X², df und p-Wert (Verständnisblock + zwei Versuche), Studierendendaten
+(Eurostat `educ_uoe_enrt03`) mit fertigen Skript interpretieren. Beide
+Skripte sind per `Rscript` grün; die Excel-Formeln sind nachgerechnet, aber
+nicht in Excel oder LibreOffice geöffnet.
 **Action:** Nach dem Test Angabe ohne Lösung nach `5ahwit/2026-12-09__test/`
 kopieren und die Klassen-README verlinken (#59). Vor dem Test nichts davon
 in dieses Repo — die Klasse hat es geklont. Noch von der Lehrperson zu
