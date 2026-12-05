@@ -6,8 +6,8 @@
 **Priority:** high (nach dem Test am 2026-12-09)
 **Context:** Der Test ist im privaten Prüfungsrepo gebaut und gepusht
 (GRG-PMM-T #8, `5ahwit/2026-12-09__test/`, Stand `b989fc1`): 80 Minuten,
-open book, 40 Punkte, vier Aufgaben, Arbeit direkt im Ordner auf dem
-Netzlaufwerk Z: — Bäckerei in R (4 Linien, 400 Teiglinge,
+open book, 40 Punkte, vier Aufgaben, Angabe wird über Net.FX (te.comp)
+im Arbeitslaufwerk Z: bearbeitet und über „Test-Lösung abgeben“ abgegeben — Bäckerei in R (4 Linien, 400 Teiglinge,
 Spalte `is_ok`), dieselbe Auswertung in Excel von Hand, Zusammenhang von
 X², df und p-Wert (Verständnisblock + zwei Versuche), Studierendendaten
 (Eurostat `educ_uoe_enrt03`) mit fertigen Skript interpretieren. Beide
