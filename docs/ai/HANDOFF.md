@@ -2,6 +2,19 @@
 
 ## Open Tasks
 
+### 5AHWIT: Praxistest 9. 12. — nach dem Test nachziehen (#59)
+**Priority:** high (nach dem Test am 2026-12-09)
+**Context:** Der Test ist im privaten Prüfungsrepo gebaut und gepusht
+(GRG-PMM-T #8, `5ahwit/2026-12-09__test/`): 80 Minuten, open book, 40 Punkte.
+Aufgabe 1 „Bäckerei" (Teiglinge, 80 g ± 1,5 g, Spalte `is_ok`, `;`-Datei mit
+Dezimalkomma, 28 P), Aufgabe 2 „Studierende" (Eurostat `educ_uoe_enrt03`,
+Österreich 2023, Kreuztabelle 10 × 6, 12 P). Musterlösung per `Rscript` grün.
+**Action:** Nach dem Test Angabe ohne Lösung nach `5ahwit/2026-12-09__test/`
+kopieren und die Klassen-README verlinken (#59). Vor dem Test nichts davon
+in dieses Repo — die Klasse hat es geklont. Noch von der Lehrperson zu
+entscheiden (stehen im Lösungsdokument): Abgabeweg, Regel zu KI/Internet,
+Notenschlüssel, Blindprobe aus Schülerperspektive.
+
 ### SA-08 „Wer darf die Daten sehen?": offene Punkte nach dem Bau (#57, Issue geschlossen)
 **Priority:** medium (vor dem ersten Einsatz im Unterricht)
 **Context:** Lesson gebaut und nach Blindprobe korrigiert (`7373f47`, `c92b766`).
