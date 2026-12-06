@@ -3,7 +3,7 @@ type: Decisions
 title: DECISIONS — GRG-PMM
 description: Chronologische Entscheidungen — Ablage, Assets, Pages, Lehrplan-Layout, Quiz-Format
 tags: [pmm, entscheidungen, pages, lessons]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-04T08:55:56Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-06T10:12:46Z}
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T09:26:51Z }
 status: stable
 sources:
@@ -779,3 +779,33 @@ Each entry documents WHAT was decided and WHY.
   Bedingung (`HANDOFF.md`). Zahlen auf der Seite sind statisch: Nach jeder
   Änderung an den Skripten sind sie mit einem frischen `Rscript runbook.R`
   nachzuziehen.
+
+## 2026-12-06: Praxistest 5AHWIT 2026-12-09 — vier Aufgaben, Ausführung über Net.FX (#59, GRG-PMM-T #8)
+- **Choice:** Der Praxistest (80 Minuten, 40 Punkte) besteht aus vier
+  Aufgaben für alle: (1) Bäckerei in R nach der Vorlage KM7-02 (8 P, Spalte
+  `is_ok`, 4 Linien, 400 Teiglinge), (2) dieselbe Kreuztabelle in Excel von
+  Hand mit Grundrechenarten und Zellbezügen (12 P), (3) Verständnisblock zum
+  Zusammenhang von X², df und p-Wert mit zwei Versuchen in derselben
+  Excel-Datei (8 P), (4) Studierendendaten aus Eurostat `educ_uoe_enrt03`
+  mit fertigen Skript ausführen und interpretieren (12 P). Für den p-Wert
+  steht genau eine vorgegebene Formel (`CHIVERT`); dafür gibt es keine
+  Berechnung mit Grundrechenarten.
+- **Why:** Die Lücke der Klasse ist laut WÜ vom 2026-10-21 und Lehrperson der
+  Zusammenhang zwischen X², df und p-Wert. Das eigene Nachrechnen in Excel
+  und die zwei Versuche (anderes df, verdoppelte Fallzahl) machen ihn
+  sichtbar; das fertige Skript verlagert den Aufwand zur Interpretation.
+- **Tradeoff:** Die Bäckerei zeigt einen deutlichen Unterschied zwischen den
+  Linien (X² ≈ 13,3, df = 3), nicht „alles in Ordnung" — nur so ändert der
+  Versuch mit df den p-Wert sichtbar. Der Fall „alles in Ordnung" ist eine
+  Frage im Verständnisblock. Die Zeit von 80 Minuten ist eine Schätzung.
+- **Regel:** Prüfungsunterlagen zu praktischen R-Tests liegen in GRG-PMM-T
+  unter `5ahwit/<Datum>__test/`: `angabe/` ist der Austeilordner, dazu
+  Lösungsdatei, Punkteschlüssel und `_build_*`-Skripten. Vor der Prüfung
+  darf nichts davon in GRG-PMM liegen. Die Angabe nennt keinen Ordnernamen,
+  weil Net.FX die Dateien in ein Arbeitslaufwerk stellt.
+- **Festlegungen der Lehrperson (2026-12-06):** keine KI-Werkzeuge, keine
+  Zusammenarbeit, kein Notenschlüssel; die Noten setzt die Lehrperson nach
+  den individuellen Punkten selbst.
+  - id: issue-59
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/59
+    title: Praxistest 5AHWIT 2026-12-09 — Nacharbeit nach dem Test

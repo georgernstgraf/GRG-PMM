@@ -1,5 +1,11 @@
 # Persistence Log
 
+## 2026-12-06
+* **Update**: [HANDOFF.md](HANDOFF.md) — Aufgabe „Praxistest 5AHWIT 9. 12." auf den aktuellen Stand gebracht (vier Aufgaben, Net.FX, Vorbereitungsphase, Festlegungen der Lehrperson); OKF-Vorspann ergänzt. (#59)
+* **Update**: [PITFALLS.md](PITFALLS.md) — 7 Einträge zum Praxistest-Bau (Semikolon ohne Dezimalkomma, Grenzwerte durch Runden, redundanter NA-Zweig, Excel auf claw, fehlerhafte Langdateien, Fehler im Prüfprogramm, Eurostat-Schnittstelle).
+* **Update**: [DECISIONS.md](DECISIONS.md) — Entscheidung „Praxistest 5AHWIT 2026-12-09 — vier Aufgaben, Ausführung über Net.FX".
+* **Update**: [STATE.md](STATE.md) — Current Focus: Praxistest 5AHWIT am 2026-12-09.
+* **Update**: [DOMAIN.md](DOMAIN.md) — Abschnitt „Prüfungsbetrieb mit Net.FX"; OKF-Vorspann ergänzt.
 ## 2026-12-04
 * **Update**: [STATE.md](STATE.md) — Current Focus: Femizid-Projekt „Eine Frage, mehrere Antworten" (#57 abgeschlossen): Schritte 06–09, Nenner je Staat, `methodik.html`, Verifikation.
 * **Update**: [HANDOFF.md](HANDOFF.md) — erledigte Tiefenanzeige entfernt; 3 neue Aufgaben: Sichtung/Browser-Prüfung `methodik.html`, zwei Entscheidungen der Lehrperson (Schweiz-Mapping, PKS ab 2024), Host-Befund `/tmp/opencode`/`odfpy`.

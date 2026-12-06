@@ -3,7 +3,7 @@ type: State
 title: STATE — GRG-PMM
 description: Aktueller Projektstatus — Fokus, abgeschlossene Zyklen, offene Punkte
 tags: [pmm, status]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-04T08:55:56Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-06T10:12:46Z}
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T14:00:00Z }
 status: stable
 sources:
@@ -23,9 +23,18 @@ sources:
 
 # Project State
 
-Current status as of 2026-12-04.
+Current status as of 2026-12-06.
 
 ## Current Focus
+**Praxistest 5AHWIT am 2026-12-09 (GRG-PMM-T #8; Nacharbeit hier: #59):**
+Der Test ist im privaten Prüfungsrepo gebaut und gepusht (vier Aufgaben,
+40 Punkte, Ausführung über Net.FX im Arbeitslaufwerk `Z:`, Lesson KM7-02 als
+lokale Kopie dabei). Beide R-Skripte laufen mit `Rscript`; die Excel-Formeln
+sind nachgerechnet, aber nicht in Excel geöffnet. Vor dem Test steht eine
+Vorbereitungsphase mit Internet (`vorbereitung/setup-check.R`). Offen: Net.FX-
+Probetest, Blindprobe, nach dem Test die Angabe nach GRG-PMM kopieren.
+Entwurf und Entscheidungen: `DECISIONS.md` (2026-12-06).
+
 **Femizid-Projekt „Eine Frage, mehrere Antworten" (#57 abgeschlossen, 2026-12-04):**
 Das Zusatzprojekt zu KM7-02 (`unterricht/KM7-02-chi-quadrat-test/beispiele/femizide/`)
 hat neun Runbook-Schritte und eine Methodik-Seite `methodik.html`. Leitfrage:

@@ -3,7 +3,7 @@ type: Pitfalls
 title: PITFALLS — GRG-PMM
 description: Fehlbarkeitserfahrung — CDP-/Messfallen, Pages-Fallen, Datenquellen-Fallen, R-Stolpersteine
 tags: [pmm, cdp, pages, lehrplan, r]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-04T08:55:56Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-06T10:12:46Z}
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T14:00:00Z }
 status: stable
 sources:
@@ -265,3 +265,15 @@ Read this file carefully before making changes in affected areas.
 - **Das erste Datum einer Freitextzelle ist nicht immer das gesuchte (2026-12-04, #57).** „Tat vermutlich 12/2025 (Medienbericht vom 09.02.2026)" — die Datumsextraktion nahm den Medienbericht und schob den Fall ins Jahr 2026. Zellen mit „Tat vermutlich" liefern seit `acb4c43` kein Datum. Fehler war seit dem ersten Bau (#36) vorhanden und fiel erst beim Erklären einer Tabelle auf.
 - **Zahlen in Subagenten-Berichten gegen die Dateien prüfen (2026-12-04, #57).** Im Bericht zu Etappe 3 standen die drei höchsten Raten mit verrutschten Spalten (Komoren „8 125 Personenjahre, Rate 316" statt 8 Personenjahre, Rate 12 500); die Ausgabedateien waren richtig. Berichte navigieren zur Prüfung, sie ersetzen sie nicht: Stichprobe selbst aus der Datei rechnen.
 - **`check-links.sh` meldet `WARN [429]` bei GitHub bei wiederholten Läufen (2026-12-04, #57).** Mehrere Prüfungen kurz hintereinander führen zu Rate-Limiting durch github.com. Der Link ist nicht tot; nach einer Pause ist der Lauf wieder grün. Exit 1 unter `--strict` trotzdem ernst nehmen und die gemeldete URL ansehen.
+
+## 2026-12-05/06: Praxistest-Bau in GRG-PMM-T (#59, GRG-PMM-T #8)
+- **`read_delim(delim = ";")` ohne Dezimalkomma liest „80,4" als 804 (2026-12-05).** Es gibt weder Fehler noch Warnung, und die Spalte ist zahlenmäßig: Das Komma gilt als Tausendertrennzeichen. Richtig sind `read_csv2()` oder `locale(decimal_mark = ",")`. Beim Einlesen immer die ersten Werte gegen die Datei prüfen.
+- **`round(x, 1)` legt Werte genau auf eine Toleranzgrenze mit einer Nachkommastelle (2026-12-05).** Bei Sollwert 80 g und ± 1,5 g entstanden in jedem Seed Teiglinge mit 81,5 g oder 78,5 g. Der Datengenerator zieht Werte im Band 1,4–1,6 g um den Sollwert neu.
+- **Der `is.na()`-Zweig in `if_else()` ändert das Ergebnis nicht (2026-12-05).** `if_else()` gibt bei fehlender Bedingung selbst `NA` zurück; die Kreuztabelle ist mit und ohne den Zweig gleich. Beim Korrigieren zählt das Ergebnis, nicht die Codezeile.
+- **Excel-Dateien lassen sich auf claw nicht nachrechnen (2026-12-05).** `openpyxl` und LibreOffice fehlen; `openxlsx` (R) ist vorhanden, rechnet aber nichts. Formeln deshalb mit einem eigenen Skript auswerten. `createStyle()` kennt kein Argument `italic`. Der Snap-Chromium kann nicht in versteckte Ordner schreiben (z. B. `~/.cache`).
+- **Lange Lösungsdateien in einem Zug geschrieben waren zweimal fehlerhaft (2026-12-05).** Enthalten waren unsinnige Zeichenketten, eine erfundene Tabellenzeile und ein falscher Dateiname. Längere Dokumente in Teilen von höchstens etwa 90 Zeilen schreiben und danach mit `grep` auf Reste prüfen.
+- **Ein Ausgabefehler liegt nicht immer in der geprüften Datei (2026-12-05).** Zweimal meldete die Prüfroutine falsche Zahlen für eine korrekte xlsx-Datei (regulärer Ausdruck las selbstschließende Zellen falsch; Vorzeichen-Rangfolge in Python). Erst die Datei roh ansehen, dann das Prüfprogramm.
+- **Eurostat: TSV mit `lang=DE` wird abgelehnt, JSON-stat mit `lang=DE` funktioniert (2026-12-05).** Abruf: `/eurostat/api/dissemination/statistics/1.0/data/<Code>?lang=DE&format=JSON`. Fehlende Werte stehen im Feld `status` („m"). Einmal eine große `status`-Liste ungekürzt auszugeben kostet sehr viel Kontext.
+  - id: issue-59
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/59
+    title: Praxistest 5AHWIT 2026-12-09 — Nacharbeit nach dem Test

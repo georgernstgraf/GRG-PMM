@@ -1,3 +1,15 @@
+---
+type: Domain Notes
+title: DOMAIN — GRG-PMM
+description: Fachliches Wissen — Lehrplanstruktur, Zeitmodell, Prüfungsbetrieb mit Net.FX
+tags: [pmm, domain, lehrplan, pruefung]
+generated: { by: opencode/knowledge-persistence, at: 2026-12-06T10:12:46Z }
+status: stable
+sources:
+  - id: issue-59
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/59
+    title: Praxistest 5AHWIT 2026-12-09 — Nacharbeit nach dem Test
+---
 # Domain Knowledge
 
 Business rules and domain relationships not obvious from code.
@@ -44,3 +56,23 @@ Key deviations from RIS in years 4 and 5:
 - Theoretical: 18-20 Doppelstunden per semester
 - Net (after admin/exams): ~15 Doppelstunden per semester
 - Semester plan files should accommodate 15 thematic units each
+
+## Prüfungsbetrieb mit Net.FX (te.comp lernsysteme GmbH)
+
+Net.FX ist die Prüfungssoftware der Schule (Stand 2026-12-06, nach Herstellerdokumentation; Angaben zum Ablauf an der HTL Spengergasse stammen von der Lehrperson).
+
+### Ablauf aus Sicht der Schüler:innen
+- Anmeldung über den Net.FX-Client mit Benutzername und Kennwort der Lehrperson; danach startet das Gerät neu und meldet sich mit einem Net.FX-Testkonto an Windows an.
+- Die Angabedateien liegen im **Arbeitslaufwerk** (an der Schule `Z:`); dort wird direkt gearbeitet, und alle Lösungsdateien müssen in diesem Laufwerk gespeichert werden.
+- Abgabe über den Net.FX-Client mit „Test-Lösung abgeben"; die Dateien gehen an den Server bzw. die Lehrperson.
+
+### Was das für Angaben bedeutet
+- Das Testkonto ist ein eigenes Windows-Konto mit eigener Paketbibliothek. Software, die R-Pakete braucht, muss in diesem Konto vorbereitet werden (an der Schule: Vorbereitungsphase mit Internet).
+- Internet und Programme lassen sich pro Test sperren. Hilfsmittel wie eine Lesson deshalb als Datei in den Angabeordner legen.
+- Für Office gibt es eine vordefinierte Richtlinie „Prüfungen", die Office-Funktionen sperrt; welche Funktionen das an der Schule sind, ist nur im Probetest feststellbar.
+- Ein Angabeordner funktioniert über Net.FX, wenn er keinen festen Ordnernamen voraussetzt und alle Skripte relative Pfade verwenden.
+
+### Quellen
+- Schüler-Ablauf: http://www.tecomp.at/hilfe/dienste/net.fx/student/byod_03.aspx
+- Schnellstart für Lehrkräfte (inkl. Probetest): http://download.tecomp.at/files/dienste/docs/nfx-byod-teacher.pdf
+- Installationsanleitung (Richtlinien, Testkonten): http://download.tecomp.at/files/dienste/docs/install_netfx.pdf
