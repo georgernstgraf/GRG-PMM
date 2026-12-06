@@ -110,6 +110,14 @@ Session context must be persisted via the `knowledge-persistence` skill. This sk
 
 Run knowledge persistence during `/issue-commit` and `/issue-finish`.
 
+The private sister repository [GRG-PMM-T](https://github.com/georgernstgraf/GRG-PMM-T)
+holds the tests and exams and carries its own knowledge bundle under `docs/ai/`.
+Exam-specific knowledge (building exams, exam procedure, pitfalls) is written
+there. This repository is public: link to that bundle, never mirror exam
+content or solutions from it. After every persistence run, check the bundle
+with `okf-check` from the `knowledge-persistence` skill
+(`python3 <skill-dir>/scripts/okf-check --root docs/ai`).
+
 ## 9. Self-Study (Teach Skill)
 
 The `selbststudium/` directory is a teaching workspace powered by the

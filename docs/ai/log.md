@@ -1,6 +1,10 @@
 # Persistence Log
 
 ## 2026-12-06
+* **Update (#61)**: [DECISIONS.md](DECISIONS.md) — 1 Entscheidung (prüfungsspezifisches Wissen künftig im Bündel von GRG-PMM-T); `sources`-Block, der seit `7ebae34` im Text stand, in den Vorspann überführt.
+* **Update (#61)**: [PITFALLS.md](PITFALLS.md) — `sources`-Block, der seit `7ebae34` im Text stand, in den Vorspann überführt; keine inhaltliche Änderung.
+* **Update (#61)**: [ARCHITECTURE.md](ARCHITECTURE.md) — Abschnitt „Schwester-Repo GRG-PMM-T" ergänzt.
+* **Update (#61)**: `AGENTS.md` — Abschnitt 8 verweist auf das Bündel in GRG-PMM-T und auf `okf-check`.
 * **Update (#60, 09:19 UTC)**: [ARCHITECTURE.md](ARCHITECTURE.md) — OKF-Vorspann ergänzt (Body unverändert).
 * **Update (#60)**: [HISTORY.md](HISTORY.md) — OKF-Vorspann ergänzt (Body unverändert).
 * **Update (#60)**: [CONVENTIONS.md](CONVENTIONS.md) — Link `unterricht/` von `docs/ai/` aus korrigiert (`../../unterricht/`).

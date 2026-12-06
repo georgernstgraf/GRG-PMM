@@ -3,9 +3,12 @@ type: Architecture
 title: ARCHITECTURE — GRG-PMM
 description: Lebende Strukturkarte — Verzeichnislayout, HTML-Seitenaufbau, Wissensdateien, wichtigste Flüsse
 tags: [pmm, architecture, structure]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-06T09:19:31Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-06T09:40:00Z }
 status: stable
 sources:
+  - id: issue-61
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/61
+    title: Querverweis auf das Wissens-Bündel in GRG-PMM-T
   - id: issue-60
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/60
     title: Wissensdateien — okf-check schlägt fehl (OKF-Vorspann nachgezogen)
@@ -59,6 +62,17 @@ GRG-PMM is a teaching repository for the subject Prozessmanagement (PMM, Maturaf
 | DOMAIN.md | Business/domain rules | Append |
 | STATE.md | Current project status | Overwrite |
 | HISTORY.md | Superseded entries archive | Append-only |
+
+## Schwester-Repo GRG-PMM-T (privat)
+
+[GRG-PMM-T](https://github.com/georgernstgraf/GRG-PMM-T) holds the tests and
+exams of the subject (Wissensüberprüfungen, Einstiegstests, praxistests):
+exam files, solutions, submissions and gradings. It carries its own knowledge
+bundle under `docs/ai/`; exam-specific knowledge (building exams, exam
+procedure, pitfalls) is written there. This repository is public: it links to
+that bundle and never mirrors exam content or solutions. The one exception is
+the assignment folder of a praxistest, copied here without solutions after the
+test.
 
 ## Top-Level Files
 

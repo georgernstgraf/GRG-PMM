@@ -3,7 +3,7 @@ type: Decisions
 title: DECISIONS — GRG-PMM
 description: Chronologische Entscheidungen — Ablage, Assets, Pages, Lehrplan-Layout, Quiz-Format
 tags: [pmm, entscheidungen, pages, lessons]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-06T10:12:46Z}
+generated: { by: opencode/knowledge-persistence, at: 2026-12-06T09:40:00Z }
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T09:26:51Z }
 status: stable
 sources:
@@ -13,6 +13,12 @@ sources:
   - id: issue-46
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/46
     title: Lessons — Repo-Pfade durch deutsche Angaben ersetzen
+  - id: issue-59
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/59
+    title: Praxistest 5AHWIT 2026-12-09 — Nacharbeit nach dem Test
+  - id: issue-61
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/61
+    title: Querverweis auf das Wissens-Bündel in GRG-PMM-T
 ---
 
 # Decisions
@@ -806,6 +812,16 @@ Each entry documents WHAT was decided and WHY.
 - **Festlegungen der Lehrperson (2026-12-06):** keine KI-Werkzeuge, keine
   Zusammenarbeit, kein Notenschlüssel; die Noten setzt die Lehrperson nach
   den individuellen Punkten selbst.
-  - id: issue-59
-    resource: https://github.com/georgernstgraf/GRG-PMM/issues/59
-    title: Praxistest 5AHWIT 2026-12-09 — Nacharbeit nach dem Test
+
+## 2026-12-06: Prüfungsspezifisches Wissen künftig im Bündel von GRG-PMM-T (#61, GRG-PMM-T #9)
+- **Choice:** Das private Test-Repo `GRG-PMM-T` führt ein eigenes Wissens-Bündel
+  unter `docs/ai/`. Wissen zu Prüfungsbau, Prüfungsbetrieb und Prüfungs-Pitfalls
+  wird ab jetzt dort geschrieben. Die früheren Einträge dazu in diesem Repo
+  bleiben, wo sie sind; sie wurden nicht verschoben.
+- **Reason:** Die beiden Repos sind aufeinander bezogen, aber eine Sitzung im
+  Test-Repo fand das Wissen zum Test-Repo nur hier, und der Wissensdateien-Check
+  lief dort nicht.
+- **Tradeoff:** Einige Einträge stehen jetzt in beiden Repos. Geändert wird ein
+  solcher Eintrag in GRG-PMM-T.
+- **Grenze:** Dieses Repo ist öffentlich. Hier steht nur der Verweis auf das
+  Bündel, niemals Prüfungsinhalte oder Lösungen.

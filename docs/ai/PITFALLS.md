@@ -3,10 +3,13 @@ type: Pitfalls
 title: PITFALLS — GRG-PMM
 description: Fehlbarkeitserfahrung — CDP-/Messfallen, Pages-Fallen, Datenquellen-Fallen, R-Stolpersteine
 tags: [pmm, cdp, pages, lehrplan, r]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-06T10:12:46Z}
+generated: { by: opencode/knowledge-persistence, at: 2026-12-06T09:40:00Z }
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T14:00:00Z }
 status: stable
 sources:
+  - id: issue-59
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/59
+    title: Praxistest 5AHWIT 2026-12-09 — Nacharbeit nach dem Test
   - id: issue-45
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/45
     title: Navigator-Bootstrap index.html
@@ -274,6 +277,3 @@ Read this file carefully before making changes in affected areas.
 - **Lange Lösungsdateien in einem Zug geschrieben waren zweimal fehlerhaft (2026-12-05).** Enthalten waren unsinnige Zeichenketten, eine erfundene Tabellenzeile und ein falscher Dateiname. Längere Dokumente in Teilen von höchstens etwa 90 Zeilen schreiben und danach mit `grep` auf Reste prüfen.
 - **Ein Ausgabefehler liegt nicht immer in der geprüften Datei (2026-12-05).** Zweimal meldete die Prüfroutine falsche Zahlen für eine korrekte xlsx-Datei (regulärer Ausdruck las selbstschließende Zellen falsch; Vorzeichen-Rangfolge in Python). Erst die Datei roh ansehen, dann das Prüfprogramm.
 - **Eurostat: TSV mit `lang=DE` wird abgelehnt, JSON-stat mit `lang=DE` funktioniert (2026-12-05).** Abruf: `/eurostat/api/dissemination/statistics/1.0/data/<Code>?lang=DE&format=JSON`. Fehlende Werte stehen im Feld `status` („m"). Einmal eine große `status`-Liste ungekürzt auszugeben kostet sehr viel Kontext.
-  - id: issue-59
-    resource: https://github.com/georgernstgraf/GRG-PMM/issues/59
-    title: Praxistest 5AHWIT 2026-12-09 — Nacharbeit nach dem Test
