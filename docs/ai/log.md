@@ -1,6 +1,10 @@
 # Persistence Log
 
 ## 2026-12-06
+* **Update (#60, 09:19 UTC)**: [ARCHITECTURE.md](ARCHITECTURE.md) — OKF-Vorspann ergänzt (Body unverändert).
+* **Update (#60)**: [HISTORY.md](HISTORY.md) — OKF-Vorspann ergänzt (Body unverändert).
+* **Update (#60)**: [CONVENTIONS.md](CONVENTIONS.md) — Link `unterricht/` von `docs/ai/` aus korrigiert (`../../unterricht/`).
+* **Update (#60)**: [index.md](index.md) — Hinweise „legacy, no frontmatter yet" entfernt; `okf-check` läuft mit Exit 0.
 * **Update**: [HANDOFF.md](HANDOFF.md) — Aufgabe „Praxistest 5AHWIT 9. 12." auf den aktuellen Stand gebracht (vier Aufgaben, Net.FX, Vorbereitungsphase, Festlegungen der Lehrperson); OKF-Vorspann ergänzt. (#59)
 * **Update**: [PITFALLS.md](PITFALLS.md) — 7 Einträge zum Praxistest-Bau (Semikolon ohne Dezimalkomma, Grenzwerte durch Runden, redundanter NA-Zweig, Excel auf claw, fehlerhafte Langdateien, Fehler im Prüfprogramm, Eurostat-Schnittstelle).
 * **Update**: [DECISIONS.md](DECISIONS.md) — Entscheidung „Praxistest 5AHWIT 2026-12-09 — vier Aufgaben, Ausführung über Net.FX".

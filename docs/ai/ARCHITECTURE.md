@@ -1,3 +1,16 @@
+---
+type: Architecture
+title: ARCHITECTURE — GRG-PMM
+description: Lebende Strukturkarte — Verzeichnislayout, HTML-Seitenaufbau, Wissensdateien, wichtigste Flüsse
+tags: [pmm, architecture, structure]
+generated: { by: opencode/knowledge-persistence, at: 2026-12-06T09:19:31Z }
+status: stable
+sources:
+  - id: issue-60
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/60
+    title: Wissensdateien — okf-check schlägt fehl (OKF-Vorspann nachgezogen)
+---
+
 # Architecture
 
 Living structural map of the system as of 2026-10-29.

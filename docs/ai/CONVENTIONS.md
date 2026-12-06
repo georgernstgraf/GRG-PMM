@@ -3,7 +3,7 @@ type: Conventions
 title: CONVENTIONS — GRG-PMM
 description: Fortlaufende Regeln — Naming, Language, Git, Repo-Struktur, Quizzes, Lernplattform, Assets, Tabellen, Datenquellen
 tags: [pmm, konventionen, pages, lessons]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-04T08:55:56Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-06T09:19:31Z }
 verified: { by: opencode/knowledge-persistence, at: 2026-11-27T10:27:30Z }
 status: stable
 sources:
@@ -187,7 +187,7 @@ teach-skill lesson quizzes (`quiz.js`, single-correct) in `selbststudium/`.
 - **README-Top-Link (#28, 2026-10-06):** Jedes Unterrichtsrepo verlinkt die
   Lernplattform ganz oben im Projekt-`README.md` als Blockquote
   `> **Lernplattform (GitHub Pages):** <URL> — veröffentlicht werden nur die
-  vorbereiteten Lektionen aus [\`unterricht/\`](./unterricht/) …` (Stil GRG-SWP/
+  vorbereiteten Lektionen aus [\`unterricht/\`](../../unterricht/) …` (Stil GRG-SWP/
   GRG-WMC; GRG-INFI nutzt eine kompaktere Variante). Gilt repo-übergreifend
   für alle Unterrichtsrepos, nicht nur GRG-PMM.
 

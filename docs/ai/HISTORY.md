@@ -1,3 +1,16 @@
+---
+type: History Archive
+title: HISTORY — GRG-PMM
+description: Append-only-Archiv abgelöster Entscheidungen und aus aktiven Dateien entfernter Einträge
+tags: [pmm, knowledge, history, audit]
+generated: { by: opencode/knowledge-persistence, at: 2026-12-06T09:19:31Z }
+status: stable
+sources:
+  - id: issue-60
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/60
+    title: Wissensdateien — okf-check schlägt fehl (OKF-Vorspann nachgezogen)
+---
+
 # History
 
 Chronological archive of superseded decisions and pruned entries.
