@@ -12,7 +12,9 @@ Spalte `is_ok`), dieselbe Auswertung in Excel von Hand, Zusammenhang von
 X², df und p-Wert (Verständnisblock + zwei Versuche), Studierendendaten
 (Eurostat `educ_uoe_enrt03`) mit fertigen Skript interpretieren. Beide
 Skripte sind per `Rscript` grün; die Excel-Formeln sind nachgerechnet, aber
-nicht in Excel oder LibreOffice geöffnet.
+nicht in Excel oder LibreOffice geöffnet. Die Lesson KM7-02 liegt als
+lokale Kopie bei (`angabe/lektion-km7-02/`), weil im Net.FX-Test kein Internet
+vorgesehen ist; die Kopie ist mit `_build_lektion.sh` aus GRG-PMM aufzufrischen.
 **Action:** Nach dem Test Angabe ohne Lösung nach `5ahwit/2026-12-09__test/`
 kopieren und die Klassen-README verlinken (#59). Vor dem Test nichts davon
 in dieses Repo — die Klasse hat es geklont. Noch von der Lehrperson zu
