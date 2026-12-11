@@ -5,8 +5,14 @@
 
 library(tidyverse)
 library(htmlwidgets)
-library(networkD3)
 library(here)
+
+# networkD3 muss einmalig installiert sein — klare Meldung statt nacktem Error
+if (!requireNamespace("networkD3", quietly = TRUE)) {
+  stop("Paket networkD3 fehlt — einmalig installieren: ",
+       "install.packages(\"networkD3\") (bringt igraph und htmlwidgets mit)")
+}
+library(networkD3)
 
 baue_widget <- function(fluesse, wertspalte, units) {
   knoten <- data.frame(name = unique(c(fluesse$von, fluesse$nach)))
