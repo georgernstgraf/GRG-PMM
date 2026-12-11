@@ -12,8 +12,11 @@ cd Projekte/km7-08-sankey-stofffluesse
 Rscript runbook.R
 ```
 
-In RStudio: Projekt aus diesem Ordner öffnen und `runbook.R` **sourcen**
-(Strg+Shift+S). `here::here()` findet den Ordner über die Datei `.here`.
+In RStudio: die Projektdatei `km7-08-sankey-stofffluesse.Rproj`
+doppelklicken (oder „Projekt aus vorhandenem Ordner öffnen") und
+`runbook.R` **sourcen** (Strg+Shift+S). `here::here()` findet den
+Ordner über die Datei `.here` — das Arbeitsverzeichnis ist damit
+automatisch richtig.
 
 **Voraussetzungen:** R mit `tidyverse`, `jsonlite`, `here`, `networkD3`
 (`install.packages("networkD3")` — einmalig; bringt `igraph` und
