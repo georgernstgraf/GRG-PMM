@@ -1,0 +1,111 @@
+fach,abschluss,geschlecht,anzahl
+Allgemeine Programme,Bachelor,weiblich,0
+Allgemeine Programme,Bachelor,männlich,0
+Allgemeine Programme,Bachelor (berufsorientiert),weiblich,:
+Allgemeine Programme,Bachelor (berufsorientiert),männlich,:
+Allgemeine Programme,Master,weiblich,0
+Allgemeine Programme,Master,männlich,0
+Allgemeine Programme,Master (berufsorientiert),weiblich,:
+Allgemeine Programme,Master (berufsorientiert),männlich,:
+Allgemeine Programme,Doktorat,weiblich,0
+Allgemeine Programme,Doktorat,männlich,0
+Pädagogik,Bachelor,weiblich,21809
+Pädagogik,Bachelor,männlich,9143
+Pädagogik,Bachelor (berufsorientiert),weiblich,:
+Pädagogik,Bachelor (berufsorientiert),männlich,:
+Pädagogik,Master,weiblich,11547
+Pädagogik,Master,männlich,3375
+Pädagogik,Master (berufsorientiert),weiblich,:
+Pädagogik,Master (berufsorientiert),männlich,:
+Pädagogik,Doktorat,weiblich,365
+Pädagogik,Doktorat,männlich,119
+Kunst und Geisteswissenschaften,Bachelor,weiblich,14961
+Kunst und Geisteswissenschaften,Bachelor,männlich,7821
+Kunst und Geisteswissenschaften,Bachelor (berufsorientiert),weiblich,:
+Kunst und Geisteswissenschaften,Bachelor (berufsorientiert),männlich,:
+Kunst und Geisteswissenschaften,Master,weiblich,8633
+Kunst und Geisteswissenschaften,Master,männlich,5003
+Kunst und Geisteswissenschaften,Master (berufsorientiert),weiblich,:
+Kunst und Geisteswissenschaften,Master (berufsorientiert),männlich,:
+Kunst und Geisteswissenschaften,Doktorat,weiblich,1639
+Kunst und Geisteswissenschaften,Doktorat,männlich,1324
+Sozialwissenschaften,Bachelor,weiblich,12282
+Sozialwissenschaften,Bachelor,männlich,6890
+Sozialwissenschaften,Bachelor (berufsorientiert),weiblich,:
+Sozialwissenschaften,Bachelor (berufsorientiert),männlich,:
+Sozialwissenschaften,Master,weiblich,10466
+Sozialwissenschaften,Master,männlich,4648
+Sozialwissenschaften,Master (berufsorientiert),weiblich,:
+Sozialwissenschaften,Master (berufsorientiert),männlich,:
+Sozialwissenschaften,Doktorat,weiblich,991
+Sozialwissenschaften,Doktorat,männlich,698
+Wirtschaft und Recht,Bachelor,weiblich,19069
+Wirtschaft und Recht,Bachelor,männlich,16753
+Wirtschaft und Recht,Bachelor (berufsorientiert),weiblich,:
+Wirtschaft und Recht,Bachelor (berufsorientiert),männlich,:
+Wirtschaft und Recht,Master,weiblich,26258
+Wirtschaft und Recht,Master,männlich,22729
+Wirtschaft und Recht,Master (berufsorientiert),weiblich,:
+Wirtschaft und Recht,Master (berufsorientiert),männlich,:
+Wirtschaft und Recht,Doktorat,weiblich,1359
+Wirtschaft und Recht,Doktorat,männlich,1473
+Naturwissenschaften,Bachelor,weiblich,11122
+Naturwissenschaften,Bachelor,männlich,10048
+Naturwissenschaften,Bachelor (berufsorientiert),weiblich,:
+Naturwissenschaften,Bachelor (berufsorientiert),männlich,:
+Naturwissenschaften,Master,weiblich,4839
+Naturwissenschaften,Master,männlich,4712
+Naturwissenschaften,Master (berufsorientiert),weiblich,:
+Naturwissenschaften,Master (berufsorientiert),männlich,:
+Naturwissenschaften,Doktorat,weiblich,1215
+Naturwissenschaften,Doktorat,männlich,1787
+Informatik und Kommunikation,Bachelor,weiblich,2967
+Informatik und Kommunikation,Bachelor,männlich,11602
+Informatik und Kommunikation,Bachelor (berufsorientiert),weiblich,:
+Informatik und Kommunikation,Bachelor (berufsorientiert),männlich,:
+Informatik und Kommunikation,Master,weiblich,1716
+Informatik und Kommunikation,Master,männlich,5828
+Informatik und Kommunikation,Master (berufsorientiert),weiblich,:
+Informatik und Kommunikation,Master (berufsorientiert),männlich,:
+Informatik und Kommunikation,Doktorat,weiblich,251
+Informatik und Kommunikation,Doktorat,männlich,923
+Technik und Ingenieurwesen,Bachelor,weiblich,8578
+Technik und Ingenieurwesen,Bachelor,männlich,18716
+Technik und Ingenieurwesen,Bachelor (berufsorientiert),weiblich,:
+Technik und Ingenieurwesen,Bachelor (berufsorientiert),männlich,:
+Technik und Ingenieurwesen,Master,weiblich,5295
+Technik und Ingenieurwesen,Master,männlich,10723
+Technik und Ingenieurwesen,Master (berufsorientiert),weiblich,:
+Technik und Ingenieurwesen,Master (berufsorientiert),männlich,:
+Technik und Ingenieurwesen,Doktorat,weiblich,1089
+Technik und Ingenieurwesen,Doktorat,männlich,2570
+Land- und Forstwirtschaft,Bachelor,weiblich,678
+Land- und Forstwirtschaft,Bachelor,männlich,766
+Land- und Forstwirtschaft,Bachelor (berufsorientiert),weiblich,:
+Land- und Forstwirtschaft,Bachelor (berufsorientiert),männlich,:
+Land- und Forstwirtschaft,Master,weiblich,1481
+Land- und Forstwirtschaft,Master,männlich,612
+Land- und Forstwirtschaft,Master (berufsorientiert),weiblich,:
+Land- und Forstwirtschaft,Master (berufsorientiert),männlich,:
+Land- und Forstwirtschaft,Doktorat,weiblich,276
+Land- und Forstwirtschaft,Doktorat,männlich,183
+Gesundheit und Soziales,Bachelor,weiblich,14398
+Gesundheit und Soziales,Bachelor,männlich,4337
+Gesundheit und Soziales,Bachelor (berufsorientiert),weiblich,:
+Gesundheit und Soziales,Bachelor (berufsorientiert),männlich,:
+Gesundheit und Soziales,Master,weiblich,11936
+Gesundheit und Soziales,Master,männlich,7867
+Gesundheit und Soziales,Master (berufsorientiert),weiblich,:
+Gesundheit und Soziales,Master (berufsorientiert),männlich,:
+Gesundheit und Soziales,Doktorat,weiblich,1527
+Gesundheit und Soziales,Doktorat,männlich,1318
+Dienstleistungen,Bachelor,weiblich,1194
+Dienstleistungen,Bachelor,männlich,1319
+Dienstleistungen,Bachelor (berufsorientiert),weiblich,:
+Dienstleistungen,Bachelor (berufsorientiert),männlich,:
+Dienstleistungen,Master,weiblich,467
+Dienstleistungen,Master,männlich,675
+Dienstleistungen,Master (berufsorientiert),weiblich,:
+Dienstleistungen,Master (berufsorientiert),männlich,:
+Dienstleistungen,Doktorat,weiblich,33
+Dienstleistungen,Doktorat,männlich,58
