@@ -21,8 +21,12 @@ automatisch richtig.
 **Voraussetzungen:** R mit `tidyverse`, `jsonlite`, `here`, `networkD3`
 (`install.packages("networkD3")` — einmalig; bringt `igraph` und
 `htmlwidgets` mit). In der Schule (Net.FX) vor dem ersten Einsatz
-prüfen, ob die Installation im Schülerkonto funktioniert — die Lesson
-kommt auch ohne R aus: fertige Widgets liegen in deren `daten/`.
+prüfen, ob die Installation im Schülerkonto funktioniert — der
+Setup-Check dazu liegt in der Lesson:
+`unterricht/KM7-08-sankey-stofffluesse/daten/setup-check-networkd3.R`
+(Muster wie beim Praxistest 5AHWIT, `vorbereitung/setup-check.R` in
+GRG-PMM-T; am Ende steht „ALLES OK"). Die Lesson kommt auch ohne R
+aus: fertige Widgets liegen in deren `daten/`.
 
 ## Aufbau
 

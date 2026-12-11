@@ -11,6 +11,7 @@ Schüler-Downloads zur Lektion
 | `fluesse-gesamtabfall-2024.csv` | Kantenliste zu Widget B (Spalten `von`, `nach`, `tonnen`) |
 | `env_wasmun_AT.csv` | Rohdaten (Eurostat, geglättet): Siedlungsabfälle je Behandlungsart, AT, 2022/2024 |
 | `env_wastrt_AT.csv` | Rohdaten (Eurostat, geglättet): Behandlung je Abfallkategorie, AT, 2022/2024 |
+| `setup-check-networkd3.R` | Setup-Check für die Schule (Net.FX-Vorbereitung): prüft Pakete, die „T"-Falle, Mini-Sankey und Widget-Export — Muster wie im Praxistest 5AHWIT |
 
 ## Quelle & Stand
 
