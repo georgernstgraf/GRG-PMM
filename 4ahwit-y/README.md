@@ -4,7 +4,7 @@
 
 Aufgabe: Ist in Ordner 2026-12-09__test
 
-Bitte alle Aufgaben des angabe/README.md machen!
+Bitte Aufgaben 1-3 des angabe/README.md machen!
 
 Viel Freude und gutes Gelingen!
 
