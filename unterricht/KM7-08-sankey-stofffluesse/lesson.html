@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion KM7-08 — Sankey-Diagramm: Wohin fährt Österreichs Müll?</title>
+<script>(function(){var s=location.pathname.split("/");s.pop();(function t(){if(!s.length)return;var r=s.join("/")+"/",e=document.createElement("script");e.src=r+"assets/loader.js";e.setAttribute("data-css","lesson.css");e.setAttribute("data-js","quiz.js,theme.js");e.onerror=function(){s.pop();t()};e.onload=function(){if(!window.__SITE_ROOT__){s.pop();t()}};document.head.appendChild(e)})()})();</script>
+
+</head>
+<body>
+
+<header class="meta">
+  <button type="button" class="theme-toggle" id="theme-toggle"
+          aria-pressed="false">Dunkel</button>
+  <span class="kicker">Lektion KM7-08 · Stofffluss &amp; Umweltmanagement</span>
+  <h1>Wohin fährt Österreichs Müll?</h1>
+  <p class="subtitle">67 Millionen Tonnen pro Jahr — ein gerichteter,
+  gewichteter Graph macht sichtbar, was mit ihnen passiert.</p>
+</header>
+
+<div class="callout tipp">
+  <span class="label">Lektüre</span>
+  <p>Diese UE ist <strong>Eigenmaterial</strong> — dazu gibt es kein
+  Buchkapitel. Die Quellen darunter liegen offen: Eurostat,
+  <a href="https://ec.europa.eu/eurostat/databrowser/view/env_wasmun">env_wasmun</a>
+  (Siedlungsabfälle nach Behandlungsart) und
+  <a href="https://ec.europa.eu/eurostat/databrowser/view/env_wastrt">env_wastrt</a>
+  (Behandlung nach Abfallkategorie). Amtlicher Rahmen: BML,
+  <a href="https://www.bmluk.gv.at/dam/jcr:dcd8e0a7-226c-4ea2-b537-1bc44922ec8d/Die%20Bestandsaufnahme%20der%20Abfallwirtschaft%20in%20%C3%96sterreich%20-%20Statusbericht%202026%20f%C3%BCr%20das%20Referenzjahr%202024.pdf">Statusbericht 2026</a>
+  (Referenzjahr 2024, 273 S.). Zum Begriff: 
+  <a href="https://de.wikipedia.org/wiki/Sankey-Diagramm">Sankey-Diagramm</a>
+  (Wikipedia).</p>
+  <p>Voraussetzung: <a href="../SA-03-daten-einlesen-deskriptiv/lesson.html">SA-03</a>
+  (CSV einlesen, deskriptive Statistik) und
+  <a href="../SA-01-datenvisualisierung-ggplot/lesson.html">SA-01</a>
+  (Grafik-Grammatik). Wer das Diagramm in R selbst bauen will, braucht
+  das Paket <code>networkD3</code> — <strong>die Diagramme in dieser
+  Lektion funktionieren aber auch ohne jede Installation</strong>, im
+  Browser, direkt hier.</p>
+</div>
+
+<section>
+  <div class="baustein">Einstiegsfrage</div>
+  <p>Österreich produziert im Jahr 2024 rund <strong>67 Millionen
+  Tonnen Abfall</strong> — 63,4 Mio. t Primärabfälle und 3,6 Mio. t
+  Sekundärabfälle (Rückstände aus der Behandlung, zum Beispiel Aschen).
+  Eine öffentliche Beschreibung der Abfallwirtschaft trägt die Schlagzahl:
+  <strong>54 % wurden stofflich verwertet</strong>, 6 % thermisch
+  behandelt, 38 % deponiert.</p>
+  <p>54 % — aber verwertet <em>wohin</em>? Und was steckt hinter „Deponie"
+  bei einer Zahl, die von Bau- und Aushubmaterialien dominiert wird? Eine
+  Zahl erzählt diese Geschichte nicht. Ein Flussbild schon.</p>
+</section>
+
+<section>
+  <div class="baustein">Ziel-Artefakt</div>
+  <p>Das ist das Diagramm, das am Ende der Stunde für dich funktioniert
+  hat — <strong>interaktiv</strong>: fahr mit der Maus über Kanten und
+  Knoten, sie zeigen ihre Mengen (Tausend Tonnen).</p>
+  <iframe class="sankey-frame" src="daten/siedlungsabfaelle-2024.html"
+          title="Sankey-Diagramm: Siedlungsabfälle Österreich 2024 (Eurostat)"
+          loading="lazy"></iframe>
+  <p class="cmt">Dieses Diagramm ist die fertig gebaute Datei
+  <code>daten/siedlungsabfaelle-2024.html</code> — du kannst sie auch
+  direkt öffnen. Am Ende dieser Lektion weißt du, aus welchen ~10 Zeilen
+  R sie entstanden ist.</p>
+</section>
+
+<section>
+  <h2>Schritt 1 — Der gerichtete, gewichtete Graph</h2>
+  <p>Ein Sankey-Diagramm ist formal ein <strong>gerichteter, gewichteter
+  Graph</strong>. Du kennst Graphen aus der Netzwerktechnik: <strong>Knoten</strong>
+  (Punkte) und <strong>Kanten</strong> (Verbindungen) mit
+  <strong>Richtung</strong> und <strong>Gewicht</strong>. Hier ist:</p>
+  <ul>
+    <li>ein <strong>Knoten</strong> eine Bilanzstelle — „Waste
+    generated" oder „Recycling - material";</li>
+    <li>eine <strong>Kante</strong> ein Fluss von einer Bilanzstelle zur
+    nächsten — Stoff bewegt sich in <em>eine</em> Richtung;</li>
+    <li>das <strong>Gewicht</strong> die Flussmenge — und sie bestimmt
+    die <strong>Breite</strong> der Kante.</li>
+  </ul>
+  <p>Die Zeichenkonvention ist das eigentliche Sankey-Geheimnis:
+  <strong>Kantengewicht = Kantenbreite</strong>, und die <strong>Höhe
+  eines Knotens</strong> entspricht der Menge, die ihn durchfließt.
+  Deshalb liest man so ein Bild auf einen Blick: dick = viel.</p>
+  <div class="callout">
+    <span class="label">Warum keine Kreise?</span>
+    <p>Unser Graph ist eine <strong>Linie nach rechts</strong> (ein DAG —
+    „gerichteter azyklischer Graph"): Stoff wird nicht rückwärts
+    behandelt, jedes Produkt landet irgendwo am Ende. Beim Stromnetz
+    (Dijkstra, Flussmaximierung) dürfen Kreise vorkommen — beim
+    Stofffluss nicht.</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: graphensprache">
+    <fieldset class="frage">
+      <legend class="frage-text">Was bestimmt die Breite einer Kante im
+      Sankey-Diagramm?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q1" value="0" data-grund="Richtig — die Zeichenkonvention des Sankey: Kantengewicht = Kantenbreite."> Das Kantengewicht, also die Flussmenge</label>
+        <label><input type="checkbox" name="km7-08-q1" value="1" data-grund="Falsch — die Farbe ist Dekoration; die Mengeninfo steckt in der Breite."> Die Farbe der Kante</label>
+        <label><input type="checkbox" name="km7-08-q1" value="2" data-grund="Falsch — die Position im Layout wird vom Renderer gewählt, sie trägt keine Mengeninfo."> Die Position der Kante im Bild</label>
+        <label><input type="checkbox" name="km7-08-q1" value="3" data-grund="Falsch — die Knotenzahl hat mit der Breite einzelner Kanten nichts zu tun."> Die Anzahl der Knoten im Graphen</label>
+      </div>
+    </fieldset>
+    <fieldset class="frage">
+      <legend class="frage-text">Welche zwei Aussagen über Sankey-Diagramme
+      stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q2" value="0" data-grund="Richtig — genau das ist die Zeichenkonvention: dick = viel."> Kantenbreite proportional zum Kantengewicht</label>
+        <label><input type="checkbox" data-richtig name="km7-08-q2" value="1" data-grund="Richtig — jeder Knoten ist eine Bilanzstelle; seine Höhe entspricht dem Durchsatz."> Knoten sind Bilanzstellen mit Durchsatz</label>
+        <label><input type="checkbox" name="km7-08-q2" value="2" data-grund="Falsch — Abfall-Flüsse sind gerichtet und azyklisch; Kreise gibt es hier nicht."> Kreise im Graphen sind normal</label>
+        <label><input type="checkbox" name="km7-08-q2" value="3" data-grund="Falsch — das Gewicht steuert die Breite, nicht die Farbe."> Das Gewicht bestimmt die Farbe</label>
+      </div>
+    </fieldset>
+    <fieldset class="frage">
+      <legend class="frage-text">Warum ist der Abfall-Graph gerichtet?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q3" value="0" data-grund="Richtig — Stoff bewegt sich vom Anfall zum Behandlungsweg; die Richtung ist Information."> Der Stoff fließt in eine Richtung, von der Quelle zur Behandlung</label>
+        <label><input type="checkbox" name="km7-08-q3" value="1" data-grund="Falsch — die Richtung ist kein Schmuck, sie trägt die Information, wohin der Strom fließt."> Damit das Bild besser aussieht</label>
+        <label><input type="checkbox" name="km7-08-q3" value="2" data-grund="Falsch — die Richtung ist Teil der Datenstruktur, nicht eine Renderer-Eigenschaft."> Weil D3.js nur gerichtete Graphen kann</label>
+        <label><input type="checkbox" name="km7-08-q3" value="3" data-grund="Falsch — Abfall wandert nicht in die Quelle zurück; der Graph ist azyklisch."> Weil Abfall immer wieder zurückfließt</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 2 — Die Datenstruktur: eine Kantenliste</h2>
+  <p>Was braucht ein Renderer, um so ein Bild zu zeichnen? Genau zwei
+  Tabellen — die du aus der Graphentheorie kennst:</p>
+  <p><strong>Knotenliste</strong>: die Bilanzstellen, eine Zeile pro
+  Knoten. <strong>Kantenliste (edge list)</strong>: eine Zeile pro Kante
+  mit <code>von</code>, <code>nach</code> und dem Gewicht. Das ist
+  alles. Die Datei
+  <code>daten/fluesse-siedlungsabfaelle-2024.csv</code> enthält genau
+  diese Kantenliste (Spalten <code>von</code>, <code>nach</code>,
+  <code>tausend_t</code>):</p>
+<pre>
+von,nach,tausend_t
+Waste generated,Recycling - material,2684
+Waste generated,Recycling - composting and digestion,1596
+Waste generated,Recovery - energy recovery (R1),2610
+Waste generated,Disposal - incineration (D10),2
+Waste generated,"Disposal - landfill and other (D1-D7, D12)",183
+Waste generated,Preparing for reuse,42
+</pre>
+  <p>Sechs Kanten, alle vom Aufkommen zu einer Behandlungsart. Die
+  Original-Wortlaute der Behandlungsarten kommen aus Eurostat — wir
+  übersetzen sie nicht, damit du die Diagramme und die Quelldaten
+  1:1 vergleichen kannst.</p>
+  <p>Der einzige dazuzulernende Trick ist die <strong>Indexierung</strong>.
+  Der Renderer nummeriert die Knotenliste durch — und <em>beginnt bei
+  0</em> (D3 ist JavaScript, JavaScript zählt ab 0). R zählt ab 1.
+  <code>match()</code> liefert dir die R-Position; der Renderer will
+  Position − 1:</p>
+<pre>
+knoten$name
+<span class="cmt"># → "Waste generated" "Recycling - material" "Recycling - composting and digestion"</span>
+<span class="cmt">#   "Recovery - energy recovery (R1)" "Disposal - incineration (D10)"</span>
+<span class="cmt">#   "Disposal - landfill and other (D1-D7, D12)" "Preparing for reuse"</span>
+
+match("Recycling - material", knoten$name)
+<span class="cmt"># → 2        (R zählt ab 1)</span>
+
+match(fluesse$von, knoten$name)
+<span class="cmt"># → 1 1 1 1 1 1     — alle Kanten starten am ersten Knoten</span>
+</pre>
+  <p>Erster Knoten: R-Position 1, Renderer-Index <strong>0</strong>.
+  Vergiss das <code>- 1</code>, zeichnet das Bild in die falschen
+  Knoten — dazu später mehr.</p>
+
+  <div class="quiz" data-titel="Quiz: kantenliste">
+    <fieldset class="frage">
+      <legend class="frage-text">Was steht in einer Kantenliste
+      (edge list)?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q4" value="0" data-grund="Richtig — eine Zeile pro Kante: Start, Ziel, Gewicht. Genau das Format der CSV."> Eine Zeile pro Kante mit von, nach und Gewicht</label>
+        <label><input type="checkbox" name="km7-08-q4" value="1" data-grund="Falsch — eine Zeile pro Knoten ist die Knotenliste, nicht die Kantenliste."> Eine Zeile pro Knoten mit Namen</label>
+        <label><input type="checkbox" name="km7-08-q4" value="2" data-grund="Falsch — das wäre eine Kreuztabelle (Adjazenzmatrix), nicht die Kantenliste."> Eine Kreuztabelle von × nach mit Kreuzen</label>
+        <label><input type="checkbox" name="km7-08-q4" value="3" data-grund="Falsch — nur die Mengen ohne Richtung wären keine gerichteten Kanten."> Nur eine Spalte mit Flussmengen</label>
+      </div>
+    </fieldset>
+    <fieldset class="frage">
+      <legend class="frage-text"><code>knoten$name</code> beginnt mit
+      „Waste generated". Welchen Index bekommt dieser Knoten im
+      Diagramm-Renderer?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q5" value="0" data-grund="Richtig — D3/JavaScript zählt ab 0; deshalb im Code das match(...) − 1."> 0</label>
+        <label><input type="checkbox" name="km7-08-q5" value="1" data-grund="Falsch — 1 wäre die R-Position; der Renderer will 0."> 1</label>
+        <label><input type="checkbox" name="km7-08-q5" value="2" data-grund="Falsch — der Knotenname ist kein Index; der Renderer nummeriert selbst."> „Waste generated"</label>
+        <label><input type="checkbox" name="km7-08-q5" value="3" data-grund="Falsch — NA entsteht nur, wenn match() keinen Namen findet; jeder hier benutzte Name steht in der Knotenliste."> NA</label>
+      </div>
+    </fieldset>
+    <fieldset class="frage">
+      <legend class="frage-text">Was liefert
+      <code>match("Recycling - material", knoten$name)</code>?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q6" value="0" data-grund="Richtig — es ist der zweite Name der Knotenliste, und R zählt ab 1."> 2</label>
+        <label><input type="checkbox" name="km7-08-q6" value="1" data-grund="Falsch — 1 ist „Waste generated", der erste Name."> 1</label>
+        <label><input type="checkbox" name="km7-08-q6" value="2" data-grund="Falsch — das wäre die D3-Position (2−1=1); match() liefert die R-Position."> 1, weil D3 ab 0 zählt</label>
+        <label><input type="checkbox" name="km7-08-q6" value="3" data-grund="Falsch — dritter Name wäre „Recycling - composting and digestion"."> 3</label>
+      </div>
+    </fieldset>
+    <fieldset class="frage">
+      <legend class="frage-text">Warum steht im Code
+      <code>match(von, knoten$name) - 1</code>?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q7" value="0" data-grund="Richtig — R liefert Positionen ab 1, der Renderer erwartet Indizes ab 0."> R zählt ab 1, D3/JavaScript ab 0</label>
+        <label><input type="checkbox" name="km7-08-q7" value="1" data-grund="Falsch — die Werte selbst ändern sich dadurch nicht, nur die Zählweise."> Um die Gewichte zu verkleinern</label>
+        <label><input type="checkbox" name="km7-08-q7" value="2" data-grund="Falsch — die Kantenreihenfolge bleibt gleich; es passiert nur die Zählverschiebung."> Um die Kantenreihenfolge umzukehren</label>
+        <label><input type="checkbox" name="km7-08-q7" value="3" data-grund="Falsch — unique() kümmert sich um Doppler, nicht das − 1."> Um doppelte Knoten zu entfernen</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 3 — Vom CSV zum Widget</h2>
+  <p>Jetzt alles zusammen. Zehn Zeilen R — dieselbe Logik wie bei
+  ggplot: Daten vorbereiten, dann rendern. Das Paket installierst du
+  einmalig mit <code>install.packages("networkD3")</code>; wer nicht
+  installieren kann, öffnet stattdessen einfach die fertige Datei
+  <code>daten/siedlungsabfaelle-2024.html</code> — Ergebnis identisch.</p>
+<pre>
+library(tidyverse)
+library(networkD3)
+
+fluesse &lt;- read_csv("daten/fluesse-siedlungsabfaelle-2024.csv")
+<span class="cmt"># → Rows: 6, Columns: 3  (von, nach, tausend_t)</span>
+
+knoten &lt;- data.frame(name = unique(c(fluesse$von, fluesse$nach)))
+<span class="cmt"># → 7 Knoten: das Aufkommen + die 6 Behandlungsarten</span>
+
+links &lt;- fluesse |&gt;
+  mutate(source = match(von, knoten$name) - 1,
+         target = match(nach, knoten$name) - 1) |&gt;
+  as.data.frame()                    <span class="cmt"># networkD3 möchte schlichte data.frames</span>
+
+sankeyNetwork(Links = links, Nodes = knoten, Source = "source",
+              Target = "target", Value = "tausend_t", NodeID = "name",
+              units = "Thousand tonnes", fontSize = 14, nodeWidth = 18)
+</pre>
+  <p>In RStudio erscheint der Sankey im Viewer; mit
+  <code>htmlwidgets::saveWidget(p, "siedlungsabfaelle-2024.html",
+  selfcontained = TRUE)</code> landet er als <strong>eine</strong>
+  eigenständige HTML-Datei — so sind die Dateien in
+  <code>daten/</code> entstanden.</p>
+  <p>Und jetzt das Sahnehäubchen — die <strong>Bilanzprüfung</strong>.
+  Graphensprache und Bilanzwesen sind hier dieselbe Sache: An jedem
+  Knoten muss Σ(anzufließende Menge) gegen die erwartete Menge passen.</p>
+<pre>
+sum(fluesse$tausend_t)
+<span class="cmt"># → 7117</span>
+<span class="cmt"># Amtliches Aufkommen GEN laut Quelle: 7116 Tsd. t</span>
+<span class="cmt"># → Delta 1 Tsd. t: die Quelle rundet je Behandlungsart auf ganze Tausender</span>
+</pre>
+  <div class="callout">
+    <span class="label">Merke — die 1 Tsd. t</span>
+    <p>7.117 ≠ 7.116 ist <strong>kein Fehler</strong> in deinem Code.
+    Die Eurostat-Werte sind auf ganze Tausender gerundet; die Rundung
+    summiert sich zu einer sichtbaren Differenz. Wer Bilanzen liest,
+    rechnet die Restsumme nach — sie darf klein sein, sie muss erklärt
+    werden können.</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: aufbau-widget">
+    <fieldset class="frage">
+      <legend class="frage-text">Was passiert, wenn man das
+      <code>- 1</code> bei <code>match()</code> vergisst?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q8" value="0" data-grund="Richtig — R-Positionen ab 1 landen beim Renderer um eins zu hoch; die letzte Kante zeigt hinter die Knotenliste."> Alle Kanten wandern an die falsche Knotenposition</label>
+        <label><input type="checkbox" name="km7-08-q8" value="1" data-grund="Falsch — die Menge (Value) bleibt unverändert; falsch ist nur die Zählweise der Knoten."> Die Kantengewichte werden falsch skaliert</label>
+        <label><input type="checkbox" name="km7-08-q8" value="2" data-grund="Falsch — das Diagramm kann ohne Fehlermeldung falsch aussehen; deshalb die Bilanzprüfung."> R gibt eine Warnung aus</label>
+        <label><input type="checkbox" name="km7-08-q8" value="3" data-grund="Falsch — die Knotenliste kommt aus unique(), sie hängt nicht am match()."> Die Knotenliste wird um eins kürzer</label>
+      </div>
+    </fieldset>
+    <fieldset class="frage">
+      <legend class="frage-text">Die Kanten summieren auf 7.117, das
+      amtliche Aufkommen ist 7.116 Tsd. t. Was folgt daraus?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q9" value="0" data-grund="Richtig — je Behandlungsart wird auf ganze Tausender gerundet; die Rundung summiert sich."> Rundung der Quellwerte auf ganze Tausender</label>
+        <label><input type="checkbox" name="km7-08-q9" value="1" data-grund="Falsch — der Code rechnet korrekt; die Differenz steckt in der Quelle."> Ein Rechenfehler in der Pipe</label>
+        <label><input type="checkbox" name="km7-08-q9" value="2" data-grund="Falsch — es ist keine abweichende Teilmenge, es sind dieselben sechs Kanten."> Eine Behandlungsart wurde doppelt gezählt</label>
+        <label><input type="checkbox" name="km7-08-q9" value="3" data-grund="Falsch — der Merke-Kasten erklärt die Differenz als Rundung der Quelle; für einen Wertefehler gibt es hier keinen Anhaltspunkt."> Die Werte sind einfach falsch</label>
+      </div>
+    </fieldset>
+    <fieldset class="frage">
+      <legend class="frage-text">Was macht
+      <code>unique(c(fluesse$von, fluesse$nach))</code>?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q10" value="0" data-grund="Richtig — alle Kanten-Enden eingesammelt, Doppler entfernt, in Auftauchreihenfolge."> Alle Knotennamen ohne Doppler, in Auftauchreihenfolge</label>
+        <label><input type="checkbox" name="km7-08-q10" value="1" data-grund="Falsch — die Reihenfolge folgt dem Auftauchen, nicht dem Alphabet."> Die Namen alphabetisch sortiert</label>
+        <label><input type="checkbox" name="km7-08-q10" value="2" data-grund="Falsch — von und nach bilden gemeinsamen die Knotenmenge; nur eine Seite fehlt."> Nur die Kantenstarts (von)</label>
+        <label><input type="checkbox" name="km7-08-q10" value="3" data-grund="Falsch — c() verbindet beide Spalten; unique() wirft die Wiederholungen raus."> Ein Vektor mit jeder Kante als Zeile</label>
+      </div>
+    </fieldset>
+    <fieldset class="frage">
+      <legend class="frage-text">Welche zwei Aussagen über
+      <code>saveWidget(..., selfcontained = TRUE)</code> stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q11" value="0" data-grund="Richtig — das Widget mit allem JavaScript wird in eine Datei gebacken; Doppelklick genügt."> Das Ergebnis ist eine eigenständige HTML-Datei</label>
+        <label><input type="checkbox" data-richtig name="km7-08-q11" value="1" data-grund="Richtig — genau so sind die Dateien in daten/ dieser Lektion entstanden."> Die Diagramme dieser Lektion sind so gebaut</label>
+        <label><input type="checkbox" name="km7-08-q11" value="2" data-grund="Falsch — es gibt keinen Cloud-Schritt; alles bleibt lokal."> Das Widget wird in eine Cloud hochgeladen</label>
+        <label><input type="checkbox" name="km7-08-q11" value="3" data-grund="Falsch — das Diagramm bleibt interaktiv; nur ein PNG wäre statisch."> Das Diagramm wird zu einem statischen Bild</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 4 — Das große Bild: ganz Österreich</h2>
+  <p>Die Siedlungsabfälle sind der Teil des Mülls, den du zu Hause
+  kennst (7,1 Mio. t). Der Rest Österreichs ist größer — insgesamt
+  <strong>62,96 Mio. t</strong> Abfälle wurden 2024 behandelt. Die Datei
+  <code>daten/fluesse-gesamtabfall-2024.csv</code> enthält diese Kanten:
+  die <strong>9 stärksten Abfallkategorien</strong> → Behandlungswege,
+  plus ein Sammelknoten <code>All other waste categories</code> für den
+  Rest. Die Kanten-Ziele heißen im Original-Wortlaut:
+  <code>Recovery - recycling</code> = stofflich verwertet,
+  <code>Recovery - backfilling</code> = verfüllt (Wiederauffüllung von
+  Gruben und Baugruben), <code>Disposal - landfill (D1, D5, D12)</code> =
+  deponiert.</p>
+  <p>Hinter diesen Namen steckt Eurostats Codesystem für Behandlungen
+  (Spalte <code>wst_oper</code> der Rohdaten): <code>RCV_R</code> =
+  Recovery - recycling, <code>RCV_B</code> = Recovery - backfilling,
+  <code>DSP_L</code> = Disposal - landfill,
+  <code>DSP_I</code> = Disposal - incineration (thermisch),
+  <code>DSP_OTH</code> = sonstige Beseitigung, <code>TRT</code> =
+  Zeilensumme „behandelt insgesamt" (Aggregat — im Fehler 3 gleich
+  nochmal vor). Aggregate wie <code>TOTAL</code> und
+  <code>TOT_X_MIN</code> in der Kategorie-Spalte fliegen raus, bevor
+  Kanten entstehen.</p>
+<pre>
+fluesse_b &lt;- read_csv("daten/fluesse-gesamtabfall-2024.csv")
+<span class="cmt"># → Rows: 30, Columns: 3  (von, nach, tonnen)</span>
+
+sum(fluesse_b$tonnen)
+<span class="cmt"># → 62957959</span>
+<span class="cmt"># Amtliches Behandlungsgesamt (TOTAL/TRT): 62957957</span>
+<span class="cmt"># → Delta 2 t: die Quelle rundet Detailwerte und Summen unterschiedlich</span>
+</pre>
+  <p>Und wieder die Bilanzprobe — diesmal mit <strong>2 Tonnen</strong>
+  Differenz statt 1 Tausender: dieselbe Ursache (Rundung in der
+  Quelle), kleinere Größenordnung. Wer Bilanzen prüft, erwartet das
+  und rechtfertigt es, statt es zu übersehen.</p>
+  <iframe class="sankey-frame" src="daten/gesamtabfall-2024.html"
+          title="Sankey-Diagramm: Gesamtabfall Österreich 2024 (Eurostat)"
+          loading="lazy"></iframe>
+  <p>Auf einen Blick: Die dickste Kante ist die <strong>Deponie
+  (40,1 %)</strong> — dominiert von „Soils" (Böden/Aushubmaterialien,
+  37,6 Mio. t). <strong>Recycling 36,7 %</strong>, <strong>Verfüllung
+  17,5 %</strong>. Recycling und Verfüllung stimmen mit der amtlichen
+  Schlagzahl (36 / 18 %) überein; die Deponie liegt darüber (40,1 %
+  statt 38 %) — warum, steht im Merke-Kasten gleich hier.</p>
+  <div class="callout achtung">
+    <span class="label">Der Rest-Knoten — und die 6 % thermisch</span>
+    <p>Wo ist die thermische Behandlung (BML: 6 %)? In der
+    Eurostat-Kreuztabelle ist sie für Österreich auf Kategorieebene
+    <em>nicht aufgeschlüsselt</em> — wie auch ein paar Kategorien ohne
+    Operationsdetail. Beides steckt im Knoten <strong>„Treatment not
+    broken down by operation"</strong> (5,7 %). Der Node heißt nicht
+    „Sonstiges", weil da Unbekanntes liegt — sondern weil die Quelle
+    dort die Aufschlüsselung nicht liefert. Das ist ein ehrliches Bild:
+    der Sankey zeigt die Lücke, statt sie zu verstecken. Zur Einordnung:
+    die BML-Schlagzahlen sind gerundet und rechnen auf ihrem eigenen
+    Gesamtnenner — deshalb ergänzen sich 54 + 6 + 38 % nicht exakt zu
+    100 % (der Rest sind die „< 3 % sonstige Behandlung"), und die
+    5,7 % des Rest-Knotens sind nicht 1:1 die 6 % thermisch. Mit diesen
+    Daten lassen sich die zwei Sichten nicht exakt auseinanderrechnen —
+    beides bleibt gerundet und beide sind amtlich.</p>
+  </div>
+  <p>Noch eine Bilanz-Sache: <strong>67 Mio. t Aufkommen, aber 63 Mio. t
+  behandelt</strong> — warum? Abfall wird grenzüberschreitend
+  verbracht (Export/Import), und Sekundärabfälle (3,6 Mio. t) entstehen
+  erst <em>durch</em> die Behandlung. Aufkommen und Behandlungsmenge
+  sind zwei verschiedene Bilanzen — wer sie verwechselt, rechnet den
+  falschen Nenner.</p>
+
+  <div class="quiz" data-titel="Quiz: grosses-bild">
+    <fieldset class="frage">
+      <legend class="frage-text">Welcher Knoten enthält die thermische
+      Behandlung im Gesamt-Sankey?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q12" value="0" data-grund="Richtig — die Quelle schlüsselt sie auf Kategorieebene nicht aus; sie steckt im Residual-Knoten."> Treatment not broken down by operation</label>
+        <label><input type="checkbox" name="km7-08-q12" value="1" data-grund="Falsch — dieser Operator (D10) ist in der 2024-Kreuztabelle für AT ohne Werte."> Disposal - incineration (D10)</label>
+        <label><input type="checkbox" name="km7-08-q12" value="2" data-grund="Falsch — Backfilling ist die Verfüllung, ein Verwertungspfad."> Recovery - backfilling</label>
+        <label><input type="checkbox" name="km7-08-q12" value="3" data-grund="Falsch — dieser Sammelknoten fasst kleinere Abfallkategorien zusammen, nicht Behandlungen; er steht links im Bild."> All other waste categories</label>
+      </div>
+    </fieldset>
+    <fieldset class="frage">
+      <legend class="frage-text">BML: 54 % stofflich verwertet = 36 %
+      rezykliert + 18 % verfüllt. Welcher Kantenname entspricht den
+      18 %?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q13" value="0" data-grund="Richtig — Backfilling = Verfüllung; in den Kanten 17,5 %, zur Schlagzahl passend gerundet."> Recovery - backfilling</label>
+        <label><input type="checkbox" name="km7-08-q13" value="1" data-grund="Falsch — das ist die Rezyklierung (36 %), nicht die Verfüllung."> Recovery - recycling</label>
+        <label><input type="checkbox" name="km7-08-q13" value="2" data-grund="Falsch — Deponie ist Beseitigung, nicht Verwertung."> Disposal - landfill (D1, D5, D12)</label>
+        <label><input type="checkbox" name="km7-08-q13" value="3" data-grund="Falsch — der Residual-Knoten enthält Aufgeschlüsselungslücken, nicht die Verfüllung."> Treatment not broken down by operation</label>
+      </div>
+    </fieldset>
+    <fieldset class="frage">
+      <legend class="frage-text">Warum weicht der Eurostat-Anteil „deponiert"
+      (40,1 %) von der BML-Schlagzahl (38 %) ab?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q14" value="0" data-grund="Richtig — der Anteil bezieht sich auf die aufgeschlüsselten Kanten; thermisch/sonstige sitzen im Residual-Knoten."> Weil thermische und sonstige Behandlung im Rest-Knoten liegen</label>
+        <label><input type="checkbox" name="km7-08-q14" value="1" data-grund="Falsch — es ist kein Rundungsartefakt von Tausendergröße; die Rundungsdelta liegen bei 1 Tsd. t bzw. 2 t."> Wegen der Rundung auf ganze Tausender</label>
+        <label><input type="checkbox" name="km7-08-q14" value="2" data-grund="Falsch — die Kanten summieren auf 62.957.959, das amtliche Gesamt auf 62.957.957 t (Delta 2 t, Rundung); rechnerisch stimmt die Bilanz."> Weil Eurostat falsch rechnet</label>
+        <label><input type="checkbox" name="km7-08-q14" value="3" data-grund="Falsch — beide Zahlen beziehen sich auf 2024."> Weil BML das Jahr 2023 meint</label>
+      </div>
+    </fieldset>
+    <fieldset class="frage">
+      <legend class="frage-text">Welche zwei Gründe erklären, dass Aufkommen
+      (67 Mio. t) ≠ Behandlungsmenge (63 Mio. t) ist?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q15" value="0" data-grund="Richtig — Abfall wird grenzüberschreitend verbracht; er muss nicht im Inland behandelt werden."> Grenzüberschreitende Abfallverbringung</label>
+        <label><input type="checkbox" data-richtig name="km7-08-q15" value="1" data-grund="Richtig — 3,6 Mio. t Rückstände (z. B. Aschen) entstehen erst durch die Behandlung selbst."> Sekundärabfälle entstehen erst bei der Behandlung</label>
+        <label><input type="checkbox" name="km7-08-q15" value="2" data-grund="Falsch — die Differenz ist größer als jede Rundung und strukturell erklärt."> Rundungsdifferenzen von Tausendergröße</label>
+        <label><input type="checkbox" name="km7-08-q15" value="3" data-grund="Falsch — Deponieren ist eine Behandlungsart und ist in der Behandlungsmenge enthalten."> Deponierter Abfall zählt nicht als behandelt</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 5 — Typische Fehler</h2>
+  <p>Drei Klippen, an denen echte Build-Läufe gescheitert sind — alle
+  drei sind hier durchgespielt worden, damit du sie erkennst.</p>
+  <h3>Fehler 1 — 1-basiert gelassen</h3>
+<pre>
+links &lt;- fluesse |&gt;
+  mutate(source = match(von, knoten$name),          <span class="cmt"># fehlt: - 1</span>
+         target = match(nach, knoten$name))
+<span class="cmt"># → Kanten zeigen auf Positionen ab 1, der Renderer zählt ab 0:</span>
+<span class="cmt">#   die letzte Kante zeigt hinter die Knotenliste — falsches Bild</span>
+<span class="cmt">#   oder ein JavaScript-Fehler im Widget</span>
+</pre>
+  <h3>Fehler 2 — Eurostat-CSV unbearbeitet einlesen</h3>
+<pre>
+roh &lt;- read_csv("daten/env_wastrt_AT.csv")       <span class="cmt"># ohne col_types</span>
+roh$unit
+<span class="cmt"># → TRUE</span>
+</pre>
+  <p><code>TRUE</code>? Aus dem Unit-Code <code>"T"</code> (Tonnen) ist
+  ein <strong>logischer Wert</strong> geworden — CSV-Einlese-Funktionen
+  raten Typen, und ein einsames <code>T</code> riecht nach
+  Wahrheitswert. Konsequenz: dein <code>filter(unit == "T")</code>
+  findet nichts. Abhilfe: <code>col_types = cols(.default =
+  col_character())</code> oder <code>read.csv(...,
+  colClasses = "character")</code>.</p>
+  <h3>Fehler 3 — Aggregate als Kanten mischen</h3>
+<pre>
+kern |&gt; filter(wst_oper == "TRT") |&gt; ...
+<span class="cmt"># TRT ist die Zeilensumme („behandelt insgesamt") — keine eigene Kante!</span>
+<span class="cmt"># Die Menge steckt schon in RCV_R / RCV_B / DSP_L …</span>
+<span class="cmt"># → im Sankey alles doppelt: 63 + 63 = 126 Mio. t</span>
+</pre>
+  <div class="callout achtung">
+    <span class="label">Faustregel für Bilanz-Daten</span>
+    <p>In amtlichen Tabellen sitzen Summenspalten und -zeilen
+    (<code>TRT</code>, <code>TOTAL</code>, <code>TOT_X_MIN</code>)
+    <em>neben</em> den Detailwerten. Bevor du Graphen daraus baust:
+    Aggregate benennen und weglassen — die Knoten errechnen ihre Summen
+    selbst aus den Kanten.</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: fehler-erkennen">
+    <fieldset class="frage">
+      <legend class="frage-text">Eine Eurostat-CSV mit Unit-Code <code>"T"</code>
+      wird ohne <code>col_types</code> gelesen. Was steht dann in der
+      Spalte <code>unit</code>?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q16" value="0" data-grund="Richtig — der Typenschätzer liest „T" als Wahrheitswert (TRUE/FALSE-Abkürzung)."> Logische Werte (TRUE)</label>
+        <label><input type="checkbox" name="km7-08-q16" value="1" data-grund="Falsch — Zahlen wären es nur bei Ziffern; „T" wird als Wahrheitswert gedeutet."> Zahlen</label>
+        <label><input type="checkbox" name="km7-08-q16" value="2" data-grund="Falsch — das wäre das gewünschte Verhalten; es tritt nur mit col_types auf."> Text („T")</label>
+        <label><input type="checkbox" name="km7-08-q16" value="3" data-grund="Falsch — das Einlesen gelingt, es ist ja keine Zeile zu wenig — nur der Typ ist falsch geraten."> Ein Fehler, weil die Spalte leer ist</label>
+      </div>
+    </fieldset>
+    <fieldset class="frage">
+      <legend class="frage-text">Warum darf die Spalte <code>TRT</code>
+      nicht als Kante in den Sankey?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km7-08-q17" value="0" data-grund="Richtig — TRT ist die Zeilensumme der Detailoperatoren; als Kante würde alles doppelt zählen."> Sie ist die Summe der anderen Kanten — alles würde doppelt zählen</label>        <label><input type="checkbox" name="km7-08-q17" value="1" data-grund="Falsch — die Breite skaliert der Renderer selbst; das Problem ist die doppelte Menge."> Weil die Kantenbreite sie unsichtbar machen würde</label>
+        <label><input type="checkbox" name="km7-08-q17" value="2" data-grund="Falsch — es gibt keinen 0-basierten Zusammenhang; TRT ist ein Aggregate-Code."> Weil TRT die 0-Position belegt</label>
+        <label><input type="checkbox" name="km7-08-q17" value="3" data-grund="Falsch — der Operator-Code ist legal; nur seine Rolle (Summe, nicht Fluss) passt nicht."> Weil D3 diesen Code nicht kennt</label>
+      </div>
+    </fieldset>
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen über die Siedlungsabfälle
+      2024 stimmen? (Auch „keine" kann richtig sein.)</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km7-08-q18" value="0" data-grund="Falsch — die Kanten summieren auf 7.117, das amtliche Aufkommen (GEN) ist 7.116 Tsd. t; die Differenz ist Rundung, also nicht exakt."> Die Kanten summieren exakt auf das amtliche Aufkommen</label>
+        <label><input type="checkbox" name="km7-08-q18" value="1" data-grund="Falsch — DSP_I (Disposal - incineration, D10) liegt bei 2 Tsd. t, ein Bruchteil von 100."> Die Abfallverbrennung (D10) übersteigt 100 Tsd. t</label>
+        <label><input type="checkbox" name="km7-08-q18" value="2" data-grund="Falsch — 183 von 7.117 Tsd. t sind etwa 2,6 %; weit unter 10 %."> Der Deponieanteil liegt über 10 %</label>
+        <label><input type="checkbox" name="km7-08-q18" value="3" data-grund="Falsch — 2.610 von 7.117 Tsd. t sind etwa 36,7 %; unter der Hälfte."> Die energetische Verwertung übersteigt 50 %</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Zusammenfassung &amp; Ausblick</h2>
+  <table>
+    <thead>
+      <tr><th scope="col">Konzept</th><th scope="col">In einem Satz</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Sankey-Diagramm</td><td>gerichteter, gewichteter Graph — Kantengewicht zeichnet sich als Kantenbreite</td></tr>
+      <tr><td>Datenstruktur</td><td>Knotenliste + Kantenliste (von, nach, Gewicht) — alles, was der Renderer braucht</td></tr>
+      <tr><td>Indexierung</td><td>R zählt ab 1, D3/JavaScript ab 0 — deshalb <code>match(...) − 1</code></td></tr>
+      <tr><td>Bilanzprüfung</td><td>Kantensumme gegen Amtszahl rechnen — Differenzen erklären (Rundung ≠ Fehler)</td></tr>
+      <tr><td>Lücken zeigen</td><td>Nicht aufgeschlüsselt? Ehrlicher Rest-Knoten statt stiller Weglassen</td></tr>
+    </tbody>
+  </table>
+  <p>Im Blick behalten: <strong>KM7-03</strong> (Teststärke) braucht
+  dieselbe Disziplin — Zahlen gegen Quellen prüfen, bevor man aus ihnen
+  Entscheidungen ableitet. Und in <strong>KM9b</strong> (Energiemanagement,
+  5. Klasse) baust du denselben Sankey-Typ wieder — dann für
+  Energiebilanzen mit <code>nrg_*</code>-Daten. Die Werkzeuge hier
+  funktionieren dort unverändert.</p>
+</section>
+
+<section>
+  <h2>Aufgabe</h2>
+  <p>Drei Beispiele warten in
+  <a href="aufgabe.md">aufgabe.md</a> — im Kern: Anteile rechnen und
+  Bilanz prüfen (Beispiel 1), Aussagen beurteilen im WÜ-Format
+  (Beispiel 2) und dasselbige Netz für 2023 bauen und vergleichen
+  (Beispiel 3). Abgabe nach Vorgabe deiner Lehrperson.</p>
+</section>
+
+<details>
+  <summary>Lehrplan &amp; Einordnung</summary>
+  <ul>
+    <li><strong>Lehrplan:</strong> PMM (HWIT), 4. Jahrgang — Bereich
+    Umweltmanagement (BGBl. II Nr. 262/2015, Anlage 1.28, Abschnitt 5);
+    Semesterplan 4. Klasse, Wintersemester (UE 12 „Umweltmanagement
+    kompakt", Eigenmaterial)</li>
+    <li><strong>KM-Bezug:</strong> KM7 — Lernziel „Stofffluss als
+    Sankey-Diagramm (<code>networkD3</code>) darstellen";
+    Querbezug zu SA-01/SA-03 (Toolchain), KM9b (Energiemanagement,
+    gleicher Diagrammtyp)</li>
+    <li><strong>Daten:</strong> Eurostat <code>env_wasmun</code> und
+    <code>env_wastrt</code>, Geo = AT, Berichtsjahre 2022/2024 — frei
+    nutzbar mit Quellenangabe; Rahmenzahlen BML Statusbericht 2026
+    (Referenzjahr 2024). Details: <code>daten/</code> in der Lektion und
+    im Runbook-Ordner</li>
+    <li><strong>Runtime:</strong> Diagramme laufen ohne Installation im
+    Browser (fertige Widgets in <code>daten/</code>). R-Variante:
+    R 4.5 mit <code>tidyverse</code>, <code>networkD3</code>,
+    <code>htmlwidgets</code> — lauffähiges Runbook in
+    <a href="https://github.com/georgernstgraf/GRG-PMM/tree/main/Projekte/km7-08-sankey-stofffluesse">Projekte/km7-08-sankey-stofffluesse</a></li>
+  </ul>
+</details>
+
+<footer class="navi">
+  <p><strong>Quellen zum Weiterlesen:</strong> Eurostat-Databrowser:
+  <a href="https://ec.europa.eu/eurostat/databrowser/view/env_wasmun">env_wasmun</a>
+  · <a href="https://ec.europa.eu/eurostat/databrowser/view/env_wastrt">env_wastrt</a>
+  · BML, <a href="https://www.bmluk.gv.at/dam/jcr:dcd8e0a7-226c-4ea2-b537-1bc44922ec8d/Die%20Bestandsaufnahme%20der%20Abfallwirtschaft%20in%20%C3%96sterreich%20-%20Statusbericht%202026%20f%C3%BCr%20das%20Referenzjahr%202024.pdf">Statusbericht 2026</a>
+  (Referenzjahr 2024).</p>
+  <p>Fragen? Frag Georg im Unterricht oder per Mail/Teams — keine Frage
+  ist zu klein, solange du die Datei dabei hast.</p>
+  <p>Zurück: <a href="../KM7-07-strompreise-mittelwertsvergleich/lesson.html">Lektion
+  KM7-07 — Strompreise: Österreich testen</a></p>
+</footer>
+
+</body>
+</html>

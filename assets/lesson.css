@@ -418,3 +418,12 @@ footer.navi {
   .quiz--lern .infokugel,
   .quiz--lern .infoblase { display: none !important; }
 }
+
+/* Sankey-Widgets (networkD3, self-contained HTML) — per iframe eingebettet */
+.sankey-frame {
+  width: 100%;
+  height: 480px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+}

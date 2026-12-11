@@ -142,9 +142,9 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | MFCA | Material Flow Cost Accounting | Materialflusskostenrechnung; KM8 |
 | ÖNORM | Österreichische Norm | Nationale Normung; ISO-Spezifika brauchen Eigenmaterial (kein freier Text) |
 | Sankey(-Diagramm) | — | Flussdiagramm mit mengenproportionalen Pfeilen; `networkD3`; UE 12 (KM7, 4HWIT WS) |
-| Stoffflussanalyse | Material Flow Analysis | Bilanzierung von Materialströmen; UE 12 (KM7, 4HWIT WS) |
-| TQM | Total Quality Management | Managementphilosophie; KM3 |
+| Stoffflussanalyse | Material Flow Analysis | Bilanzierung von Materialströmen; UE 12 (KM7, 4HWIT WS) || TQM | Total Quality Management | Managementphilosophie; KM3 |
 | UVP-G | Umweltverträglichkeitsprüfungsgesetz | Österr. Umweltrecht; KM8 |
+| Verfüllung | Backfilling (RCV_B) | Mineralische Abfälle als Wiederauffüllung von Gruben/Baugruben — stoffliche Verwertung (BML: 18 %), aber nicht Rezyklierung; UE 12 (KM7, 4HWIT WS) |
 | WRG | Wasserrechtsgesetz 1959 | Österr. Wasserrecht; KM8 |
 
 ## 5. R & Data Science
@@ -152,6 +152,7 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | Begriff | Bedeutung | Kurzerklärung & Kontext |
 |---|---|---|
 | 68-95-Regel | „68–95“-Daumenregel | Bei glockenförmiger Verteilung liegen ~68 % der Werte im Bereich ±1 sd und ~95 % im Bereich ±2 sd um den Mittelwert — Faustregel, keine Formel-Garantie; Grundlage der Regelkarten (Brücke zu KM 8); SA-03 |
+| 0-basiert | zero-based | D3/JavaScript zählt Elemente ab 0, R ab 1 — deshalb `match(...) - 1`, wenn networkD3 eine Kantenliste liest; UE 12 (KM7, 4HWIT WS) |
 | Arbeitsverzeichnis | Working Directory | Ordner, in dem R Dateien sucht und speichert; mit `getwd()` abfragbar; im RStudio-Projekt = Projektordner; KM7-04 |
 | Batch-Ausführung | Batch Mode | Ein Skript komplett und ohne Interaktion ausführen; in R per `Rscript`; KM7-05 |
 | CDN | Content Delivery Network | Zentrale Auslieferung von Bibliotheken (CSS/JS) über das Netz statt lokale Dateien — im Repo nicht mehr im Einsatz, Lessons laufen ohne CDN |
@@ -176,6 +177,7 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | IDE | Integrated Development Environment | Programmier-Oberfläche zum Schreiben und Ausführen von Code; RStudio ist die R-IDE; KM7-04 |
 | is.na() | — | Test auf fehlende Werte: `is.na(x)` liefert TRUE/FALSE je Element; NA „steckt an" — jede Rechnung mit NA ergibt NA; SA-02/03 |
 | ISLR | An Introduction to Statistical Learning (Buch) | Weiterführende Lektüre (statlearning.com), frei verfügbar |
+| Kantenliste | edge list | Gerichteter, gewichteter Graph als Tabelle: eine Zeile pro Kante (von, nach, Gewicht) — genau das Format, das `networkD3` als `Links` liest; UE 12 (KM7, 4HWIT WS) |
 | locale | Ländereinstellung | Legt Dezimal-/Gruppierungszeichen fest: `read_csv2()` nimmt Komma als Dezimal, `locale(decimal_mark = ".")` stellt um; SA-04 |
 | LSR | Learning Statistics with R (Navarro) | Freie Statistik-Lektüre; Anker für Verteilungen/Tests (Kap. 9–16) |
 | Mapping (vs. Einstellung) | — | `color = species` in `aes()` ordnet eine Spalte zu (Info aus den Daten) ≠ `color = "red"` im Geom (feste Deko, unverändert); SA-00/01 |
@@ -184,6 +186,7 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | NA | Not Available | Fehlender Wert in R; sobald einer im Vektor liegt, liefern `mean()` & Co. NA, bis `na.rm = TRUE` die Lücken für die Rechnung weglässt; SA-00 |
 | NA-Marker | — | Zeichen für fehlende Werte in Dateien (NASA: `***`, Werkstatt: „n. gemessen") — per `na =` beim Einlesen deklarieren, sonst wird die ganze Spalte Text; SA-04 |
 | na.rm | remove NA | Argument (`na.rm = TRUE`), das fehlende Werte aus einer Rechnung ausschließt — vergessen heißt meist NA statt Zahl; SA-00/02/03 |
+| networkD3 | — | R-Paket für D3.js-Widgets: interaktive Sankey-/Netzwerkdiagramme als (self-contained) HTML; UE 12 (KM7, 4HWIT WS) |
 | NSE | Non-Standard Evaluation | Auswertungstrick hinter dplyr & Co. (Ausdrücke werden im Daten-Kontext evaluiert) |
 | palmerpenguins | — | Pinguin-Datensatz (344 Zeilen, 3 Arten) für UE 1–2 und UE 4 (KM7, 4HWIT WS); Lizenz CC0 |
 | Pipe | `%>%` bzw. `\|>` | Verkettet Operationen lesbar von links nach rechts; UE 2 (KM7, 4HWIT WS) |
