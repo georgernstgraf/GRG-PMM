@@ -1,5 +1,13 @@
 # 4AHWIT PMMy
 
+## 2026-12-11
+
+Aufgabe: Ist in Ordner 2026-12-09__test
+
+Bitte alle Aufgaben des angabe/README.md machen!
+
+Viel Freude und gutes Gelingen!
+
 ## 2026-11-27
 
 - chisq test
