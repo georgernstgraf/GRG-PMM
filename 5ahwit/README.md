@@ -2,7 +2,7 @@
 
 # Tests
 
-- 9.12.
+- 9.12.: Praxistest Bäckerei + Studierende — Angabe und Lösungen → [2026-12-09__test/](./2026-12-09__test/)
 
 Setup: R-Studio.
 Angabe: R-Projekt mit daten/xxxx.yyyy.csv
