@@ -1,6 +1,7 @@
 # Persistence Log
 
 ## 2026-12-16
+* **Update (#59)**: [DOMAIN.md](DOMAIN.md) — Abschnitt „Prüfungsbetrieb mit Net.FX" nachgeschärft: Vorbereitungen brauchen tidyverse (Check `setup-check.R`), und die Vorbereitungsphase braucht Internet — ohne Internet kein tidyverse im Net.FX-Testkonto (Festlegung der Lehrperson, 2026-12-16).
 * **Update (#14)**: [HANDOFF.md](HANDOFF.md) — erledigten Auftrag „R-Installation auf Schul-Laptops bestätigen" entfernt (durch die Lehrperson bestätigt; Issue #14 ohnehin geschlossen).
 * **Update (#14)**: [STATE.md](STATE.md) — Pending-Bullet „R/RStudio auf Schul-Laptops" entfernt; Notes-Eintrag zur Bestätigung ergänzt.
 * **Update (#64)**: [HANDOFF.md](HANDOFF.md) — erledigten Eintrag „Erfundener YouTube-Link in Selbststudium-Lesson 02" entfernt (ersetzt durch die verifizierte Playlist „Statistik in R", Commit `92f17e9`).

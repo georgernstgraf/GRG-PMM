@@ -3,7 +3,7 @@ type: Domain Notes
 title: DOMAIN — GRG-PMM
 description: Fachliches Wissen — Lehrplanstruktur, Zeitmodell, Prüfungsbetrieb mit Net.FX
 tags: [pmm, domain, lehrplan, pruefung]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-06T10:12:46Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-16T08:05:00Z }
 status: stable
 sources:
   - id: issue-59
@@ -67,7 +67,7 @@ Net.FX ist die Prüfungssoftware der Schule (Stand 2026-12-06, nach Herstellerdo
 - Abgabe über den Net.FX-Client mit „Test-Lösung abgeben"; die Dateien gehen an den Server bzw. die Lehrperson.
 
 ### Was das für Angaben bedeutet
-- Das Testkonto ist ein eigenes Windows-Konto mit eigener Paketbibliothek. Software, die R-Pakete braucht, muss in diesem Konto vorbereitet werden (an der Schule: Vorbereitungsphase mit Internet).
+- Das Testkonto ist ein eigenes Windows-Konto mit eigener Paketbibliothek. R-Arbeiten in Tests laufen mit **tidyverse** — es muss in diesem Konto vorbereitet und funktionsfähig sein (Check: `setup-check.R` im Testordner des Prüfungsrepos GRG-PMM-T). Dafür ist zwingend die **Vorbereitungsphase mit Internet** nötig: Ohne Internet kein tidyverse im Testkonto, ohne tidyverse fallen die R-Aufgaben aus. Die Vorbereitungsphase ist vor jedem Net.FX-Test mit R-Anteil einzuplanen, nicht optional.
 - Internet und Programme lassen sich pro Test sperren. Hilfsmittel wie eine Lesson deshalb als Datei in den Angabeordner legen.
 - Für Office gibt es eine vordefinierte Richtlinie „Prüfungen", die Office-Funktionen sperrt; welche Funktionen das an der Schule sind, ist nur im Probetest feststellbar.
 - Ein Angabeordner funktioniert über Net.FX, wenn er keinen festen Ordnernamen voraussetzt und alle Skripte relative Pfade verwenden.
