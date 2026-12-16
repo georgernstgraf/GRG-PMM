@@ -3,7 +3,7 @@ type: State
 title: STATE — GRG-PMM
 description: Aktueller Projektstatus — Fokus, abgeschlossene Zyklen, offene Punkte
 tags: [pmm, status]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-16T06:57:07Z}
+generated: { by: opencode/knowledge-persistence, at: 2026-12-16T07:45:00Z}
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T14:00:00Z }
 status: stable
 sources:
@@ -397,10 +397,12 @@ unterricht ohne Zweig-Fach-Ordner).
 - [ ] **SA-01–SA-03 inhaltlich auf 90 min vertiefen** (Teil der Überarbeitung).
 - [ ] **Einstiegstest 4HWIT** korrigieren → Bonus-UE bzw. UE 4–5 anpassen.
 - [ ] **Einstiegstest 5HWIT**: DOE-Block + Umwelt-Vorwissen auswerten.
-- [ ] **R/RStudio auf Schul-Laptops der 5AHWIT bestätigen.**
 - [ ] JG3 Phase 0: L04 Abschnitt 3 (Poisson) durcharbeiten, dann L04 ✅; danach L05+.
 
 ## Notes
+- 2026-12-16: R-Installation auf den Schulgeräten durch die Lehrperson
+  bestätigt (#14-Restpunkt erledigt; ON-Ramp-Lektionen SA-01–03 damit
+  uneingeschränkt lauffähig).
 - 2026-11-03: KM7-02-Erklärungen nachgeschärft (`4a5ae13`, #22); die
   Muster stehen jetzt als Abschnitt „Schülerperspektive" im
   create-lesson-Skill (opencode-helpers #123). Quiz-Format-2.0-

@@ -3,7 +3,7 @@ type: Handoff
 title: HANDOFF — GRG-PMM
 description: Offene Aufgaben — was die nächste Sitzung zuerst erledigen muss
 tags: [pmm, handoff]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-16T07:20:00Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-16T07:45:00Z }
 status: stable
 ---
 # Handoff
@@ -137,13 +137,6 @@ formell angepasst (Kicker/Links/Aufgabe), ihr Umfang ist aber noch keine
 Doppelstunde.
 **Action:** Bei nächster Gelegenheit mit `create-lesson` vertiefen (mehr
 Aufbauschritte/Übungen), Quizfragen ergänzen.
-
-### 5AHWIT: R-Installation auf Schul-Laptops bestätigen (#14-Fortsatz)
-**Priority:** high (vor der nächsten 5AHWIT-DS)
-**Context:** Setup-Log (2026-09-09) nennt nur git/VS Code — R/RStudio
-nicht bestätigt. Die On-Ramp-Lektionen (`unterricht/SA-01…SA-03`) setzen R voraus.
-**Action:** In der DS klären (oder `selbststudium/reference/r-setup-linux.html`
-als HÜ-Anhang mitgeben).
 
 ### Einstiegstest 4HWIT — nach Korrektur KM7-Plan adaptieren
 **Priority:** medium
