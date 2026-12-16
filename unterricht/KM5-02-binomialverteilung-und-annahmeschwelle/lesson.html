@@ -409,10 +409,10 @@ dbinom(6, size = 40, prob = 0.10)
     <li><strong>Parameter p</strong> — die wahre (unbekannte) Fehlerquote
       des Prozesses. Sie ist eine Kenngröße der theoretischen Verteilung,
       nicht der Daten.</li>
-    <li><strong>Schätzwert p̂</strong> (gesprochen „p-Dach“) — die
+    <li><strong>Schätzwert p̂</strong> (gesprochen „p-Dach“, p-Dach (p̂)) — die
       <strong>relative Häufigkeit</strong> in der Stichprobe, hier
       p̂ = 6/40 = 0,15. Sie ist die beste Schätzung für das unbekannte p,
-      weil sie aus den beobachteten Daten stammt.</li>
+      weil sie im Mittel genau p trifft.</li>
   </ul>
   <p>Die 6 von 40 aus der Einstiegsfrage (p̂ = 0,15) sind mit p = 0,10
   vereinbar — der Schätzwert streut von Stichprobe zu Stichprobe um p.
@@ -424,9 +424,7 @@ mean(x == "defekt")              <span class="cmt"># → 0.15 — dasselbe</span
 </pre>
   <p>Wie sicher ein Schätzwert ist, behandeln die Vertrauensbereiche in
   der 3. Klasse (KM6, Sommersemester); die 4. Klasse fasst das
-  Konfidenzintervall in KM7 UE 5 auf. Ob M3 wirklich schlechter als 10 %
-  ist, klärt der
-  <a href="../KM7-02-chi-quadrat-test/lesson.html">Chi-Test in KM7-02</a>.</p>
+  Konfidenzintervall in KM7 UE 5 auf.</p>
 
   <div class="quiz" data-titel="Quiz: parameter-schaetzwert">
     <fieldset class="frage">
@@ -501,8 +499,8 @@ pbinom(1, 5, 0.1, lower.tail = FALSE)  <span class="cmt"># → 0.0815 (mindesten
   <h2>Zusammenfassung</h2>
   <table>
     <tr><th>Baustein</th><th>Wofür</th></tr>
-    <tr><td>Voraussetzungen</td><td>Zwei Ausgänge je Teil, konstantes p, unabhängige Versuche — beim Ziehen ohne Zurücklegen aus endlichem Los stattdessen hypergeometrisch (KM5-03)</td></tr>
-    <tr><td>p vs. p̂</td><td>p ist der Parameter der Verteilung, p̂ ist der Schätzwert (relative Häufigkeit der Stichprobe)</td></tr>
+    <tr><td>Voraussetzungen</td><td>Zwei Ausgänge je Teil, konstantes p,<br>unabhängige Versuche — beim Ziehen ohne Zurücklegen aus<br>endlichem Los stattdessen hypergeometrisch (KM5-03)</td></tr>
+    <tr><td>p vs. p̂</td><td>p ist der Parameter der Verteilung,<br>p̂ ist der Schätzwert (relative Häufigkeit der Stichprobe)</td></tr>
     <tr><td>E(X) = n · p</td><td>Erwartungswert — im Mittel so viele Fehler</td></tr>
     <tr><td><code>dbinom(k, n, p)</code></td><td>Genau k Fehler</td></tr>
     <tr><td><code>pbinom(c, n, p)</code></td><td>Höchstens c Fehler — die Akzeptwahrscheinlichkeit</td></tr>
