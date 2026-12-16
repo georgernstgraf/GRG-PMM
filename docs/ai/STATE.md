@@ -3,7 +3,7 @@ type: State
 title: STATE — GRG-PMM
 description: Aktueller Projektstatus — Fokus, abgeschlossene Zyklen, offene Punkte
 tags: [pmm, status]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-16T12:30:00Z}
+generated: { by: opencode/knowledge-persistence, at: 2026-12-16T14:35:08Z}
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T14:00:00Z }
 status: stable
 sources:
@@ -47,7 +47,10 @@ p̂" zwischen Schritt 5 und „Jetzt du!" mit R-Einzeiler (`0.15`), Quizfrage
 6c (p̂ aus der Einstiegsfrage, ausdrücklich Szenario). `GLOSSAR.md` um
 „Binomial-Voraussetzungen" und p/p̂ erweitert; `PITFALLS.md`/`HANDOFF.md`
 mit Float-Falle und Folge-Tasks; kein Manifest-Touch (bestehende Lesson).
-Commit `9f415a5`; Details: DECISIONS 2026-12-16.
+Commits `9f415a5` (Inhalt), `9dfff11` (Wissen), `9c5187f` (Wortlaut
+„p-Dach“ in Schritt 6). Browser-Smoke am finalen Stand unabhängig wiederholt
+(Headless-Chrome per CDP: Quiz-Auswertung q1/q11/q12, Infokugel, TOC-Sprung,
+Dunkelmodus, 360 px, Druck, p̂-Darstellung) — grün. Details: DECISIONS 2026-12-16.
 
 **Docs-Sidebars + Lesson-Manifest (#65 — closing, 2026-12-16):**
 Die Lernplattform hat das Docs-Sidebar-Pattern (getbootstrap.com-Nachbau in

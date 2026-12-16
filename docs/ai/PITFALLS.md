@@ -3,10 +3,13 @@ type: Pitfalls
 title: PITFALLS — GRG-PMM
 description: Fehlbarkeitserfahrung — CDP-/Messfallen, Pages-Fallen, Datenquellen-Fallen, R-Stolpersteine
 tags: [pmm, cdp, pages, lehrplan, r]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-16T12:30:00Z}
+generated: { by: opencode/knowledge-persistence, at: 2026-12-16T14:35:08Z}
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T14:00:00Z }
 status: stable
 sources:
+  - id: issue-66
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/66
+    title: KM5 Binomial — drei Voraussetzungen explizit lehren + Schätzwert-Aspekt ergänzen
   - id: issue-65
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/65
     title: Lernplattform — Docs-Sidebars, Lesson-Manifest, Landing-Navigator
@@ -289,3 +292,4 @@ Read this file carefully before making changes in affected areas.
 
 ## 2026-12-16: KM5 Binomial — Voraussetzungen und Schätzwerte (#66)
 - **Float-Vergleich `abs(masse_mm - 10) > 0.15` zählt die 10,15-mm-Teile mit (2026-12-16, #66).** In `assets/betriebsdaten.csv` sind die beiden Teile mit genau 10,15 mm als `0.15000000000000036` gespeichert; `abs(masse_mm - 10) > 0.15` ist dort `TRUE` → der Code in KM5-02 Aufgabe 5a zählt **6** statt der **4** strikt außerhalb liegenden Teile (10,16 / 10,16 / 10,18 / 10,20). Laut DECISIONS #42 (10,15 mm ist in Toleranz) ist der gerundete Vergleich maßgeblich; für Vergleiche an der Toleranzgrenze vorher runden (`round(masse_mm, 2)`). Konsequenz: Das Float-Ergebnis nicht als CSV-Stichprobe verwenden; die Bereinigung läuft als HANDOFF-Task (KM5-02 Aufgabe 5a / KM5-03 `lesson.html:36–41`).
+- **Quiz-Auswertung markiert je Option die Beurteilung, nicht die Wahrheit (2026-12-16, #66).** `assets/quiz.js` vergleicht `angekreuzt === data-richtig` und gibt es **einen Prüf-Button je Frage** (`button.quiz-pruefen` im jeweiligen `fieldset`, nicht je `div.quiz` — in einem `div.quiz` können mehrere Fragen stehen); „Nochmal“ nimmt alle Kreuze heraus. Smoke-Erwartungen deshalb: nur die richtige Option angehakt → n/n `opt-richtig`, 0 `opt-falsch`; bei einer 3-von-4-Frage alle vier angehakt → 3/1; nur eine falsche angehakt → 2/2. Wer den Button über `closest('.quiz')` sucht, trifft die erste statt der gemeinten Frage (0/0). Der Theme-Schalter ist außerdem ein Button mit dem Text „Dunkel“/„Hell“ und sitzt nicht in `.site-chrome`.

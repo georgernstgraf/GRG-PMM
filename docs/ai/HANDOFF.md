@@ -3,9 +3,12 @@ type: Handoff
 title: HANDOFF — GRG-PMM
 description: Offene Aufgaben — was die nächste Sitzung zuerst erledigen muss
 tags: [pmm, handoff]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-16T12:30:00Z}
+generated: { by: opencode/knowledge-persistence, at: 2026-12-16T14:35:08Z}
 status: stable
 sources:
+  - id: issue-66
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/66
+    title: KM5 Binomial — drei Voraussetzungen explizit lehren + Schätzwert-Aspekt ergänzen
   - id: issue-65
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/65
     title: Lernplattform — Docs-Sidebars, Lesson-Manifest, Landing-Navigator
@@ -49,8 +52,14 @@ Recherche-Dossier sie nicht belegt: was Art. 10 EMRK schützt, und ob die
 Datenschutzkommission 1979 unbelegt); (d) der Block zur Kriminalstatistik in
 Schritt 8 (47,7 % ausländische Staatsbürger unter den Tatverdächtigen,
 Polizeiliche Anzeigenstatistik 2025) ist politisch heikel und von der
-Lehrperson vor dem Einsatz zu sichten.
-**Action:** (a)–(c) bei Gelegenheit nachziehen, (d) mit der Lehrperson klären.
+Lehrperson vor dem Einsatz zu sichten; (e) seit 2026-12-16 ist der Default-Lauf
+von `Unterlagen/check-links.sh --strict` rot (WARN 1, FAIL 0): der EDPS-Link
+im Zeitstrahl (`unterricht/SA-08-wer-darf-die-daten-sehen/lesson.html:869`,
+`https://www.edps.europa.eu/node/14752_de`) liefert HTTP 500 — ein
+serverseitiger Drupal-Fehler (`DateMalformedStringException` beim Datum
+„11 Februar 2026“), kein Fehler im Repo.
+**Action:** (a)–(c) bei Gelegenheit nachziehen, (d) mit der Lehrperson klären,
+(e) EDPS-Link beobachten oder durch eine gleichwertige Quelle ersetzen.
 Dossier und Auftragsdateien lagen in `/tmp/pmm-57/` (flüchtig).
 
 ### `methodik.html` des Femizid-Projekts: Sichtung und Browser-Prüfung vor dem Einsatz (#57, Issue geschlossen)

@@ -1,6 +1,9 @@
 # Persistence Log
 
 ## 2026-12-16
+* **Update (#66)**: [STATE.md](STATE.md) — #66-Eintrag um Fix-Commit `9c5187f` und den wiederholten Browser-Smoke ergänzt.
+* **Update (#66)**: [HANDOFF.md](HANDOFF.md) — SA-08-Aufgabe um Punkt (e) ergänzt (EDPS-Link liefert HTTP 500, strikter Default-Link-Check rot).
+* **Update (#66)**: [PITFALLS.md](PITFALLS.md) — 1 Eintrag (Quiz-Auswertung je Option, Prüf-Button je Frage, Theme-Schalter).
 * **Update (#65)**: [STATE.md](STATE.md) — Current Focus um #65 (closing) erweitert, Completed-Bullet ergänzt; `sources` um #65 erweitert.
 * **Update (#65)**: [HANDOFF.md](HANDOFF.md) — SA-08-Browser-Prüfung um die Docs-Sidebars (☰/≡, Drawer) erweitert; `sources` um #65 erweitert.
 * **Update (#65)**: [CONVENTIONS.md](CONVENTIONS.md) — 4 Änderungen: #46-Gate relativ-only (Drift: 3 legitime externe Treffer statt „0"), Pflege-Regel Lesson-Manifest statt Navigator-HTML, beispiele-Slot aus Navigator+Manifest, Loader-Always-Liste; `sources` um #65 erweitert.
