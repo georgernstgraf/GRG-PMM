@@ -2,7 +2,18 @@
 
 # Tests
 
-- 9.12.: Praxistest Bäckerei + Studierende — Angabe und Lösungen → [2026-12-09__test/](./2026-12-09__test/)
+## 13.1.2027 (Umfang: Wintersemester 2026/27)
+
+Stoff wie beim Test vom 9.12. PLUS:
+
+- Binomialverteilung
+- Anpassungstest
+
+## 20.1.2027 (Ersatztermin)
+
+Stoff wie 13.1.
+
+## vergangen: 9.12.: Praxistest Bäckerei + Studierende — Angabe und Lösungen → [2026-12-09__test/](./2026-12-09__test/)
 
 Setup: R-Studio.
 Angabe: R-Projekt mit daten/xxxx.yyyy.csv
@@ -15,10 +26,6 @@ Angabe: R-Projekt mit daten/xxxx.yyyy.csv
 - Das Ergebnis interpretieren Verständnisfragen:
 - was bedeutet ein sehr hohes chisq vs. hohe df, versus `p-Wert`
 - Folie KM7-02 IST KEY
-
-## 13.1.2027 (Umfang: Wintersemester 2026/27)
-
-## 20.1.2027 (Ersatztermin)
 
 ## Aufgaben
 
