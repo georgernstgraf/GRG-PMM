@@ -848,3 +848,36 @@ Each entry documents WHAT was decided and WHY.
   solcher Eintrag in GRG-PMM-T.
 - **Grenze:** Dieses Repo ist öffentlich. Hier steht nur der Verweis auf das
   Bündel, niemals Prüfungsinhalte oder Lösungen.
+
+## 2026-12-16: Docs-Sidebars aus Lesson-Manifest; Navigator wird Landing Page (#65)
+
+- **Choice:** Die Lernplattform bekommt das Docs-Sidebar-Pattern — links die
+  globale Lesson-Navigation, rechts das In-Page-TOC (h2+h3) — als zwei
+  **klappbare Overlay-Panels** (natives `<dialog>` + `showModal()`, Standard
+  zu, immer sichtbare Toggles in `.site-chrome`). Datenquelle für beide ist
+  ein neues Lesson-Manifest `assets/lessons.js` (je Lesson `path`/`title`/
+  `blurb`/`group`, ein Pfad pro Zeile, plus Gruppenliste mit Label/
+  Reihenfolge); die Root-`index.html` wird zur Landing Page, deren Liste
+  `assets/nav.js` aus dem Manifest rendert. Neue Lessons werden im selben
+  Commit **im Manifest** eingetragen statt im Navigator-HTML; der
+  `create-lesson`-Skill fasst die Pflicht konditional („Repo-Konvention
+  gewinnt", opencode-helpers #166) — Schwester-Repos ohne Manifest behalten
+  den Navigator-Weg.
+- **Why:** (1) Beamer-Nutzung: `lesson.html` ist zugleich Präsentation —
+  zugeklappte Panels halten die 42rem-Lesespalte frei; Overlay statt Push
+  vermeidet die tables.js-Neumessung (misst nur bei resize/fonts.ready) und
+  überlappt bei ≥1280 px nur den freien Rand. (2) Manifest statt Hand-Liste:
+  eine Quelle für Landing, Sidebar und Scrollspy-Markierung;
+  `check-links.sh` prüft die Manifest-Pfade (Existenz, Präfix-Bindung,
+  Gegenprobe — ohne sie wäre eine vergessene Lesson unsichtbar UND
+  sidebar-los). (3) Gating über dekodierten Pfadvergleich gegen
+  `__SITE_ROOT__`: Landing und alle `unterricht/`-Seiten bekommen die
+  Navigation, TOC und aktuelle-Lesson-Markierung nur bei exaktem
+  Manifest-Treffer — Kohorten-/Selbststudium-Seiten bleiben unangetastet,
+  `beispiele/<slug>`-Seiten bekommen den Rückweg ohne Sackgasse.
+- **Tradeoff:** Die Landing-Liste erfordert JS (No-JS bekommt einen
+  Hinweis); natives `<dialog>` setzt HTMLDialogElement voraus (Altbrowser
+  bekommen bewusst das alte Layout ohne Panels); der mobile Scroll-Lock mit
+  `overflow: hidden` ist auf iOS nicht wasserdicht (akzeptiert); das
+  #46-Gate wurde auf relative Pfade eingeschränkt (Baseline: 3 legitime
+  externe URL-Treffer, Formel in CONVENTIONS korrigiert).

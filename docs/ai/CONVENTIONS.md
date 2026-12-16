@@ -143,14 +143,17 @@ teach-skill lesson quizzes (`quiz.js`, single-correct) in `selbststudium/`.
   (R/Python/SQL) + Daten + Markdown, **keine** Manifeste (`package.json`,
   `renv.lock`, `requirements.txt`), kein Build, kein Server. Der Slot ist
   **verlinkungspflichtig**: ein Satz + relativer Link in `lesson.html`, ein
-  Aufgabenblock in `aufgabe.md`; der Root-`index.html` bleibt unverändert
-  (er listet Lessons, keine Zusatzprojekte). Keine fremden PDFs ins Repo —
+  Aufgabenblock in `aufgabe.md`; die Listung der Lernplattform (Manifest
+  `assets/lessons.js` bzw. Root-`index.html`) bleibt unverändert — der Slot
+  ist Zusatzprojekt, keine Lesson. Keine fremden PDFs ins Repo —
   nur Fakten-CSVs plus Quellenlink im `daten/README.md`; keine
   personenbezogenen Daten. Ein Nachtrag braucht **keine neue Entscheidung**,
   nur die Checkliste in `DECISIONS.md` („Nachträge zu Lessons").
   Eine HTML-Seite im Slot (z. B. `methodik.html`) nutzt den gemeinsamen
   Bootstrap und das Quiz-Format 2.1, ist von der `README.md` des Slots, aus
-  `lesson.html` und aus `aufgabe.md` verlinkt und bleibt aus dem Navigator;
+  `lesson.html` und aus `aufgabe.md` verlinkt und bleibt aus Navigator und
+  Manifest; `assets/nav.js` gibt ihr nur die Navigation als Rückweg — kein
+  TOC und keine Manifest-Markierung (#65).
   ihre Zahlen sind statisch und werden vor dem Commit gegen einen frischen
   Skript-Lauf geprüft (#57, 2026-12-04).
 - **lehrplan-Ebenen (2026-09-29, #21):** **Fach-Ebene** am `lehrplan/`-Root =
@@ -171,13 +174,20 @@ teach-skill lesson quizzes (`quiz.js`, single-correct) in `selbststudium/`.
   (`index.html` + `unterricht/`) dürfen nur auf Pfade zeigen, die im Pages-Artefakt liegen
   (aktuell 45 Dateien: `index.html`, `assets/`, `unterricht/`). Pfade zu `lehrplan/`,
   `Projekte/`, `docs/`, `selbststudium/`, `Unterlagen/` lösen auf Pages nie auf (404).
-  Prüfung vor dem Commit: `grep -rE 'lehrplan/|Projekte/|docs/|selbststudium/|Unterlagen/' unterricht --include='*.html'` → 0 Treffer; nach dem Deploy Link-Sweep gegen Pages (0 × 404).
+  Prüfung vor dem Commit: `grep -rE 'lehrplan/|Projekte/|docs/|selbststudium/|Unterlagen/' unterricht --include='*.html' | grep -vE 'https?://'` → 0 Treffer (nur relative Pfade zählen; Zeilen mit externen URLs sind legitime Fremdverweise — Baseline waren 3 Treffer, 2026-12-16, #65); nach dem Deploy Link-Sweep gegen Pages (0 × 404).
 - GitHub Pages ist die **Lernplattform**: veröffentlicht wird **nur `unterricht/`**
   (+ zentrales `assets/` + Navigator `index.html`) über
   `.github/workflows/pages.yml` (rsync). Kohorten-Ordner (`4ahwit-*`, `5ahwit`),
   `selbststudium/`, `lehrplan/`, `Unterlagen/` usw. werden **nicht** deployt.
-- Der Root-`index.html` verlinkt ausschließlich `unterricht/`-Lessons (Block je
-  `KM<#>`/`SA`). Neue Lessons werden im selben Commit dort eingetragen.
+- **Lesson-Manifest als Single Source of Truth (#65, 2026-12-16):** Die Root-`index.html`
+  listet nichts mehr von Hand — sie ist die Landing Page; `assets/nav.js` rendert
+  ihre Liste aus dem Manifest `assets/lessons.js` (je Lesson `path`/`title`/
+  `blurb`/`group`, ein Pfad pro Zeile — grep-freundlich für `check-links.sh`;
+  Gruppen mit Label/Reihenfolge in `window.SITE.lessonGroups`). Neue Lessons
+  werden im selben Commit **im Manifest** eingetragen (nur `unterricht/`-
+  Ziele; Gruppen ergänzen, nicht umsortieren). Der bisherige „im Navigator
+  eintragen"-Weg gilt nur noch in Repos ohne Manifest (Skill-Regel
+  „Repo-Konvention gewinnt", opencode-helpers #166).
 - **SA-Blöcke nach Thema, nicht nur nach Präfix (#57, 2026-12-04):** Der Block
   „SA — Schulautonom: R-Grundlagen" führt SA-00–SA-04 (R-Toolchain). Lessons ohne
   R-Toolchain-Thema kommen in den eigenen Block
@@ -198,7 +208,8 @@ teach-skill lesson quizzes (`quiz.js`, single-correct) in `selbststudium/`.
 - Jede HTML-Seite trägt im `<head>` die **generische Inline-Bootstrap**, die
   die Ahnen-Verzeichnisse abläuft und `assets/loader.js` findet. Der Loader
   leitet den Root aus seiner eigenen URL ab (kein Repo-Name im Code) und
-  injiziert `data-css`/`data-js` sowie `site.js` + `github-pages-link.js`.
+  injiziert `data-css`/`data-js` sowie immer `site.js`, `tables.js`,
+  `github-pages-link.js`, `lessons.js` und `nav.js` (Daten vor Logik, #65).
 - Jede Seite trägt den Badge „Auf GitHub Pages ansehen" (fixiert,
   `no-print`); die Basis-URL steht einmalig in `assets/site.js`.
 - **Nicht-Asset-Links bleiben relativ** und dürfen nicht über `<base>` oder

@@ -16,7 +16,7 @@ This repository contains coursework for **Prozessmanagement (PMM)** at HTL Speng
   - `kompetenzmodule/` (KM-Steckbriefe KM3–KM9b) + `ressourcen-matrix.md`, `r4ds-abdeckung.md` — **Fach-Ebene** (formunabhängig)
   - `pmm-hwit/` — **Zweig-Ebene**: `LEHRPLAN.md` (complete extract, all Jahrgänge), `RIS.md` (legal status/amendments), `4HWIT/` + `5HWIT/` class extracts, `jg{3,4,5}-semesterplan-{ws,ss}.md` semester plans
 - `unterricht/` — Teaching layer (repo root). Prepared units lie **flat** as `<PREFIX>-<NN>-<slug>/` (`KM<#>` = Kompetenzmodul, `SA` = schulautonom; `<NN>` runs per KM) with `lesson.html` (also the presentation — no separate slide deck), `aufgabe.md` and day-README template `<PREFIX>-<NN>-<slug>.md`; an optional `daten/` subfolder holds raw student-download data (#37). **No Zweig-Fach folder** — semester plans live in `lehrplan/pmm-hwit/`
-- `assets/` — **Single shared asset folder** (repo root): CSS, JS (`loader.js`, `quiz.js`, `theme.js`, `github-pages-link.js`, `site.js`), data (`betriebsdaten.csv`). All pages load these via the generic inline bootstrap (no repo name baked in).
+- `assets/` — **Single shared asset folder** (repo root): CSS, JS (`loader.js`, `quiz.js`, `theme.js`, `github-pages-link.js`, `site.js`, `tables.js`, `lessons.js` (Lesson-Manifest, #65), `nav.js` (Docs-Sidebars, #65)), data (`betriebsdaten.csv`). All pages load these via the generic inline bootstrap (no repo name baked in).
 - Cohort folders (`4ahwit-x/`, `4ahwit-y/`, `5ahwit/`) hold **dated** lessons `YYYY-MM-DD__thema/lesson.html` (e.g. `4ahwit-y/2026-09-25__r-kennzahlen-und-verteilungen/`); undated lessons are canonical under `unterricht/` (cohort `prepared-lessons/` dissolved 2026-09-28, #20)
 - `selbststudium/` — Self-study workspace for learning R and statistics (Teach skill), incl. `prepared-lessons/`
 - `index.html`, `serve.sh`, `.nojekyll` — GitHub Pages entry, local live server, Jekyll bypass
@@ -43,20 +43,25 @@ This repository contains coursework for **Prozessmanagement (PMM)** at HTL Speng
 - **Every** HTML page carries the generic inline bootstrap in `<head>` that
   discovers `assets/loader.js` by walking up the ancestor directories; the
   loader injects the page's CSS/JS (`data-css`, `data-js`) and the
-  „Auf GitHub Pages ansehen"-badge. No repo name appears in the mechanism.
+  „Auf GitHub Pages ansehen"-badge, and always loads `site.js`, `tables.js`,
+  `github-pages-link.js` plus the lesson manifest and docs panels
+  (`lessons.js`, `nav.js` — #65). No repo name appears in the mechanism.
 - Use the **live server** (`./serve.sh`), not `file://`: Firefox's
   `security.fileuri.strict_origin_policy` blocks cross-directory subresources
   under `file://` (slashes, not dots, are the reason central assets work).
 - **GitHub Pages = Lernplattform:** veröffentlicht wird nur `index.html`,
   `assets/` und `unterricht/` (`.github/workflows/pages.yml`); Kohorten- und
-  Planungsordner werden nicht deployt. Der Root-`index.html` verlinkt
-  ausschließlich `unterricht/`-Lessons und wird bei jeder neuen Lesson
-  mitgepflegt.
+  Planungsordner werden nicht deployt. Die Lesson-Liste kommt aus dem
+  Manifest `assets/lessons.js` (`assets/nav.js` rendert daraus die
+  Landing-Liste und die Docs-Sidebars, #65) — **jede neue Lesson wird im
+  selben Commit im Manifest eingetragen** (nicht mehr im `index.html`).
 - All non-asset links stay **relative**; do not use `<base>` or root-absolute
   asset paths.
 - **Externe Links prüfen:** `Unterlagen/check-links.sh` testet die Link-Ziele
   im deployten Set (`index.html` + `unterricht/`), `--all` das ganze Repo,
-  `--strict` wertet WARN als Fehler. Exit 1 = toter Link; vor jedem Commit an
+  `--strict` wertet WARN als Fehler; außerdem prüft es das Lesson-Manifest
+  (Existenz, Präfix-Bindung, Gegenprobe: jede getrackte Lesson ist im
+  Manifest, #65). Exit 1 = toter Link; vor jedem Commit an
   Lessons laufen lassen.
 
 ## 4. Language
