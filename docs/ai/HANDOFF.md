@@ -3,8 +3,12 @@ type: Handoff
 title: HANDOFF — GRG-PMM
 description: Offene Aufgaben — was die nächste Sitzung zuerst erledigen muss
 tags: [pmm, handoff]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-16T07:45:00Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-16T12:30:00Z}
 status: stable
+sources:
+  - id: issue-65
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/65
+    title: Lernplattform — Docs-Sidebars, Lesson-Manifest, Landing-Navigator
 ---
 # Handoff
 
@@ -14,7 +18,8 @@ status: stable
 **Priority:** medium (vor dem ersten Einsatz im Unterricht)
 **Context:** Lesson gebaut und nach Blindprobe korrigiert (`7373f47`, `c92b766`).
 Offen: (a) Browser-Prüfung — Quiz-Klickablauf, Dunkelmodus, Beamer-Darstellung
-wurden nie angesehen; (b) zwei Stellen bleiben bewusst offen, weil das
+und die Docs-Sidebars (#65: ☰/≡ öffnen/schließen, Scrollspy-Markierung,
+Drawer bei Handy-Breite) wurden nie interaktiv im echten Browser angesehen; (b) zwei Stellen bleiben bewusst offen, weil das
 Recherche-Dossier sie nicht belegt: was Art. 10 EMRK schützt, und ob die
 „Polizeiliche Anzeigenstatistik" eine andere Statistik ist als die
 „Polizeiliche Kriminalstatistik" aus KM7-02; (c) der Zeitstrahl beginnt erst

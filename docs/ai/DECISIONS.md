@@ -3,10 +3,13 @@ type: Decisions
 title: DECISIONS — GRG-PMM
 description: Chronologische Entscheidungen — Ablage, Assets, Pages, Lehrplan-Layout, Quiz-Format
 tags: [pmm, entscheidungen, pages, lessons]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-16T06:57:07Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-16T12:30:00Z}
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T09:26:51Z }
 status: stable
 sources:
+  - id: issue-65
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/65
+    title: Lernplattform — Docs-Sidebars, Lesson-Manifest, Landing-Navigator
   - id: issue-63
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/63
     title: YouTube-Kanal-Katalog Statistik: lehrplan/ressourcen-youtube.md + Pointer in der Ressourcen-Matrix

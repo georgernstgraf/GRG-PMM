@@ -1,6 +1,12 @@
 # Persistence Log
 
 ## 2026-12-16
+* **Update (#65)**: [STATE.md](STATE.md) — Current Focus um #65 (closing) erweitert, Completed-Bullet ergänzt; `sources` um #65 erweitert.
+* **Update (#65)**: [HANDOFF.md](HANDOFF.md) — SA-08-Browser-Prüfung um die Docs-Sidebars (☰/≡, Drawer) erweitert; `sources` um #65 erweitert.
+* **Update (#65)**: [CONVENTIONS.md](CONVENTIONS.md) — 4 Änderungen: #46-Gate relativ-only (Drift: 3 legitime externe Treffer statt „0"), Pflege-Regel Lesson-Manifest statt Navigator-HTML, beispiele-Slot aus Navigator+Manifest, Loader-Always-Liste; `sources` um #65 erweitert.
+* **Update (#65)**: [DECISIONS.md](DECISIONS.md) — ADR „Docs-Sidebars aus Lesson-Manifest; Navigator wird Landing Page"; `sources` um #65 erweitert.
+* **Update (#65)**: [ARCHITECTURE.md](ARCHITECTURE.md) — Asset-Tabelle um `lessons.js`/`nav.js`, `index.html` als manifest-gerenderte Landing Page, Page-Anatomy um Docs-Sidebars; `sources` um #65 erweitert.
+* **Update (#65)**: [PITFALLS.md](PITFALLS.md) — 2 Einträge (Druck mit offenem Panel/Scroll-Lock-Sprung; Headless-Screenshot malt fixe Elemente über den Modal-Top-Layer); `sources` um #65 erweitert.
 * **Update (#59)**: [DOMAIN.md](DOMAIN.md) — Abschnitt „Prüfungsbetrieb mit Net.FX" nachgeschärft: Vorbereitungen brauchen tidyverse (Check `setup-check.R`), und die Vorbereitungsphase braucht Internet — ohne Internet kein tidyverse im Net.FX-Testkonto (Festlegung der Lehrperson, 2026-12-16).
 * **Update (#14)**: [HANDOFF.md](HANDOFF.md) — erledigten Auftrag „R-Installation auf Schul-Laptops bestätigen" entfernt (durch die Lehrperson bestätigt; Issue #14 ohnehin geschlossen).
 * **Update (#14)**: [STATE.md](STATE.md) — Pending-Bullet „R/RStudio auf Schul-Laptops" entfernt; Notes-Eintrag zur Bestätigung ergänzt.

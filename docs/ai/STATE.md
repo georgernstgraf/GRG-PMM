@@ -3,10 +3,13 @@ type: State
 title: STATE — GRG-PMM
 description: Aktueller Projektstatus — Fokus, abgeschlossene Zyklen, offene Punkte
 tags: [pmm, status]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-16T07:45:00Z}
+generated: { by: opencode/knowledge-persistence, at: 2026-12-16T12:30:00Z}
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T14:00:00Z }
 status: stable
 sources:
+  - id: issue-65
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/65
+    title: Lernplattform — Docs-Sidebars, Lesson-Manifest, Landing-Navigator
   - id: issue-63
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/63
     title: YouTube-Kanal-Katalog Statistik: lehrplan/ressourcen-youtube.md + Pointer in der Ressourcen-Matrix
@@ -29,6 +32,22 @@ sources:
 Current status as of 2026-12-16.
 
 ## Current Focus
+**Docs-Sidebars + Lesson-Manifest (#65 — closing, 2026-12-16):**
+Die Lernplattform hat das Docs-Sidebar-Pattern (getbootstrap.com-Nachbau in
+Vanilla, kein Framework): zwei klappbare Overlay-Panels — natives
+`<dialog>` + `showModal()`, Standard zu, immer sichtbare Toggles — ☰
+Lernplattform-Navigation aus dem neuen Manifest `assets/lessons.js`
+(18 Lessons gruppiert, aktuelle markiert) auf Landing + allen
+`unterricht/`-Seiten, ≡ In-Page-TOC (h2+h3, Anker synthetisiert,
+Scrollspy, `.quiz-badge` gefiltert) nur bei exaktem Manifest-Treffer.
+Die Root-`index.html` ist jetzt Landing Page, ihre Liste rendert
+`assets/nav.js` aus dem Manifest; **Pflege-Regel: neue Lesson →
+Manifest-Eintrag im selben Commit** (nicht mehr `index.html`).
+`check-links.sh` prüft das Manifest (Existenz, Präfix-Bindung,
+Gegenprobe). Skill-Seite konditional (opencode-helpers #166, `a92cbf0`).
+Commits `8ccdd61`, `0bde36c`, `ca4a6ab`; Details: DECISIONS/CONVENTIONS
+2026-12-16.
+
 **YouTube-Kanal-Katalog (#63 — closing, 2026-12-16):**
 Ergebnis der Kanal-Recherche ist zentral gesichert: neues Fach-Ebene-Dokument
 `lehrplan/ressourcen-youtube.md` (Top 5: StatQuest, MarinStatsLectures,
@@ -235,6 +254,22 @@ opencode-helpers (#92) entsprechend umgebaut (Fach-Ebene vs. Zweig-Ebene,
 unterricht ohne Zweig-Fach-Ordner).
 
 ## Completed (this cycle)
+- [x] 2026-12-16 — **Docs-Sidebars + Lesson-Manifest (#65, Commits
+      `8ccdd61`, `0bde36c`, `ca4a6ab`).** Neue Assets `lessons.js`
+      (Manifest) und `nav.js` (natives `<dialog>`: ☰ Navigation, ≡ TOC mit
+      Scrollspy; Pfad-Gating — Landing + `unterricht/` bekommen die
+      Navigation, TOC nur bei Manifest-Treffer; `beispiele/<slug>` bekommt
+      den Rückweg ohne Sackgasse). Landing-`index.html` rendert aus dem
+      Manifest; `check-links.sh` prüft Manifest-Pfade (Existenz, Präfix,
+      Gegenprobe); Doku-Sync (AGENTS §2/§3a, CONVENTIONS inkl. #46-Gate
+      relativ-only, ARCHITECTURE, DECISIONS-ADR, PITFALLS). Skill-Seite:
+      Sub-Issue opencode-helpers #166 (konditionale Listungs-Pflicht,
+      200 Tests grün). Verifikation: headless-Chrome-Smoke (Gating
+      Landing/SA-08/methodik/Kohorte, TOC 27 Einträge bei SA-08,
+      `:modal`-Top-Layer-Beweis, Fokus im Panel), Screenshots 1280/375,
+      Manifest-Negativfälle, Gate relativ-only = 0 Treffer,
+      `check-links --strict` 0 FAIL (2 dokumentierte WARNs), Pages-Deploy
+      geprüft.
 - [x] 2026-12-16 — **YouTube-Kanal-Katalog Statistik (#63, Commit
       `3f407da`).** `lehrplan/ressourcen-youtube.md` angelegt (Top 5 +
       Sonderinteresse + deutschsprachige Kanäle + KM-Zuordnung), Pointer in

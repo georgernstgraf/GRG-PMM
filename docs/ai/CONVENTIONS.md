@@ -3,10 +3,13 @@ type: Conventions
 title: CONVENTIONS — GRG-PMM
 description: Fortlaufende Regeln — Naming, Language, Git, Repo-Struktur, Quizzes, Lernplattform, Assets, Tabellen, Datenquellen
 tags: [pmm, konventionen, pages, lessons]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-06T09:19:31Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-16T12:30:00Z}
 verified: { by: opencode/knowledge-persistence, at: 2026-11-27T10:27:30Z }
 status: stable
 sources:
+  - id: issue-65
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/65
+    title: Lernplattform — Docs-Sidebars, Lesson-Manifest, Landing-Navigator
   - id: issue-46
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/46
     title: Lessons — Repo-Pfade durch deutsche Angaben ersetzen

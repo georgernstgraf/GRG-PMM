@@ -3,10 +3,13 @@ type: Pitfalls
 title: PITFALLS — GRG-PMM
 description: Fehlbarkeitserfahrung — CDP-/Messfallen, Pages-Fallen, Datenquellen-Fallen, R-Stolpersteine
 tags: [pmm, cdp, pages, lehrplan, r]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-16T06:57:07Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-16T12:30:00Z}
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T14:00:00Z }
 status: stable
 sources:
+  - id: issue-65
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/65
+    title: Lernplattform — Docs-Sidebars, Lesson-Manifest, Landing-Navigator
   - id: issue-63
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/63
     title: YouTube-Kanal-Katalog Statistik: lehrplan/ressourcen-youtube.md + Pointer in der Ressourcen-Matrix
