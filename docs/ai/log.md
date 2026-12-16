@@ -1,6 +1,7 @@
 # Persistence Log
 
 ## 2026-12-16
+* **Update (#64)**: [HANDOFF.md](HANDOFF.md) — erledigten Eintrag „Erfundener YouTube-Link in Selbststudium-Lesson 02" entfernt (ersetzt durch die verifizierte Playlist „Statistik in R", Commit `92f17e9`).
 * **Update (#63)**: [DECISIONS.md](DECISIONS.md) — Entscheidung „YouTube-Kanäle zentral katalogisiert, nicht in der Matrix"; `sources` um #63 erweitert.
 * **Update (#63)**: [PITFALLS.md](PITFALLS.md) — 1 Eintrag (Links auf das private GRG-PMM-T FAILen im `check-links.sh --all` erwartbar); `sources` um #63 erweitert.
 * **Update (#63)**: [ARCHITECTURE.md](ARCHITECTURE.md) — Fach-Ebene-Tabelle um `ressourcen-youtube.md` ergänzt; `sources` um #63 erweitert.
