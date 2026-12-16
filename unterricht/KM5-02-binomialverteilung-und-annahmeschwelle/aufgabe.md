@@ -201,7 +201,8 @@ _________________________________________________
 ## 6. Kapitel-Check (Navarro Kap. 9)
 
 **a)** Nenne die drei Bedingungen, unter denen eine Binomialverteilung
-anwendbar ist, und prüfe, welche davon in Aufgabe 5a erfüllt sind.
+anwendbar ist, und prüfe, welche davon in Aufgabe 5a erfüllt sind. Die drei
+Bedingungen stehen in Schritt 1 der Lektion.
 
 1. _________________________________________________
 2. _________________________________________________
@@ -212,3 +213,12 @@ anwendbar ist, und prüfe, welche davon in Aufgabe 5a erfüllt sind.
 Kunde, der nur seine eigene Ausschussquote sehen will?
 
 _________________________________________________
+
+**c)** Schätze die Fehlerquote aus der Einstiegsfrage: Maschine M3 hat
+**6 von 40** Teilen außerhalb der Toleranz geliefert (**Szenario der
+Einstiegsfrage**, nicht die CSV-Stichprobe aus Aufgabe 5). Rechne
+p̂ = 6/40 in R nach (Kontrollwert: 0,15). Warum ist das ein Schätzwert und
+nicht der Parameter p? Beziehe dich auf die drei Bedingungen aus a) und
+auf die Annahme p = 0,10 in Schritt 5 der Lektion.
+
+Kontrollwert p̂: ____________ &nbsp; Warum Schätzwert statt p: ____________

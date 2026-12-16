@@ -71,6 +71,7 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | Bessel-Korrektur | Bessel's correction | Teilen durch n − 1 in `sd()`/`var()` macht die Stichprobenvarianz erwartungstreu; UE 4 (KM7, 4HWIT WS) |
 | Binomialkoeffizient | n choose k | `(n über k)`: Anzahl der Wege mit genau k Erfolgen unter n; `choose(n, k)`; UE 4 (KM5-Wiederholung, `KM5-01`) |
 | Binomialverteilung | binomial distribution | P(X = k) = `(n über k)` · pᵏ · (1−p)ⁿ⁻ᵏ; `dbinom`/`pbinom`; UE 4 (KM5-Wiederholung, `KM5-01`) |
+| Binomial-Voraussetzungen | binomial conditions | Genau zwei Ausgänge je Teil, konstantes p, unabhängige Versuche; beim Ziehen ohne Zurücklegen aus endlichem Los stattdessen hypergeometrisch (`dhyper`); KM5-02 (Wiederholung aus KM5) |
 | Bootstrap | Resampling mit Zurücklegen | Simulationsweg zu Konfidenzintervallen; ModernDive Kap. 8, UE 5 (KM7, 4HWIT WS) |
 | CI | Confidence Interval (Konfidenzintervall) | ⚠ Kollision, s.o.; UE 5 (KM7, 4HWIT WS) |
 | CLT | Central Limit Theorem (Zentraler Grenzwertsatz) | Stichprobenmittel → approx. normal für großes n; UE 5 (KM7, 4HWIT WS) |
@@ -93,7 +94,7 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | QS | Qualitätssicherung | Anwendungsdomäne des Fachs |
 | RBD | Reliability Block Diagram | Systemzuverlässigkeit: Serie/Parallel/k-aus-n; KM9b |
 | Schranke (Boxplot) | fence | Grenze für Ausreißer: Q1 − 1,5·IQR bzw. Q3 + 1,5·IQR; nicht die Toleranzgrenze; `KM6-01` |
-| Schätzwert / Parameter | estimate / parameter | x̄, s (aus der Stichprobe) schätzen μ, σ (Grundgesamtheit); UE 4 (KM7, 4HWIT WS) |
+| Schätzwert / Parameter | estimate / parameter | x̄, s (aus der Stichprobe) schätzen μ, σ (Grundgesamtheit); p̂ = relative Häufigkeit schätzt p (Binomial); KM5-02, UE 4 (KM7, 4HWIT WS) |
 | Shewhart | Walter A. Shewhart | Erfinder der Regelkarte (1930er); KM8 |
 | Sollwert | Target value | Zielwert eines Merkmals, auf den der Prozess mittig einstellt (z. B. 10,00 mm); Lektion 0003 (R-On-Ramp, 5AHWIT WS) |
 | SPC | Statistical Process Control (Statistische Prozesslenkung) | Prozessüberwachung mit Regelkarten; KM8-Kern |

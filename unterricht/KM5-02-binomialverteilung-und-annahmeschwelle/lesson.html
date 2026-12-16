@@ -56,15 +56,27 @@ pbinom(c, size = n, prob = p)
 
 <section>
   <h2>Schritt 1 — Das Zufallsexperiment</h2>
-  <p>Die Binomialverteilung beschreibt genau zwei Dinge:</p>
+  <p>Die Binomialverteilung beschreibt ein Zufallsexperiment mit genau
+  <strong>drei Bedingungen</strong>:</p>
   <ol>
-    <li><strong>Jedes Teil</strong> ist entweder i.O. oder i.O. — ein
-      Ja/Nein-Ergebnis, <em>nichts dazwischen</em>.</li>
-    <li><strong>Jedes Teil</strong> hat dieselbe Wahrscheinlichkeit p.</li>
+    <li><strong>Zwei Ausgänge je Teil:</strong> Jedes Teil ist entweder i.O.
+      oder defekt — ein Ja/Nein-Ergebnis, <em>nichts dazwischen</em>.</li>
+    <li><strong>Konstantes p:</strong> Jedes Teil hat dieselbe
+      Wahrscheinlichkeit p.</li>
+    <li><strong>Unabhängigkeit:</strong> Was an einem Teil passiert, ändert
+      die Chance beim nächsten nicht — wie beim Ziehen mit Zurücklegen.</li>
   </ol>
   <p>Meßgrößen wie „10,02 mm" sind dafür zu fein. Aber „in Toleranz /
   außerhalb" ist genau diese Ja/Nein-Frage. Und „6 von 40" ist genau diese
   Zählung.</p>
+  <p><strong>Warum ohne Zurücklegen nicht binomial:</strong> Ziehst du aus
+  einem endlichen Los <em>ohne</em> Zurücklegen, ändert sich p mit jedem
+  Zug — jedes entnommene defekte Teil senkt die Fehlerquote für die
+  übrigen. Dann gilt die
+  <a href="../KM5-03-ziehen-ohne-zuruecklegen/lesson.html">hypergeometrische
+  Verteilung</a> (Lektion KM5-03). Die 40 Teile von M3 stammen dagegen aus
+  dem laufenden Produktionsprozess — jedes hat dieselbe Fehlerchance p,
+  unabhängig von den anderen.</p>
   <p>Zwei Parameter bestimmen alles: die <strong>Stückzahl n</strong> und
   die <strong>Fehlerquote p</strong>. Der Erwartungswert ist die
   Quintessenz:</p>
@@ -84,13 +96,13 @@ E(X) = n * p
 
   <div class="quiz" data-titel="Quiz: zufallsexperiment">
     <fieldset class="frage">
-      <legend class="frage-text">Welche <strong>zwei</strong> Bedingungen
+      <legend class="frage-text">Welche <strong>drei</strong> Bedingungen
       müssen erfüllt sein, damit die Binomialverteilung passt?</legend>
       <div class="optionen">
         <label><input type="checkbox" data-richtig name="km5-02-q1" value="0" data-grund="Richtig — jedes Teil hat genau zwei Ausgänge (in Toleranz / außerhalb), nichts dazwischen."> Jedes Teil hat genau zwei mögliche Ausgänge</label>
         <label><input type="checkbox" data-richtig name="km5-02-q1" value="1" data-grund="Richtig — jedes Teil muss dieselbe Fehlerquote p haben; sonst beschreibt eine einzige Verteilung die Lage nicht."> Jedes Teil hat dieselbe Wahrscheinlichkeit p</label>
-        <label><input type="checkbox" name="km5-02-q1" value="2" data-grund="Falsch — Messwerte wie 10,02 mm haben viel mehr als zwei Ausgänge; für sie braucht es eine stetige Verteilung, nicht die Binomialverteilung."> Jedes Teil bekommt einen Messwert in Millimetern</label>
-        <label><input type="checkbox" name="km5-02-q1" value="3" data-grund="Falsch — die Fehlerquote darf je Teil nicht variieren; die Bedingung ist gerade dieselbe Quote p für alle."> Die Fehlerquote darf je Teil verschieden sein</label>
+        <label><input type="checkbox" data-richtig name="km5-02-q1" value="2" data-grund="Richtig — die Versuche sind unabhängig: das Ergebnis eines Teils verändert die Fehlerchance der anderen nicht."> Was an einem Teil passiert, ändert die Chance beim nächsten nicht (unabhängige Versuche)</label>
+        <label><input type="checkbox" name="km5-02-q1" value="3" data-grund="Falsch — ohne Zurücklegen ändert sich p mit jedem Zug; dann gilt die hypergeometrische Verteilung (KM5-03), nicht die Binomialverteilung."> Die Teile werden ohne Zurücklegen aus dem Los gezogen</label>
       </div>
     </fieldset>
 
@@ -102,6 +114,18 @@ E(X) = n * p
         <label><input type="checkbox" name="km5-02-q2" value="1" data-grund="Falsch — 6 ist die beobachtete Anzahl aus der Einstiegsfrage; der Erwartungswert rechnet mit p, nicht mit der Stichprobe."> sechs — so viele wurden beobachtet</label>
         <label><input type="checkbox" name="km5-02-q2" value="2" data-grund="Falsch — 10 % ist die Fehlerquote p, nicht die erwartete Anzahl defekter Teile."> zehn Prozent — die Fehlerquote</label>
         <label><input type="checkbox" name="km5-02-q2" value="3" data-grund="Falsch — 3,6 = n · p · (1 − p) steckt hinter der Standardabweichung 1,90 (Schritt 5), nicht hinter dem Erwartungswert."> drei komma sechs — n · p · (1 − p)</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Aus einem Los von 40 Teilen werden 10
+      <strong>ohne Zurücklegen</strong> gezogen und geprüft. Welche
+      Voraussetzung der Binomialverteilung ist verletzt?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km5-02-q11" value="0" data-grund="Richtig — ohne Zurücklegen ändert sich die Fehlerquote mit jedem entnommenen Teil; die Versuche sind nicht unabhängig. Dann gilt die hypergeometrische Verteilung (KM5-03)."> Die Unabhängigkeit (und damit konstantes p): die Quote ändert sich mit jedem Zug</label>
+        <label><input type="checkbox" name="km5-02-q11" value="1" data-grund="Falsch — jedes Teil ist weiterhin entweder i.O. oder defekt; die Bedingung „zwei Ausgänge“ ist erfüllt."> Jedes Teil hat mehr als zwei mögliche Ausgänge</label>
+        <label><input type="checkbox" name="km5-02-q11" value="2" data-grund="Falsch — der Stichprobenumfang n spielt für die Voraussetzungen keine Rolle; die Binomialverteilung gilt für jedes n, solange die drei Bedingungen erfüllt sind."> n = 10 ist zu klein für die Binomialverteilung</label>
+        <label><input type="checkbox" name="km5-02-q11" value="3" data-grund="Falsch — der Erwartungswert E(X) = n · p ist eine Folge der Verteilung, keine Voraussetzung; außerdem muss er keine ganze Zahl sein."> Der Erwartungswert E(X) = n · p muss eine ganze Zahl sein</label>
       </div>
     </fieldset>
   </div>
@@ -356,7 +380,7 @@ dbinom(6, size = 40, prob = 0.10)
       — was bedeutet das für die 6 Teile von M3?</legend>
       <div class="optionen">
         <label><input type="checkbox" data-richtig name="km5-02-q9" value="0" data-grund="Richtig — bei einer 10-%-Quote liegt „6 oder weniger“ mit 90 % im üblichen Bereich; das Ergebnis ist kein Signal."> Bei 10 % Quote ist „6 oder weniger defekte Teile" mit 90 % völlig normal</label>
-        <label><input type="checkbox" name="km5-02-q9" value="1" data-grund="Falsch — die 0,9005 ist eine Wahrscheinlichkeit über Lose, nicht der Anteil defekter Teile (der wäre p = 10 %)."> 90 % der geprüften Teile sind defekt</label>
+        <label><input type="checkbox" name="km5-02-q9" value="1" data-grund="Falsch — die 0,9005 ist eine Wahrscheinlichkeit über Lose, nicht der theoretische Anteil p."> 90 % der geprüften Teile sind defekt</label>
         <label><input type="checkbox" name="km5-02-q9" value="2" data-grund="Falsch — die Verteilung sagt nur, was bei 10 % üblich ist; ob M3 wirklich schlechter ist, klärt erst ein Test (KM7-02)."> Mit 90 % Sicherheit ist M3 schlechter als 10 %</label>
         <label><input type="checkbox" name="km5-02-q9" value="3" data-grund="Falsch — der Erwartungswert ist E(X) = n · p = 4; genau 6 Treffer haben nur rund 10,7 % (dbinom)."> 6 ist der Erwartungswert bei n = 40, p = 0,10</label>
       </div>
@@ -371,6 +395,48 @@ dbinom(6, size = 40, prob = 0.10)
         <label><input type="checkbox" data-richtig name="km5-02-q10" value="1" data-grund="Richtig — die Verteilung sagt nur, was bei 10 % zu erwarten war; der Vergleich gegen eine Alternative ist eine Testfrage (KM7-02)."> weil erst ein Test die Quote gegen eine Alternative klärt</label>
         <label><input type="checkbox" name="km5-02-q10" value="2" data-grund="Falsch — die 6 Teile lagen tatsächlich außerhalb der Toleranz; daran zweifeln hieße die Ausgangslage leugnen."> weil die 6 Teile streng genommen innerhalb der Toleranz lagen</label>
         <label><input type="checkbox" name="km5-02-q10" value="3" data-grund="Falsch — pbinom rechnet eine Wahrscheinlichkeit aus; Schwankungen „korrigiert“ es nicht weg."> weil pbinom die Stichprobenschwankungen automatisch herausrechnet</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 6 — Parameter vs. Schätzwert: p und p̂</h2>
+  <p>Bisher war p eine feste Vorgabe: 10 %. In Wirklichkeit kennt niemand
+  die wahre Fehlerquote des Prozesses — die Verteilung braucht sie aber als
+  <strong>Parameter</strong>:</p>
+  <ul>
+    <li><strong>Parameter p</strong> — die wahre (unbekannte) Fehlerquote
+      des Prozesses. Sie ist eine Kenngröße der theoretischen Verteilung,
+      nicht der Daten.</li>
+    <li><strong>Schätzwert p̂</strong> („p-Dach", p-Dach (p̂)) — die
+      <strong>relative Häufigkeit</strong> in der Stichprobe, hier
+      p̂ = 6/40 = 0,15. Sie ist die beste Schätzung für das unbekannte p,
+      weil sie aus den beobachteten Daten stammt.</li>
+  </ul>
+  <p>Die 6 von 40 aus der Einstiegsfrage (p̂ = 0,15) sind mit p = 0,10
+  vereinbar — der Schätzwert streut von Stichprobe zu Stichprobe um p.
+  Andere 40 Teile ergeben einen anderen Schätzwert.</p>
+<pre>
+x &lt;- c(rep("i.O.", 34), rep("defekt", 6))
+sum(x == "defekt") / length(x)   <span class="cmt"># → 0.15</span>
+mean(x == "defekt")              <span class="cmt"># → 0.15 — dasselbe</span>
+</pre>
+  <p>Wie sicher ein Schätzwert ist, behandeln die Vertrauensbereiche in
+  der 3. Klasse (KM6, Sommersemester); die 4. Klasse fasst das
+  Konfidenzintervall in KM7 UE 5 auf. Ob M3 wirklich schlechter als 10 %
+  ist, klärt der
+  <a href="../KM7-02-chi-quadrat-test/lesson.html">Chi-Test in KM7-02</a>.</p>
+
+  <div class="quiz" data-titel="Quiz: parameter-schaetzwert">
+    <fieldset class="frage">
+      <legend class="frage-text">Die Stichprobe hat 6 defekte Teile von
+      40. Was ist 6/40 = 0,15?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km5-02-q12" value="0" data-grund="Richtig — 6/40 ist die relative Häufigkeit der Stichprobe und damit der Schätzwert p̂; er streut von Stichprobe zu Stichprobe um das unbekannte p."> der Schätzwert p̂ für die unbekannte Fehlerquote p</label>
+        <label><input type="checkbox" name="km5-02-q12" value="1" data-grund="Falsch — p ist die unbekannte Fehlerquote des Prozesses; die Stichprobe liefert nur den Schätzwert p̂, nicht p selbst."> der wahre Parameter p selbst</label>
+        <label><input type="checkbox" name="km5-02-q12" value="2" data-grund="Falsch — E(X) = n · p ist die erwartete Anzahl defekter Teile (bei n = 40 und p = 0,10 also 4), nicht der Anteil 6/40."> der Erwartungswert E(X)</label>
+        <label><input type="checkbox" name="km5-02-q12" value="3" data-grund="Falsch — die Akzeptwahrscheinlichkeit ist eine Wahrscheinlichkeit über Lose unter Annahme von p (z. B. pbinom(6, 40, 0.10) = 0,9005), nicht die relative Häufigkeit der Stichprobe."> die Akzeptwahrscheinlichkeit</label>
       </div>
     </fieldset>
   </div>
@@ -435,7 +501,8 @@ pbinom(1, 5, 0.1, lower.tail = FALSE)  <span class="cmt"># → 0.0815 (mindesten
   <h2>Zusammenfassung</h2>
   <table>
     <tr><th>Baustein</th><th>Wofür</th></tr>
-    <tr><td>Voraussetzungen</td><td>Zwei Ausgänge je Teil, gleiche Fehlerquote p</td></tr>
+    <tr><td>Voraussetzungen</td><td>Zwei Ausgänge je Teil, konstantes p, unabhängige Versuche — beim Ziehen ohne Zurücklegen aus endlichem Los stattdessen hypergeometrisch (KM5-03)</td></tr>
+    <tr><td>p vs. p̂</td><td>p ist der Parameter der Verteilung, p̂ ist der Schätzwert (relative Häufigkeit der Stichprobe)</td></tr>
     <tr><td>E(X) = n · p</td><td>Erwartungswert — im Mittel so viele Fehler</td></tr>
     <tr><td><code>dbinom(k, n, p)</code></td><td>Genau k Fehler</td></tr>
     <tr><td><code>pbinom(c, n, p)</code></td><td>Höchstens c Fehler — die Akzeptwahrscheinlichkeit</td></tr>
@@ -470,8 +537,8 @@ pbinom(1, 5, 0.1, lower.tail = FALSE)  <span class="cmt"># → 0.0815 (mindesten
       Wahrscheinlichkeitsverteilungen — hier als Wiederholung vor
       Semesterstart der 5. Klasse; KM5-Steckbrief</li>
     <li><strong>KM-Bezug:</strong> Annahmestichproben (n, c, OC-Tabelle,
-      Produzenten-/Warenrisiko) — Basis für den Chi-Test in KM7-02 und
-      die Teststärke in KM7-03</li>
+      Produzenten-/Warenrisiko), Parameter/Schätzwert (p, p̂) — Basis für
+      den Chi-Test in KM7-02 und die Teststärke in KM7-03</li>
     <li><strong>Runtime:</strong> R 4.5, Base-R <code>dbinom()</code>,
       <code>pbinom()</code>, <code>qbinom()</code>, <code>rbinom()</code>,
       <code>sapply()</code> — keine Zusatzpakete</li>

@@ -181,11 +181,15 @@ choose(7, 3)
   <h2>Schritt 3 — Ein Weg hat eine Wahrscheinlichkeit</h2>
   <p>Jeder der <code>(n über k)</code> Wege hat <strong>dieselbe</strong>
   Wahrscheinlichkeit. Bei k Erfolgen und n−k Misserfolgen ist sie das
-  Produkt der Einzelwahrscheinlichkeiten (unabhängige Versuche):</p>
+  Produkt der Einzelwahrscheinlichkeiten:</p>
 <pre>
 Wkt. eines Weges = p^k * (1 - p)^(n - k)
 <span class="cmt"># p = Erfolgswahrscheinlichkeit, (1-p) = Misserfolg</span>
 </pre>
+  <p>Die drei Voraussetzungen dafür stehen vollständig in
+  <a href="../KM5-02-binomialverteilung-und-annahmeschwelle/lesson.html">KM5-02,
+  Schritt 1</a> — zwei Ausgänge je Teil, konstantes p und Unabhängigkeit
+  (was an einem Teil passiert, ändert die Chance beim nächsten nicht).</p>
   <p>Zurück zum Ausschuss: <code>p = 0.3</code> (30 %), 4 Teile, genau 2
   defekt. Ein Weg, z. B. <code>D D O O</code>:</p>
 <pre>
