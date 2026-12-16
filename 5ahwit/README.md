@@ -29,8 +29,8 @@ Angabe: R-Projekt mit daten/xxxx.yyyy.csv
 
 ## Aufgaben
 
-- 2026-12-15: Aufgabe im Ordner 5ahwit/2026-12-09__test machen und
-  im eigenen Repo committen.
+- 2026-12-16: Aufgabe im Ordner 5ahwit/2026-12-09__test machen und
+  im eigenen Repo committen. Bis zur 1. Stunde im Jänner 00:00
 - 2026-10-21_themen:
   in `Projekte/fragestellungen-statistik` (insbesondere km9a.md) sind mögliche statistische Fragestellungen,
   die wir statistisch beantworten werden. Schaue Dich darin um!
