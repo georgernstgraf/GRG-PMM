@@ -7,6 +7,9 @@ generated: { by: opencode/knowledge-persistence, at: 2026-12-16T12:30:00Z}
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T14:00:00Z }
 status: stable
 sources:
+  - id: issue-66
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/66
+    title: KM5 Binomial — drei Voraussetzungen explizit lehren + Schätzwert-Aspekt ergänzen
   - id: issue-65
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/65
     title: Lernplattform — Docs-Sidebars, Lesson-Manifest, Landing-Navigator
@@ -32,6 +35,20 @@ sources:
 Current status as of 2026-12-16.
 
 ## Current Focus
+**KM5 Binomial: drei Voraussetzungen + Schätzwert-Abschnitt (#66 — closing, 2026-12-16):**
+`KM5-02` lehrt die drei Voraussetzungen vollständig (zwei Ausgänge,
+konstantes p, Unabhängigkeit), den Kurzpassus „ohne Zurücklegen →
+hypergeometrisch (KM5-03)", die Quizfrage `q1` auf „drei Bedingungen"
+umgebaut (3 richtig, 1 Distraktor) und neu `q11` (Los von 40, 10 ohne
+Zurücklegen). Neuer Abschnitt „Schritt 6 — Parameter vs. Schätzwert: p und
+p̂" zwischen Schritt 5 und „Jetzt du!" mit R-Einzeiler (`0.15`), Quizfrage
+`q12`, Zusammenfassungszeile „p vs. p̂" und KM-Bezug im Lehrplan-Details;
+`KM5-01` verweist auf KM5-02 Schritt 1; `KM5-02/aufgabe.md` Kapitel-Check
+6c (p̂ aus der Einstiegsfrage, ausdrücklich Szenario). `GLOSSAR.md` um
+„Binomial-Voraussetzungen" und p/p̂ erweitert; `PITFALLS.md`/`HANDOFF.md`
+mit Float-Falle und Folge-Tasks; kein Manifest-Touch (bestehende Lesson).
+Commit `9f415a5`; Details: DECISIONS 2026-12-16.
+
 **Docs-Sidebars + Lesson-Manifest (#65 — closing, 2026-12-16):**
 Die Lernplattform hat das Docs-Sidebar-Pattern (getbootstrap.com-Nachbau in
 Vanilla, kein Framework): zwei klappbare Overlay-Panels — natives
@@ -450,8 +467,11 @@ unterricht ohne Zweig-Fach-Ordner).
   `hausaufgaben/`-Ablage, die (noch) nicht existiert — Klärung offen.
 - R 4.5.x mit `tidyverse`, `palmerpenguins`; Verifikation per `Rscript`
   (Arbeitsverzeichnis = Repo-Root). Betriebsdaten `assets/betriebsdaten.csv`
-  (nur M3 hat Ausschuss: 4 von 40 bei ±0,15 mm — M1/M2 sauber; KM5-02s
-  „6 von 40" ist ein Szenario, nicht die CSV).
+  (nur M3 hat Ausschuss: 4 von 40 strikt außerhalb bei ±0,15 mm — plus 2
+  Teile auf genau 10,15 mm, die der Float-Vergleich
+  `abs(masse_mm - 10) > 0.15` mitzählt, weil sie als 0.15000000000000036
+  gespeichert sind; M1/M2 sauber; KM5-02s „6 von 40" ist ein Szenario, nicht
+  die CSV).
 - Postgres-Zugriff in R steht seit 2026-10-29 (`DBI` 1.3.0, `RPostgres`
   1.4.10, `libpq` 18.6 via apt `libpq-dev`) — SA-07 kann gebaut werden.
   Server + Zugang sind bestätigt (`Projekte/boku/`, #37, `0487102`);

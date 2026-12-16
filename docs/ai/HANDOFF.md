@@ -14,6 +14,28 @@ sources:
 
 ## Open Tasks
 
+### Beamer-Sicht Schritt 6 (Parameter vs. Schätzwert) vor dem ersten Einsatz (#66, Issue geschlossen)
+**Priority:** medium (vor dem ersten Einsatz im Unterricht)
+**Context:** Der neue Abschnitt „Schritt 6 — Parameter vs. Schätzwert: p und p̂"
+in KM5-02 wurde per Headless-Chrome-Smoke und statischem Beamer-Check geprüft
+(Quiz-Klick, Dunkelmodus, 360-px-Overflow, TOC, Druck, p̂-Rendering). Die
+Sicht am echten Beamer — projizierbare Schriftgröße, Kontraste, das
+p-Dach (p̂) mit Combining Circumflex — kann nur die Lehrperson beurteilen.
+**Action:** Seite vor dem ersten Einsatz am Beamer ansehen; auffällige
+Abweichungen als Folge-Task melden.
+
+### KM5-02 Aufgabe 5a / KM5-03 lesson.html:36–41 — Float-Vergleich und 6-vs-4, Hinweis-Callout wie in SA-03 (#66, Issue geschlossen)
+**Priority:** medium
+**Context:** `abs(masse_mm - 10) > 0.15` auf `assets/betriebsdaten.csv` zählt
+die beiden als `0.15000000000000036` gespeicherten 10,15-mm-Teile mit → 6
+statt 4 außerhalb (DECISIONS #42: 10,15 mm ist in Toleranz; Float-Falle in
+PITFALLS). KM5-03 (`lesson.html:36–41`) rechnet mit 4 von 40 außerhalb,
+KM5-02 Aufgabe 5a mit den 6 aus dem Float-Vergleich; „6 von 40" in KM5-02
+ist das Szenario der Einstiegsfrage.
+**Action:** Aufgabe 5a auf gerundeten Vergleich umstellen und den Widerspruch
+6-vs-4 zwischen KM5-02 und KM5-03 klären; Hinweis-Callout wie in SA-03
+ergänzen. Eigener Folge-Task, nicht Teil von #66.
+
 ### SA-08 „Wer darf die Daten sehen?“: offene Punkte nach dem Bau (#57, Issue geschlossen)
 **Priority:** medium (vor dem ersten Einsatz im Unterricht)
 **Context:** Lesson gebaut und nach Blindprobe korrigiert (`7373f47`, `c92b766`).

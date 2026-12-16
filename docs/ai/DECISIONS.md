@@ -7,6 +7,9 @@ generated: { by: opencode/knowledge-persistence, at: 2026-12-16T12:30:00Z}
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T09:26:51Z }
 status: stable
 sources:
+  - id: issue-66
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/66
+    title: KM5 Binomial — drei Voraussetzungen explizit lehren + Schätzwert-Aspekt ergänzen
   - id: issue-65
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/65
     title: Lernplattform — Docs-Sidebars, Lesson-Manifest, Landing-Navigator
@@ -884,3 +887,18 @@ Each entry documents WHAT was decided and WHY.
   `overflow: hidden` ist auf iOS nicht wasserdicht (akzeptiert); das
   #46-Gate wurde auf relative Pfade eingeschränkt (Baseline: 3 legitime
   externe URL-Treffer, Formel in CONVENTIONS korrigiert).
+
+## 2026-12-16: Binomial-Voraussetzungen und Schätzwert-Abschnitt in KM5-02 (#66)
+
+- **Choice:** Der Schätzwert-Abschnitt (Parameter p vs. Schätzwert p̂) wird
+  als neuer **Schritt 6** in die bestehende Lektion KM5-02 eingebaut;
+  KM5-01 bekommt nur den Voraussetzungs-Verweis; keine neue Lesson, kein
+  Manifest-Eintrag (`assets/lessons.js` unverändert).
+- **Why:** KM5-02 trägt den Stoff bereits (Stichprobe 6/40 neben p = 0,10,
+  Aufgabe 5a); die drei Voraussetzungen gehören in Schritt 1. Der Frage-Sieb
+  hat den Ort bestätigt (Issue #66 lässt beide Orte zu).
+- **Tradeoff:** KM5-02 wächst um einen kurzen Abschnitt und eine Quizfrage
+  (`q12`) plus `q11` in Schritt 1; `q1` fragt jetzt drei statt zwei
+  Bedingungen (3 richtig / 1 Distraktor — Format 2.1 erlaubt 0–4 richtig).
+  Das Szenario „6 von 40" bleibt unverändert; die CSV-Float-Bereinigung
+  (10,15 mm, 6 statt 4 außerhalb) läuft als HANDOFF-Folge-Task.
