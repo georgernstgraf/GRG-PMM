@@ -3,6 +3,13 @@
 # Nur getrackte Dateien (git ls-files) — lokale Ordner wie .opencode/node_modules
 # fliegen damit automatisch raus und erzeugen keine Phantom-Fehler.
 #
+# Zusätzlich (#65): das Lesson-Manifest assets/lessons.js wird geprüft — die
+# Docs-Sidebar rendert ihre Links daraus, und relative Pfade in JS sieht der
+# HTTP-Sweep nie. Regeln: Manifest-Pfade müssen existieren und dürfen nur
+# unterricht/<lesson>/lesson.html lauten (Präfix-Bindung); umgekehrt muss jede
+# getrackte Lesson im Manifest stehen — eine vergessene Lesson wäre sonst
+# unsichtbar UND hätte keine Sidebar.
+#
 # Aufruf:
 #   Unterlagen/check-links.sh                 # deploytes Set: index.html + unterricht/
 #   Unterlagen/check-links.sh --all           # alle getrackten *.html/*.md im Repo
@@ -19,6 +26,10 @@
 
 set -uo pipefail
 cd "$(dirname "$0")/.."
+
+# Neue Dateien dem Index bekannt geben (intent-to-add), sonst sieht
+# git ls-files sie nicht (siehe PITFALLS 2026-12-04).
+git add -N -- . 2>/dev/null || true
 
 scope_all=0
 strict=0
@@ -48,6 +59,36 @@ if [ ${#files[@]} -eq 0 ]; then
 fi
 
 echo "Prüfe ${#files[@]} Datei(en) …"
+
+# ------------------------------------------------- Lesson-Manifest (#65)
+# Vor dem HTTP-Sweep und VOR dem frühen Ausstieg unten: die Manifest-Prüfung
+# ist lokal und muss auch dann laufen, wenn es keine externen Links gibt.
+manifest_fehler=0
+if [ -f assets/lessons.js ]; then
+  mapfile -t manifest_pfade < <(grep -oE '"unterricht/[^"]+\.html"' assets/lessons.js | tr -d '"' | sort -u)
+  for p in "${manifest_pfade[@]}"; do
+    case "$p" in
+      unterricht/*/lesson.html) ;;
+      *)
+        echo "MANIFEST FAIL: Pfad verlässt unterricht/<lesson>/lesson.html: $p"
+        manifest_fehler=$((manifest_fehler + 1))
+        ;;
+    esac
+    if [ ! -f "$p" ]; then
+      echo "MANIFEST FAIL: Pfad existiert nicht: $p"
+      manifest_fehler=$((manifest_fehler + 1))
+    fi
+  done
+  # Gegenprobe: jede getrackte Lesson muss im Manifest stehen
+  while IFS= read -r lesson; do
+    if ! grep -qF "\"$lesson\"" assets/lessons.js; then
+      echo "MANIFEST FAIL: Lesson fehlt im Manifest: $lesson"
+      manifest_fehler=$((manifest_fehler + 1))
+    fi
+  done < <(git ls-files -- 'unterricht/*/lesson.html')
+  if [ "$manifest_fehler" -gt 0 ]; then exit 1; fi
+  echo "Manifest: ${#manifest_pfade[@]} Pfade geprüft (Existenz + Gegenprobe)."
+fi
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
