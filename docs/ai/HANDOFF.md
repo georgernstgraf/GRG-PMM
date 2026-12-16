@@ -17,6 +17,16 @@ sources:
 
 ## Open Tasks
 
+### Dunkelmodus: Link-Kontrast in allen Lessons zu schwach (#66)
+**Priority:** low (Lesbarkeit, betrifft alle Lessons)
+**Context:** `assets/lesson.css` setzt keine eigene `a`-Farbe; im
+Dunkelmodus fallen Links deshalb auf die Browser-Default-Farbe zurück
+(Kontrast ca. 3,5:1 gegen `--paper #1b1b18`, unter WCAG AA 4,5:1). Betrifft
+alle Lessons der Lernplattform, nicht nur #66; im #66-Smoke aufgefallen.
+**Action:** Eine gemeinsame `a`-Farbe für `:root[data-theme="dark"]` in
+`assets/lesson.css` ergänzen (z. B. helles `--accent`-Derivat mit ≥4,5:1)
+und den Kontrast einmal per CDP über eine Lesson messen.
+
 ### Beamer-Sicht Schritt 6 (Parameter vs. Schätzwert) vor dem ersten Einsatz (#66, Issue geschlossen)
 **Priority:** medium (vor dem ersten Einsatz im Unterricht)
 **Context:** Der neue Abschnitt „Schritt 6 — Parameter vs. Schätzwert: p und p̂"
@@ -30,14 +40,15 @@ Abweichungen als Folge-Task melden.
 ### KM5-02 Aufgabe 5a / KM5-03 lesson.html:36–41 — Float-Vergleich und 6-vs-4, Hinweis-Callout wie in SA-03 (#66, Issue geschlossen)
 **Priority:** medium
 **Context:** `abs(masse_mm - 10) > 0.15` auf `assets/betriebsdaten.csv` zählt
-die beiden als `0.15000000000000036` gespeicherten 10,15-mm-Teile mit → 6
-statt 4 außerhalb (DECISIONS #42: 10,15 mm ist in Toleranz; Float-Falle in
-PITFALLS). KM5-03 (`lesson.html:36–41`) rechnet mit 4 von 40 außerhalb,
-KM5-02 Aufgabe 5a mit den 6 aus dem Float-Vergleich; „6 von 40" in KM5-02
-ist das Szenario der Einstiegsfrage.
-**Action:** Aufgabe 5a auf gerundeten Vergleich umstellen und den Widerspruch
-6-vs-4 zwischen KM5-02 und KM5-03 klären; Hinweis-Callout wie in SA-03
-ergänzen. Eigener Folge-Task, nicht Teil von #66.
+die beiden 10,15-mm-Teile mit (die Differenz `10.15 - 10` ergibt wegen der
+double-Darstellung `0.15000000000000036`) → 6 statt 4 außerhalb (DECISIONS
+#42: 10,15 mm ist in Toleranz; Float-Falle in PITFALLS). KM5-03
+(`lesson.html:36–41`) rechnet mit 4 von 40 außerhalb, KM5-02 Aufgabe 5a mit
+den 6 aus dem Float-Vergleich; „6 von 40" in KM5-02 ist das Szenario der
+Einstiegsfrage.
+**Action:** Aufgabe 5a auf `round(abs(masse_mm - 10), 2) > 0.15` (ergibt 4)
+umstellen und den Widerspruch 6-vs-4 zwischen KM5-02 und KM5-03 klären;
+Hinweis-Callout wie in SA-03 ergänzen. Eigener Folge-Task, nicht Teil von #66.
 
 ### SA-08 „Wer darf die Daten sehen?“: offene Punkte nach dem Bau (#57, Issue geschlossen)
 **Priority:** medium (vor dem ersten Einsatz im Unterricht)
@@ -52,15 +63,12 @@ Recherche-Dossier sie nicht belegt: was Art. 10 EMRK schützt, und ob die
 Datenschutzkommission 1979 unbelegt); (d) der Block zur Kriminalstatistik in
 Schritt 8 (47,7 % ausländische Staatsbürger unter den Tatverdächtigen,
 Polizeiliche Anzeigenstatistik 2025) ist politisch heikel und von der
-Lehrperson vor dem Einsatz zu sichten; (e) seit 2026-12-16 ist der Default-Lauf
-von `Unterlagen/check-links.sh --strict` rot (WARN 1, FAIL 0): der EDPS-Link
-im Zeitstrahl (`unterricht/SA-08-wer-darf-die-daten-sehen/lesson.html:869`,
-`https://www.edps.europa.eu/node/14752_de`) liefert HTTP 500 — ein
-serverseitiger Drupal-Fehler (`DateMalformedStringException` beim Datum
-„11 Februar 2026“), kein Fehler im Repo.
-**Action:** (a)–(c) bei Gelegenheit nachziehen, (d) mit der Lehrperson klären,
-(e) EDPS-Link beobachten oder durch eine gleichwertige Quelle ersetzen.
-Dossier und Auftragsdateien lagen in `/tmp/pmm-57/` (flüchtig).
+Lehrperson vor dem Einsatz zu sichten.
+**Action:** (a)–(c) bei Gelegenheit nachziehen, (d) mit der Lehrperson klären.
+Der tote EDPS-Link im Zeitstrahl (`https://www.edps.europa.eu/node/14752_de`,
+HTTP 500) ist 2026-12-16 durch die EDPB-EDPS-Stellungnahme selbst ersetzt
+(`edpb.europa.eu`, Joint Opinion 2/2026) — `check-links.sh --strict` ist
+wieder grün. Dossier und Auftragsdateien lagen in `/tmp/pmm-57/` (flüchtig).
 
 ### `methodik.html` des Femizid-Projekts: Sichtung und Browser-Prüfung vor dem Einsatz (#57, Issue geschlossen)
 **Priority:** medium (vor dem ersten Einsatz im Unterricht)

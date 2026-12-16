@@ -50,7 +50,12 @@ mit Float-Falle und Folge-Tasks; kein Manifest-Touch (bestehende Lesson).
 Commits `9f415a5` (Inhalt), `9dfff11` (Wissen), `9c5187f` (Wortlaut
 „p-Dach“ in Schritt 6). Browser-Smoke am finalen Stand unabhängig wiederholt
 (Headless-Chrome per CDP: Quiz-Auswertung q1/q11/q12, Infokugel, TOC-Sprung,
-Dunkelmodus, 360 px, Druck, p̂-Darstellung) — grün. Details: DECISIONS 2026-12-16.
+Dunkelmodus, 360 px, Druck, p̂-Darstellung) — grün. Review Runde 1
+(`6ded48c`): toter EDPS-Link in SA-08 durch die EDPB-EDPS-Joint-Opinion-
+Seite ersetzt (`check-links.sh --strict` wieder grün), KM5-02-Tafelzeilen
+per `<br>` umgebrochen (kein innerer Querscroll), Float-Rezept in
+PITFALLS/HANDOFF/STATE auf `round(abs(masse_mm - 10), 2) > 0.15` korrigiert.
+Details: DECISIONS 2026-12-16.
 
 **Docs-Sidebars + Lesson-Manifest (#65 — closing, 2026-12-16):**
 Die Lernplattform hat das Docs-Sidebar-Pattern (getbootstrap.com-Nachbau in
@@ -471,10 +476,11 @@ unterricht ohne Zweig-Fach-Ordner).
 - R 4.5.x mit `tidyverse`, `palmerpenguins`; Verifikation per `Rscript`
   (Arbeitsverzeichnis = Repo-Root). Betriebsdaten `assets/betriebsdaten.csv`
   (nur M3 hat Ausschuss: 4 von 40 strikt außerhalb bei ±0,15 mm — plus 2
-  Teile auf genau 10,15 mm, die der Float-Vergleich
-  `abs(masse_mm - 10) > 0.15` mitzählt, weil sie als 0.15000000000000036
-  gespeichert sind; M1/M2 sauber; KM5-02s „6 von 40" ist ein Szenario, nicht
-  die CSV).
+  Teile auf genau 10,15 mm, bei denen die Differenz zu 10 wegen der
+  double-Darstellung `0.15000000000000036` ergibt, sodass der Float-Vergleich
+  `abs(masse_mm - 10) > 0.15` sie mitzählt; korrekt ist die gerundete
+  Differenz `round(abs(masse_mm - 10), 2) > 0.15` = 4 außerhalb; M1/M2
+  sauber; KM5-02s „6 von 40" ist ein Szenario, nicht die CSV).
 - Postgres-Zugriff in R steht seit 2026-10-29 (`DBI` 1.3.0, `RPostgres`
   1.4.10, `libpq` 18.6 via apt `libpq-dev`) — SA-07 kann gebaut werden.
   Server + Zugang sind bestätigt (`Projekte/boku/`, #37, `0487102`);
