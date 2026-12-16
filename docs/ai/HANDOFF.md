@@ -3,37 +3,14 @@ type: Handoff
 title: HANDOFF — GRG-PMM
 description: Offene Aufgaben — was die nächste Sitzung zuerst erledigen muss
 tags: [pmm, handoff]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-06T10:12:46Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-16T06:57:07Z }
 status: stable
-sources:
-  - id: issue-59
-    resource: https://github.com/georgernstgraf/GRG-PMM/issues/59
-    title: Praxistest 5AHWIT 2026-12-09 — Nacharbeit nach dem Test
 ---
 # Handoff
 
 ## Open Tasks
 
-### 5AHWIT: Praxistest 9. 12. — nach dem Test nachziehen (#59)
-**Priority:** high (nach dem Test am 2026-12-09)
-**Context:** Der Test liegt im privaten Prüfungsrepo (GRG-PMM-T #8,
-`5ahwit/2026-12-09__test/`, Stand `91c4361`): 80 Minuten, 40 Punkte, vier
-Aufgaben — Bäckerei in R, dieselbe Auswertung in Excel von Hand,
-Zusammenhang von X², df und p-Wert, Studierendaten (Eurostat) interpretieren.
-Er wird über Net.FX im Arbeitslaufwerk `Z:` bearbeitet; die Lesson KM7-02
-liegt als lokale Kopie bei (`angabe/lektion-km7-02/`). Vor dem Test steht eine
-Vorbereitungsphase mit Internet; `vorbereitung/setup-check.R` prüft, ob
-`tidyverse` im Net.FX-Konto funktioniert. Festgelegt durch die Lehrperson am
-2026-12-06: keine KI-Werkzeuge, keine Zusammenarbeit, kein Notenschlüssel
-(die Noten setzt die Lehrperson nach den Punkten selbst).
-Nicht geprüft: die Excel-Datei in Excel oder LibreOffice, der Ablauf in
-Net.FX selbst, und es fehlt eine Blindprobe aus Schülerperspektive.
-**Action:** Nach dem Test die Angabe ohne Lösung nach
-`5ahwit/2026-12-09__test/` kopieren, die Klassen-README verlinken und
-`check-links.sh` laufen lassen (#59); danach GRG-PMM-T #8 schließen. Vor dem
-Test nichts davon in dieses Repo — die Klasse hat es geklont.
-
-### SA-08 „Wer darf die Daten sehen?": offene Punkte nach dem Bau (#57, Issue geschlossen)
+### SA-08 „Wer darf die Daten sehen?“: offene Punkte nach dem Bau (#57, Issue geschlossen)
 **Priority:** medium (vor dem ersten Einsatz im Unterricht)
 **Context:** Lesson gebaut und nach Blindprobe korrigiert (`7373f47`, `c92b766`).
 Offen: (a) Browser-Prüfung — Quiz-Klickablauf, Dunkelmodus, Beamer-Darstellung

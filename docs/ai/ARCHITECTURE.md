@@ -3,9 +3,12 @@ type: Architecture
 title: ARCHITECTURE — GRG-PMM
 description: Lebende Strukturkarte — Verzeichnislayout, HTML-Seitenaufbau, Wissensdateien, wichtigste Flüsse
 tags: [pmm, architecture, structure]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-06T09:40:00Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-16T06:57:07Z }
 status: stable
 sources:
+  - id: issue-63
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/63
+    title: YouTube-Kanal-Katalog Statistik: lehrplan/ressourcen-youtube.md + Pointer in der Ressourcen-Matrix
   - id: issue-61
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/61
     title: Querverweis auf das Wissens-Bündel in GRG-PMM-T
@@ -27,7 +30,7 @@ GRG-PMM is a teaching repository for the subject Prozessmanagement (PMM, Maturaf
 
 | Path | Purpose |
 |------|---------|
-| `lehrplan/` | Curriculum layer — **Fach-Ebene** (root): `METADATA.md` (legal basis, RIS refs, amendment history, class mapping), `RIS/` (RIS law-text PDFs only, ISO-date prefix), `kompetenzmodule/` (didactic KM-Steckbriefe km3–km9b), `ressourcen-matrix.md`, `r4ds-abdeckung.md` (KM-keyed resources) |
+| `lehrplan/` | Curriculum layer — **Fach-Ebene** (root): `METADATA.md` (legal basis, RIS refs, amendment history, class mapping), `RIS/` (RIS law-text PDFs only, ISO-date prefix), `kompetenzmodule/` (didactic KM-Steckbriefe km3–km9b), `ressourcen-matrix.md`, `ressourcen-youtube.md` (video-channel catalog, #63), `r4ds-abdeckung.md` (KM-keyed resources) |
 | `lehrplan/pmm-hwit/` | Curriculum layer — **Zweig-Ebene**: `LEHRPLAN.md` (full extract JG1–JG5), `RIS.md` (legal status/amendments), `4HWIT/`+`5HWIT/` (class extracts), semester plans `jg{3,4,5}-semesterplan-{ws,ss}.md` (`jg3` = Vorwissen-/Selbststudiums-Planung) |
 | `unterricht/` | Teaching layer: prepared units **flat at root** as `<PREFIX>-<NN>-<slug>/` (`KM<#>` = Kompetenzmodul, `SA` = schulautonom; `<NN>` runs per KM) each with `lesson.html` (= presentation, no separate deck), `aufgabe.md` (Beispiel 1–3), optional `daten/` subfolder for student downloads (#37); no day-README template since #40. **No Zweig-Fach folder** — plans live in `lehrplan/pmm-hwit/` |
 | `assets/` | **Single shared asset folder** (repo root): `lesson.css`, `style.css`, `theme.js`, `quiz.js` (Lernquiz Format 2.1 + Radio-Altmodus), `tables.js` (Tabellen-Querscroll, hüllt jede Tabelle in `.tabelle-scroll`), `loader.js` (root resolver + injector), `site.js` (per-repo config: Pages base + badge label), `github-pages-link.js` (badge), `betriebsdaten.csv` |

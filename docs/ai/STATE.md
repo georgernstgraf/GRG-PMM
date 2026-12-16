@@ -3,10 +3,13 @@ type: State
 title: STATE — GRG-PMM
 description: Aktueller Projektstatus — Fokus, abgeschlossene Zyklen, offene Punkte
 tags: [pmm, status]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-06T10:12:46Z}
+generated: { by: opencode/knowledge-persistence, at: 2026-12-16T06:57:07Z}
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T14:00:00Z }
 status: stable
 sources:
+  - id: issue-63
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/63
+    title: YouTube-Kanal-Katalog Statistik: lehrplan/ressourcen-youtube.md + Pointer in der Ressourcen-Matrix
   - id: issue-45
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/45
     title: Navigator-Bootstrap index.html
@@ -23,17 +26,24 @@ sources:
 
 # Project State
 
-Current status as of 2026-12-06.
+Current status as of 2026-12-16.
 
 ## Current Focus
-**Praxistest 5AHWIT am 2026-12-09 (GRG-PMM-T #8; Nacharbeit hier: #59):**
-Der Test ist im privaten Prüfungsrepo gebaut und gepusht (vier Aufgaben,
-40 Punkte, Ausführung über Net.FX im Arbeitslaufwerk `Z:`, Lesson KM7-02 als
-lokale Kopie dabei). Beide R-Skripte laufen mit `Rscript`; die Excel-Formeln
-sind nachgerechnet, aber nicht in Excel geöffnet. Vor dem Test steht eine
-Vorbereitungsphase mit Internet (`vorbereitung/setup-check.R`). Offen: Net.FX-
-Probetest, Blindprobe, nach dem Test die Angabe nach GRG-PMM kopieren.
-Entwurf und Entscheidungen: `DECISIONS.md` (2026-12-06).
+**YouTube-Kanal-Katalog (#63 — closing, 2026-12-16):**
+Ergebnis der Kanal-Recherche ist zentral gesichert: neues Fach-Ebene-Dokument
+`lehrplan/ressourcen-youtube.md` (Top 5: StatQuest, MarinStatsLectures,
+Harvard Stat 110, jbstatistics, 3Blue1Brown; „Nahe dran" inkl. vonjd — Prof.
+von Jouanne-Diedrich, Foren-Größe statt Kanal-Größe; deutschsprachige
+Ergänzung; KM-Zuordnung). Die `ressourcen-matrix.md` trägt nur eine
+Pointer-Zeile. Entscheidung: Katalog statt Matrix-Zeilen (DECISIONS
+2026-12-16); Issue als Sub-Issue von #6 verlinkt, kein offener Nachfolgebedarf.
+
+**Praxistest 5AHWIT am 2026-12-09 — gehalten, Nacharbeit erledigt
+(GRG-PMM-T #8; #59 geschlossen):**
+Der Test lief am 9.12. über Net.FX; die Angabe liegt ohne Lösung in
+`5ahwit/2026-12-09__test/` und ist im Klassen-README verlinkt (`c2612c9`).
+GRG-PMM #59 ist geschlossen; die T-Repo-Seite (GRG-PMM-T #8) separat
+prüfen/schließen.
 
 **Femizid-Projekt „Eine Frage, mehrere Antworten" (#57 abgeschlossen, 2026-12-04):**
 Das Zusatzprojekt zu KM7-02 (`unterricht/KM7-02-chi-quadrat-test/beispiele/femizide/`)
@@ -225,6 +235,11 @@ opencode-helpers (#92) entsprechend umgebaut (Fach-Ebene vs. Zweig-Ebene,
 unterricht ohne Zweig-Fach-Ordner).
 
 ## Completed (this cycle)
+- [x] 2026-12-16 — **YouTube-Kanal-Katalog Statistik (#63, Commit
+      `3f407da`).** `lehrplan/ressourcen-youtube.md` angelegt (Top 5 +
+      Sonderinteresse + deutschsprachige Kanäle + KM-Zuordnung), Pointer in
+      der Ressourcen-Matrix ergänzt, `check-links.sh --all` im eigenen
+      Bereich grün. Als Sub-Issue von #6 verlinkt.
 - [x] 2026-11-25 — **KM7-02: Excel-Handrechnung als bereinigte Kopie (#54,
       Commit `bf47e6c`).** Neue Formel-Tabelle
       `unterricht/KM7-02-chi-quadrat-test/daten/chi-quadrat-explained.xlsx`

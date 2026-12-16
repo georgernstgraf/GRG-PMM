@@ -3,10 +3,13 @@ type: Decisions
 title: DECISIONS — GRG-PMM
 description: Chronologische Entscheidungen — Ablage, Assets, Pages, Lehrplan-Layout, Quiz-Format
 tags: [pmm, entscheidungen, pages, lessons]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-06T09:40:00Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-16T06:57:07Z }
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T09:26:51Z }
 status: stable
 sources:
+  - id: issue-63
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/63
+    title: YouTube-Kanal-Katalog Statistik: lehrplan/ressourcen-youtube.md + Pointer in der Ressourcen-Matrix
   - id: issue-45
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/45
     title: Navigator-Bootstrap index.html
@@ -25,6 +28,26 @@ sources:
 
 Architectural and technical decisions made in this project.
 Each entry documents WHAT was decided and WHY.
+
+## 2026-12-16: YouTube-Kanäle zentral katalogisiert, nicht in der Matrix (#63)
+
+- **Choice:** Empfohlene Statistik-YouTube-Kanäle (KM5-Basis → sehr
+  fortgeschritten) stehen im neuen Fach-Ebene-Dokument
+  `lehrplan/ressourcen-youtube.md` (Top 5: StatQuest, MarinStatsLectures,
+  Harvard Stat 110, jbstatistics, 3Blue1Brown; plus „Nahe dran" inkl. vonjd
+  und deutschsprachige Ergänzung). Die `ressourcen-matrix.md` trägt nur eine
+  Pointer-Zeile in „Ressourcen im Überblick" — keine Kanal-KM-Zeilen.
+- **Why:** Die Matrix ist Key × lizenziertes Buch (Lizenzprüfung ist ihr
+  Zweck); Kanäle spannen viele KM (StatQuest KM5–KM9) und Verlinken ist
+  lizenzfrei — pro-KM-Einträge wären ~40 hochfrequente Zellen im falschen
+  Artefakt. Katalog = *welche Kanäle existieren*, Matrix = *Medium →
+  Lehrstoff-Key*. Ablage im Wurzelverzeichnis verworfen (Root = Eintritts-
+  punkte; Fach-Ebene liegt in `lehrplan/`, parallel zur Matrix) — Ablageort
+  per Frage an die Lehrperson bestätigt.
+- **Tradeoff:** Zwei Ressourcen-Dokumente in der Fach-Ebene (Katalog +
+  Matrix); die Semesterplan-Keys (`KM5-verteilungen` …) bleiben unangetastet.
+  Basis ist eine Web-Recherche vom 16.12.2026 (Community-Stimmen je Kanal im
+  Katalog dokumentiert). Neu angelegt als Sub-Issue von #6.
 
 ## 2026-11-08: Pages bleibt strikt die Lernplattform; Lessons ohne Repo-Pfade (#45/#46)
 

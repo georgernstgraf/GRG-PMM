@@ -3,10 +3,13 @@ type: Pitfalls
 title: PITFALLS — GRG-PMM
 description: Fehlbarkeitserfahrung — CDP-/Messfallen, Pages-Fallen, Datenquellen-Fallen, R-Stolpersteine
 tags: [pmm, cdp, pages, lehrplan, r]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-06T09:40:00Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-16T06:57:07Z }
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T14:00:00Z }
 status: stable
 sources:
+  - id: issue-63
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/63
+    title: YouTube-Kanal-Katalog Statistik: lehrplan/ressourcen-youtube.md + Pointer in der Ressourcen-Matrix
   - id: issue-59
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/59
     title: Praxistest 5AHWIT 2026-12-09 — Nacharbeit nach dem Test
@@ -277,3 +280,4 @@ Read this file carefully before making changes in affected areas.
 - **Lange Lösungsdateien in einem Zug geschrieben waren zweimal fehlerhaft (2026-12-05).** Enthalten waren unsinnige Zeichenketten, eine erfundene Tabellenzeile und ein falscher Dateiname. Längere Dokumente in Teilen von höchstens etwa 90 Zeilen schreiben und danach mit `grep` auf Reste prüfen.
 - **Ein Ausgabefehler liegt nicht immer in der geprüften Datei (2026-12-05).** Zweimal meldete die Prüfroutine falsche Zahlen für eine korrekte xlsx-Datei (regulärer Ausdruck las selbstschließende Zellen falsch; Vorzeichen-Rangfolge in Python). Erst die Datei roh ansehen, dann das Prüfprogramm.
 - **Eurostat: TSV mit `lang=DE` wird abgelehnt, JSON-stat mit `lang=DE` funktioniert (2026-12-05).** Abruf: `/eurostat/api/dissemination/statistics/1.0/data/<Code>?lang=DE&format=JSON`. Fehlende Werte stehen im Feld `status` („m"). Einmal eine große `status`-Liste ungekürzt auszugeben kostet sehr viel Kontext.
+- **`check-links.sh --all`: Links auf das private Schwester-Repo FAILen erwartbar (2026-12-16, #63).** `https://github.com/georgernstgraf/GRG-PMM-T` antwortet anonymen Prüfern mit 404 (privates Repo) — der FAIL an den Verweis-Stellen in `AGENTS.md`, `docs/ai/ARCHITECTURE.md` und `selbststudium/MISSION.md` ist kein defekter Link und wird nicht „repariert"; eingeloggte Nutzer erreichen die Adresse. Bei künftigen Link-Checks: T-Repo-Verweise nur auf tatsächliche Ziel-Änderungen hin ansehen, den erwartbaren 404-FAIL einkalkulieren.
