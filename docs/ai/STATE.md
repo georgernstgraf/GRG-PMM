@@ -3,10 +3,13 @@ type: State
 title: STATE — GRG-PMM
 description: Aktueller Projektstatus — Fokus, abgeschlossene Zyklen, offene Punkte
 tags: [pmm, status]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-16T14:35:08Z}
+generated: { by: opencode/knowledge-persistence, at: 2026-12-22T14:57:52Z}
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T14:00:00Z }
 status: stable
 sources:
+  - id: issue-67
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/67
+    title: Lernplattform — ☰ auf der Landing Page öffnet das Menü nicht (fehlender Null-Schutz in assets/nav.js)
   - id: issue-66
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/66
     title: KM5 Binomial — drei Voraussetzungen explizit lehren + Schätzwert-Aspekt ergänzen
@@ -32,9 +35,21 @@ sources:
 
 # Project State
 
-Current status as of 2026-12-16.
+Current status as of 2026-12-22.
 
 ## Current Focus
+**Lernplattform: ☰ auf der Landing Page öffnet das Menü (#67 — closing, 2026-12-22):**
+`assets/nav.js` (`panelVerdrahten`) sichert den Zugriff auf das „andere" Panel
+gegen `null` ab (`anderes && anderes.dialog && anderes.dialog.open`) — die
+Landing Page übergab `{ dialog: null }`, der Klick auf ☰ warf deshalb einen
+`TypeError` vor `showModal()`. Zwei Zeilen geändert, Code ab `(function () {`
+byte-identisch mit GRG-SWP. Verifikation: statischer Diff leer, headless-Chrome
+(CDP) lokal und live auf `https://georgernstgraf.github.io/GRG-PMM/`: Landing-☰
+öffnet `#site-nav` (`open` + `:modal`, 18 Links, keine Konsolenfehler, Esc
+schließt, Fokus zurück), Lesson-Seite (KM7-02) regressionsfrei (☰ und ≡,
+Panel-Wechsel, Esc). Commit `0c3d877`; Pitfall in `PITFALLS.md`. Offene
+HANDOFF-Tasks, die nicht zu #67 gehören, bleiben unberührt.
+
 **KM5 Binomial: drei Voraussetzungen + Schätzwert-Abschnitt (#66 — closing, 2026-12-16):**
 `KM5-02` lehrt die drei Voraussetzungen vollständig (zwei Ausgänge,
 konstantes p, Unabhängigkeit), den Kurzpassus „ohne Zurücklegen →
@@ -279,6 +294,15 @@ opencode-helpers (#92) entsprechend umgebaut (Fach-Ebene vs. Zweig-Ebene,
 unterricht ohne Zweig-Fach-Ordner).
 
 ## Completed (this cycle)
+- [x] 2026-12-22 — **Lernplattform: ☰ auf der Landing Page öffnet das Menü
+      (#67, Commit `0c3d877`).** Null-Schutz in `assets/nav.js`
+      (`panelVerdrahten`): beide Zugriffe auf das „andere" Panel prüfen
+      `anderes && anderes.dialog && anderes.dialog.open`; Code ab
+      `(function () {` byte-identisch mit GRG-SWP. Verifikation: statischer
+      Diff leer, headless-Chrome (CDP) lokal (Port 8734) und live auf der
+      Pages-URL — Landing-☰ öffnet `#site-nav` (`open` + `:modal`, 18 Links,
+      keine Konsolenfehler, Esc schließt, Fokus zurück), KM7-02-Lesson
+      regressionsfrei (☰ und ≡, Panel-Wechsel, Esc). Pitfall in PITFALLS.md.
 - [x] 2026-12-16 — **Docs-Sidebars + Lesson-Manifest (#65, Commits
       `8ccdd61`, `0bde36c`, `ca4a6ab`).** Neue Assets `lessons.js`
       (Manifest) und `nav.js` (natives `<dialog>`: ☰ Navigation, ≡ TOC mit

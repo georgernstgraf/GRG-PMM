@@ -3,10 +3,13 @@ type: Pitfalls
 title: PITFALLS — GRG-PMM
 description: Fehlbarkeitserfahrung — CDP-/Messfallen, Pages-Fallen, Datenquellen-Fallen, R-Stolpersteine
 tags: [pmm, cdp, pages, lehrplan, r]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-16T14:35:08Z}
+generated: { by: opencode/knowledge-persistence, at: 2026-12-22T14:57:52Z}
 verified: { by: opencode/knowledge-persistence, at: 2026-11-08T14:00:00Z }
 status: stable
 sources:
+  - id: issue-67
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/67
+    title: Lernplattform — ☰ auf der Landing Page öffnet das Menü nicht (fehlender Null-Schutz in assets/nav.js)
   - id: issue-66
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/66
     title: KM5 Binomial — drei Voraussetzungen explizit lehren + Schätzwert-Aspekt ergänzen
@@ -293,3 +296,6 @@ Read this file carefully before making changes in affected areas.
 ## 2026-12-16: KM5 Binomial — Voraussetzungen und Schätzwerte (#66)
 - **Float-Vergleich an der Toleranzgrenze: die Differenz runden, nicht den Messwert (2026-12-16, #66).** In `assets/betriebsdaten.csv` stehen die beiden Teile mit 10,15 mm; als double ist 10.15 nicht exakt darstellbar, erst die Subtraktion `10.15 - 10` ergibt `0.15000000000000036` (`sprintf("%.20f", 10.15 - 10)` = `0.15000000000000035527`) → `abs(masse_mm - 10) > 0.15` ist dort `TRUE`, und der Code in KM5-02 Aufgabe 5a zählt **6** statt der **4** strikt außerhalb liegenden Teile (10,16 / 10,16 / 10,18 / 10,20). Laut DECISIONS #42 (10,15 mm ist in Toleranz) ist der gerundete Vergleich maßgeblich, aber `round(masse_mm, 2)` hilft nicht (`identical(round(10.15, 2), 10.15)` ist `TRUE`, zählt weiter 6): richtig ist **die Differenz** zu runden — `round(abs(masse_mm - 10), 2) > 0.15` ergibt 4 (2026-12-16 per Rscript gegen die CSV geprüft). Konsequenz: Das Float-Ergebnis nicht als CSV-Stichprobe verwenden; die Bereinigung von Aufgabe 5a läuft als HANDOFF-Task (KM5-02 Aufgabe 5a / KM5-03 `lesson.html:36–41`).
 - **Quiz-Auswertung markiert je Option die Beurteilung, nicht die Wahrheit (2026-12-16, #66).** `assets/quiz.js` vergleicht `angekreuzt === data-richtig` und gibt es **einen Prüf-Button je Frage** (`button.quiz-pruefen` im jeweiligen `fieldset`, nicht je `div.quiz` — in einem `div.quiz` können mehrere Fragen stehen); „Nochmal“ nimmt alle Kreuze heraus. Smoke-Erwartungen deshalb: nur die richtige Option angehakt → n/n `opt-richtig`, 0 `opt-falsch`; bei einer 3-von-4-Frage alle vier angehakt → 3/1; nur eine falsche angehakt → 2/2. Wer den Button über `closest('.quiz')` sucht, trifft die erste statt der gemeinten Frage (0/0). Der Theme-Schalter ist außerdem ein Button mit dem Text „Dunkel“/„Hell“ und sitzt nicht in `.site-chrome`.
+
+## 2026-12-22: Docs-Panels — Null-Schutz für das „andere" Panel (#67)
+- **Ein Panel mit `{ dialog: null }` als „anderes" Panel wirft im Klick-Handler (2026-12-22, #67).** Ursache: `assets/nav.js` (`panelVerdrahten`) übergibt der Navigation ohne TOC (Landing Page, `beispiele/<slug>`) `{ dialog: null }` und las `anderes.dialog.open` ungeprüft; Symptom: Klick auf ☰ wirft einen `TypeError`, bevor `showModal()` läuft — das Menü öffnet nie, nur auf Seiten mit `IST_LANDING` (Lesson-Seiten mit beiden Panels waren unauffällig). Fix: beide Stellen auf `anderes && anderes.dialog && anderes.dialog.open` absichern (Referenzform GRG-SWP). Prüfbefehl (statisch, Code ab `(function () {` gegen die Referenz): `diff <(awk '/^\(function \(\) \{/{f=1} f' assets/nav.js) <(awk '/^\(function \(\) \{/{f=1} f' ../GRG-SWP/assets/nav.js)` → leer. Im Browser: Landing-`index.html` laden, `#site-nav-toggle` klicken → `#site-nav.open` und `#site-nav.matches(':modal')` müssen `true` sein, `.nav-liste a` = 18, keine `Runtime.exceptionThrown`/Konsole-Fehler, Esc schließt und Fokus zurück am Toggle. Bei Modal-Tests beachten: der zweite Toggle ist hinter dem offenen `<dialog>` inert — Panel-Wechsel per `element.click()` im DOM prüfen, nicht per Maus-Klick auf den verdeckten Toggle.

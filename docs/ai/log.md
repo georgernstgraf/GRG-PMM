@@ -1,5 +1,9 @@
 # Persistence Log
 
+## 2026-12-22
+* **Update (#67)**: [PITFALLS.md](PITFALLS.md) — 1 Eintrag (Null-Schutz für das „andere" Panel: Ursache, Symptom, Prüfbefehl); `sources` um #67 erweitert.
+* **Update (#67)**: [STATE.md](STATE.md) — #67-Eintrag (closing) in Current Focus und Completed-Bullet; `sources` um #67 erweitert.
+
 ## 2026-12-16
 * **Update (#66)**: [STATE.md](STATE.md) — #66-Eintrag um Fix-Commit `9c5187f` und den wiederholten Browser-Smoke ergänzt.
 * **Update (#66)**: [HANDOFF.md](HANDOFF.md) — SA-08-Aufgabe um Punkt (e) ergänzt (EDPS-Link liefert HTTP 500, strikter Default-Link-Check rot).
