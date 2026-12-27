@@ -3,10 +3,13 @@ type: State
 title: STATE — GRG-PMM
 description: Aktueller Projektstatus — Fokus, abgeschlossene Zyklen, offene Punkte
 tags: [pmm, status]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-22T14:57:52Z}
-verified: { by: opencode/knowledge-persistence, at: 2026-11-08T14:00:00Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-27T09:08:43Z}
+verified: { by: opencode/knowledge-persistence, at: 2026-12-27T09:08:43Z }
 status: stable
 sources:
+  - id: issue-68
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/68
+    title: Ressourcen auf der Lernplattform erreichbar machen — Video-Kanäle + Glossar, konkrete Video-Empfehlungen pro Lesson
   - id: issue-67
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/67
     title: Lernplattform — ☰ auf der Landing Page öffnet das Menü nicht (fehlender Null-Schutz in assets/nav.js)
@@ -38,6 +41,21 @@ sources:
 Current status as of 2026-12-22.
 
 ## Current Focus
+**Nachschlage-Seiten + Video-Tipps auf der Lernplattform (#68 — closing, 2026-12-27):**
+`Unterlagen/build-ressourcen.py` erzeugt aus `GLOSSAR.md` und
+`lehrplan/ressourcen-youtube.md` die deployten Seiten
+`unterricht/ressourcen/glossar.html` und `unterricht/ressourcen/videos.html`
+(`--check` als Drift-Gate). Erreichbarkeit: Landing-Block „Nachschlagen &
+Ressourcen“, fester „Nachschlagen“-Block in Sidebar und TOC-Panel
+(`assets/nav.js`), `aria-current` auf der jeweiligen Ressourcen-Seite.
+15 der 18 Lessons haben einen konkreten Video-Tipp im Lektüre-Callout
+(Katalog-Kanal, URL + Titel + Kanal per oEmbed/yt-dlp verifiziert);
+bewusst ohne: KM7-05, KM7-08, SA-08. Verifikation: Generator `--check` grün,
+`node --check assets/nav.js`, `check-links.sh` 104 URLs — 103 OK, 1 WARN
+(Harvard-403, bestehend), 0 FAIL; Headless-Chrome-Smoke über Landing,
+KM7-02-Lesson und beide Ressourcen-Seiten (Nachschlagen-Links, Sidebar,
+`aria-current`, Video-Tipp). Commit `1cfb489`.
+
 **Lernplattform: ☰ auf der Landing Page öffnet das Menü (#67 — closing, 2026-12-22):**
 `assets/nav.js` (`panelVerdrahten`) sichert den Zugriff auf das „andere" Panel
 gegen `null` ab (`anderes && anderes.dialog && anderes.dialog.open`) — die
@@ -294,6 +312,12 @@ opencode-helpers (#92) entsprechend umgebaut (Fach-Ebene vs. Zweig-Ebene,
 unterricht ohne Zweig-Fach-Ordner).
 
 ## Completed (this cycle)
+- [x] 2026-12-27 — **Nachschlage-Seiten + Video-Tipps (#68, Commit
+      `1cfb489`).** Generator `Unterlagen/build-ressourcen.py` (+ `--check`),
+      `unterricht/ressourcen/{glossar,videos}.html`, Landing-Block +
+      „Nachschlagen“ in Sidebar/TOC (`assets/nav.js`, `assets/lesson.css`),
+      Video-Tipps in 15 Lessons, Matrix-Pointer auf `videos.html`,
+      AGENTS/README/Doku nachgezogen.
 - [x] 2026-12-22 — **Lernplattform: ☰ auf der Landing Page öffnet das Menü
       (#67, Commit `0c3d877`).** Null-Schutz in `assets/nav.js`
       (`panelVerdrahten`): beide Zugriffe auf das „andere" Panel prüfen

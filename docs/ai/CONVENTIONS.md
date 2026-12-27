@@ -3,10 +3,13 @@ type: Conventions
 title: CONVENTIONS — GRG-PMM
 description: Fortlaufende Regeln — Naming, Language, Git, Repo-Struktur, Quizzes, Lernplattform, Assets, Tabellen, Datenquellen
 tags: [pmm, konventionen, pages, lessons]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-16T12:30:00Z}
-verified: { by: opencode/knowledge-persistence, at: 2026-11-27T10:27:30Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-27T09:08:43Z}
+verified: { by: opencode/knowledge-persistence, at: 2026-12-27T09:08:43Z }
 status: stable
 sources:
+  - id: issue-68
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/68
+    title: Ressourcen auf der Lernplattform erreichbar machen — Video-Kanäle + Glossar, konkrete Video-Empfehlungen pro Lesson
   - id: issue-65
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/65
     title: Lernplattform — Docs-Sidebars, Lesson-Manifest, Landing-Navigator
@@ -354,3 +357,24 @@ teach-skill lesson quizzes (`quiz.js`, single-correct) in `selbststudium/`.
   „KM<N>-Steckbrief“; interne Bau-Skripte → „Bau-Skripte hinter den Übungsmaterialien“.
 - Jahrgangsangaben in Lesson-Prosa: „3./4./5. Klasse“ („4. Jahrgang“ ist ebenfalls
   etabliert) — **keine** `JG<N>`-Kürzel auf Lernplattform-Seiten.
+
+## Nachschlage-Seiten & Video-Tipps (#68, 2026-12-27)
+- **Quellen bleiben Markdown, Seiten werden generiert:**
+  `GLOSSAR.md` und `lehrplan/ressourcen-youtube.md` sind die kanonischen
+  Quellen; `Unterlagen/build-ressourcen.py` erzeugt daraus
+  `unterricht/ressourcen/glossar.html` und `unterricht/ressourcen/videos.html`.
+  Generierte Seiten **nie direkt bearbeiten** — Quelle ändern, dann
+  `python3 Unterlagen/build-ressourcen.py` laufen lassen;
+  `python3 Unterlagen/build-ressourcen.py --check` muss grün sein.
+- Die beiden Ressourcen-Seiten sind **keine Lessons**: kein Eintrag in
+  `assets/lessons.js`, kein `lesson.html`-Name. Verlinkt werden sie fest
+  über `assets/nav.js` (Sidebar + TOC-Panel, „Nachschlagen“) und über den
+  statischen Block auf `index.html`.
+- **Video-Tipp in einer Lesson:** genau ein konkretes Video aus einem
+  Kanal des Katalogs, direkt verlinkt (`https://www.youtube.com/watch?v=…`),
+  mit Titel, Kanal und Ein-Satz-Begründung im Lektüre-Callout; URL vor
+  dem Eintrag per oEmbed verifizieren. Nur eintragen, wenn das Video
+  wirklich passt — sonst lieber keiner. Keine Kanal-Listen in Lessons.
+- **Ausnahme zur Lesson-Sprache (#46):** Die generierten
+  Nachschlage-Seiten geben ihre Markdown-Quellen 1:1 wieder und dürfen
+  daher Repo-Pfade wie `lehrplan/…` oder `unterricht/…` enthalten.

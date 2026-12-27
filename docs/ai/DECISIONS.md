@@ -3,10 +3,13 @@ type: Decisions
 title: DECISIONS — GRG-PMM
 description: Chronologische Entscheidungen — Ablage, Assets, Pages, Lehrplan-Layout, Quiz-Format
 tags: [pmm, entscheidungen, pages, lessons]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-16T12:30:00Z}
-verified: { by: opencode/knowledge-persistence, at: 2026-11-08T09:26:51Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-27T09:08:43Z}
+verified: { by: opencode/knowledge-persistence, at: 2026-12-27T09:08:43Z }
 status: stable
 sources:
+  - id: issue-68
+    resource: https://github.com/georgernstgraf/GRG-PMM/issues/68
+    title: Ressourcen auf der Lernplattform erreichbar machen — Video-Kanäle + Glossar, konkrete Video-Empfehlungen pro Lesson
   - id: issue-66
     resource: https://github.com/georgernstgraf/GRG-PMM/issues/66
     title: KM5 Binomial — drei Voraussetzungen explizit lehren + Schätzwert-Aspekt ergänzen
@@ -902,3 +905,35 @@ Each entry documents WHAT was decided and WHY.
   Bedingungen (3 richtig / 1 Distraktor — Format 2.1 erlaubt 0–4 richtig).
   Das Szenario „6 von 40" bleibt unverändert; die CSV-Float-Bereinigung
   (10,15 mm, 6 statt 4 außerhalb) läuft als HANDOFF-Folge-Task.
+
+## 2026-12-27: Nachschlage-Seiten generiert, konkrete Video-Tipps pro Lesson (#68)
+
+- **Choice:** Die kanonischen Markdown-Quellen bleiben, wo sie sind
+  (`GLOSSAR.md` im Root, `lehrplan/ressourcen-youtube.md`). Ein
+  Generator `Unterlagen/build-ressourcen.py` (Python-Stdlib, eigener
+  Mini-Markdown-Parser) erzeugt daraus die deployten Seiten
+  `unterricht/ressourcen/glossar.html` und
+  `unterricht/ressourcen/videos.html` (Lesson-Bootstrap, `lesson.css`,
+  `theme.js`); `--check` bricht bei Drift ab. `pages.yml` bleibt
+  unverändert, weil `unterricht/` ohnehin deployt wird. Erreichbarkeit:
+  statischer Block „Nachschlagen & Ressourcen“ auf der Landing Page und
+  ein fester Block „Nachschlagen“ in Sidebar und TOC-Panel
+  (`assets/nav.js`, auf Landing und allen `unterricht/`-Seiten).
+  Zusätzlich bekommen 15 der 18 Lessons einen konkreten **Video-Tipp**
+  im Lektüre-Callout (ein Video aus den Katalog-Kanälen, Titel + Kanal
+  per YouTube-oEmbed bzw. `yt-dlp`-Metadaten verifiziert); keine
+  Katalog-Duplizierung in den Lessons.
+- **Why:** `lehrplan/` und der Root-`GLOSSAR.md` liegen außerhalb des
+  deployten Sets und waren auf der Lernplattform unsichtbar. Der
+  Generator hält die Pflege-Regel „neue Begriffe ins GLOSSAR“ und die
+  Single-Source-of-Truth-Regel des Katalogs intakt, ohne HTML von Hand
+  zu doppeln. Ein konkretes Video pro Lesson ist für Schüler:innen
+  nützlicher als ein generischer Katalog-Link; der Katalog bleibt die
+  Übersicht.
+- **Tradeoff:** Nach jeder Quellen-Änderung muss der Generator laufen
+  (`--check` prüft es). Absolute Video-URLs können verwaisen — dafür
+  prüft `check-links.sh` die deployten Seiten mit. KM7-05 (Rscript/CLI),
+  KM7-08 (Sankey) und SA-08 (Datenschutz) haben bewusst keinen
+  Video-Tipp, weil kein passendes Video aus den Katalog-Kanälen
+  existiert. `selbststudium/reference/glossar.html` bleibt außen vor
+  (Selbststudium-Artefakt, eigener Zweck).

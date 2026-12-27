@@ -1,5 +1,12 @@
 # Persistence Log
 
+## 2026-12-27
+* **Creation (#68)**: `Unterlagen/build-ressourcen.py` + `unterricht/ressourcen/{glossar,videos}.html` — Generator aus `GLOSSAR.md` bzw. `lehrplan/ressourcen-youtube.md` (nicht Teil des OKF-Bundles, hier nur zur Nachvollziehbarkeit im Log).
+* **Update (#68)**: [DECISIONS.md](DECISIONS.md) — ADR „Nachschlage-Seiten generiert, konkrete Video-Tipps pro Lesson“; `sources` um #68 erweitert.
+* **Update (#68)**: [CONVENTIONS.md](CONVENTIONS.md) — Abschnitt „Nachschlage-Seiten & Video-Tipps“ (Generator-Pflege, kein Manifest, Video-Tipp-Regeln, Ausnahme zur Lesson-Sprache); `sources` um #68 erweitert.
+* **Update (#68)**: [ARCHITECTURE.md](ARCHITECTURE.md) — `unterricht/ressourcen/`, `build-ressourcen.py`, Landing-/Sidebar-Verlinkung, Page-Anatomy und Key-Flows ergänzt; `sources` um #68 erweitert.
+* **Update (#68)**: [STATE.md](STATE.md) — Current Focus und Completed-Bullet für #68 ergänzt; `sources` um #68 erweitert.
+
 ## 2026-12-22
 * **Update (#67)**: [PITFALLS.md](PITFALLS.md) — 1 Eintrag (Null-Schutz für das „andere" Panel: Ursache, Symptom, Prüfbefehl); `sources` um #67 erweitert.
 * **Update (#67)**: [STATE.md](STATE.md) — #67-Eintrag (closing) in Current Focus und Completed-Bullet; `sources` um #67 erweitert.
