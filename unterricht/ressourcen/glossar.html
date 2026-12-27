@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossar — Abkürzungen &amp; Fachbegriffe — GRG-PMM</title>
+<!-- GENERIERT von Unterlagen/build-ressourcen.py aus GLOSSAR.md —
+     nicht direkt bearbeiten; Quelle ändern und Generator neu laufen lassen. -->
+<script>(function(){var s=location.pathname.split("/");s.pop();(function t(){if(!s.length)return;var r=s.join("/")+"/",e=document.createElement("script");e.src=r+"assets/loader.js";e.setAttribute("data-css","lesson.css");e.setAttribute("data-js","theme.js");e.onerror=function(){s.pop();t()};e.onload=function(){if(!window.__SITE_ROOT__){s.pop();t()}};document.head.appendChild(e)})()})();</script>
+</head>
+<body>
+
+<header class="meta">
+  <button type="button" class="theme-toggle" id="theme-toggle"
+          aria-pressed="false">Dunkel</button>
+  <span class="kicker">Ressource · Nachschlagen · Glossar</span>
+  <h1>Glossar — Abkürzungen &amp; Fachbegriffe</h1>
+</header>
+
+<main>
+<p>Zentrales Nachschlagewerk für alle Abkürzungen und Fachbegriffe, die in diesem Repository verwendet werden. Gruppiert nach Domäne, innerhalb der Tabellen alphabetisch.</p>
+<p><strong>Konventionen:</strong> Deutsche Erklärung, englischer Original-Begriff in Klammern wo relevant. Spalte 3 gibt Kontext: wo der Begriff im Repo bzw. Unterricht vorkommt. <strong>UE-Verweise immer vollqualifiziert</strong> als <code>UE n (KMx, Klasse WS/SS)</code> — UE-Nummern sind nur innerhalb eines Semesterplans eindeutig (UE 5 in KM7 ≠ UE 5 in KM9a). Einträge ohne konkrete UE (noch nicht geplante Semester) nennen nur das KM. Semesterpläne: <code>lehrplan/pmm-hwit/jg4-semesterplan-ws.md</code>, <code>lehrplan/pmm-hwit/jg5-semesterplan-ws.md</code>.</p>
+<hr>
+<h2>⚠ Kollisionen &amp; Mehrdeutigkeiten</h2>
+<p>Diese Begriffe haben <strong>zwei Bedeutungen</strong> — Kontext entscheidet:</p>
+<table>
+<thead><tr>
+<th scope="col">Begriff</th>
+<th scope="col">Bedeutung 1</th>
+<th scope="col">Bedeutung 2</th>
+<th scope="col">Auflösung</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>KM</strong></td>
+<td>Kompetenzmodul (Lehrplan-Einheit, KM3–KM9b)</td>
+<td>Kaplan-Meier (Schätzer, Überlebenszeitanalyse)</td>
+<td>Kaplan-Meier nur im Zuverlässigkeits-Kontext (KM9b); sonst immer Kompetenzmodul</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>Programmiersprache R</td>
+<td>Zuverlässigkeitsfunktion R(t)</td>
+<td>R(t) nur im Zuverlässigkeits-Kontext (KM9b)</td>
+</tr>
+<tr>
+<td><strong>CI</strong></td>
+<td>Confidence Interval (Konfidenzintervall)</td>
+<td>Continuous Integration (Software)</td>
+<td>In diesem Repo <strong>immer</strong> Konfidenzintervall</td>
+</tr>
+<tr>
+<td><strong>LR</strong></td>
+<td>Learning Record (Lernprotokoll, <code>selbststudium/learning-records/</code>)</td>
+<td>Likelihood Ratio (Statistik)</td>
+<td>In diesem Repo <strong>immer</strong> Learning Record</td>
+</tr>
+<tr>
+<td><strong>SS</strong></td>
+<td>Sommersemester</td>
+<td>—</td>
+<td>Gegenstück: WS = Wintersemester</td>
+</tr>
+<tr>
+<td><strong>DS</strong></td>
+<td>Doppelstunde (2 Schulstunden)</td>
+<td>Data Science</td>
+<td>In Semesterplänen <strong>immer</strong> Doppelstunde</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>1. Schule &amp; Lehrplan</h2>
+<table>
+<thead><tr>
+<th scope="col">Begriff</th>
+<th scope="col">Bedeutung</th>
+<th scope="col">Kurzerklärung &amp; Kontext</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>ASchG</td>
+<td>ArbeitnehmerInnenschutzgesetz</td>
+<td>Österr. Arbeitssicherheitsgesetz; UE 12 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>BGBl.</td>
+<td>Bundesgesetzblatt</td>
+<td>Verlautbarungsorgan; Lehrplan = BGBl. II Nr. 262/2015</td>
+</tr>
+<tr>
+<td>BLVG</td>
+<td>Bundeslehrer-Lehrverpflichtungsgesetz</td>
+<td>Ermächtigungsgrundlage des Lehrplans (§ 7)</td>
+</tr>
+<tr>
+<td>BMBF</td>
+<td>Bundesministerium für Bildung und Frauen</td>
+<td>Einbringende Stelle des Lehrplans (2015)</td>
+</tr>
+<tr>
+<td>Doppelstunde</td>
+<td>2 Schulstunden am Stück</td>
+<td>Grundeinheit der Planung: 1 DS/Woche pro Klasse</td>
+</tr>
+<tr>
+<td>ELI</td>
+<td>European Legislation Identifier</td>
+<td>Eindeutige URI für Rechtsdokumente; RIS-Verweise in <code>lehrplan/METADATA.md</code></td>
+</tr>
+<tr>
+<td>GER</td>
+<td>Gemeinsamer Europäischer Referenzrahmen (Sprachen)</td>
+<td>Zielniveaus: B1+ Ende JG4, B2 Ende JG5 — englische R4DS-Lektüre bedient das</td>
+</tr>
+<tr>
+<td>HTL</td>
+<td>Höhere Technische Lehranstalt</td>
+<td>Schulform; hier: HTL Spengergasse, Wien</td>
+</tr>
+<tr>
+<td>HÜ</td>
+<td>Hausübung</td>
+<td>Beurteilungsdrittel (PLF / HÜ / Mitarbeit), siehe Root-README</td>
+</tr>
+<tr>
+<td>JG</td>
+<td>Jahrgang</td>
+<td>JG1–JG5 = 1.–5. Klasse; Statistik beginnt in JG3 (KM5)!</td>
+</tr>
+<tr>
+<td>KM</td>
+<td>Kompetenzmodul</td>
+<td>Semesterweise Lehrplaneinheit (KM3–KM9b) — ⚠ Kollision, s.o.</td>
+</tr>
+<tr>
+<td>KVP</td>
+<td>Kontinuierlicher Verbesserungsprozess</td>
+<td>Prozessmanagement-Grundprinzip (JG1)</td>
+</tr>
+<tr>
+<td>LF</td>
+<td>Leistungsfeststellung</td>
+<td>Prüfungstermine; reservierte DS im Semesterplan</td>
+</tr>
+<tr>
+<td>PLF</td>
+<td>Praxis-Leistungs-Feststellung</td>
+<td>Große praktische Prüfung; 1/3 der Note</td>
+</tr>
+<tr>
+<td>PMM</td>
+<td>Prozessmanagement</td>
+<td>Fachname im Lehrplan (Anlage 1.28, Abschnitt 5); Maturafach der WIT</td>
+</tr>
+<tr>
+<td>PMN</td>
+<td>Projektmanagement und Netzwerktechnik</td>
+<td><strong>Schulischer</strong> Name an der Spengergasse — steht nicht im Lehrplan!</td>
+</tr>
+<tr>
+<td>RIS</td>
+<td>Rechtsinformationssystem des Bundes</td>
+<td>Quelle der Lehrplan-PDFs (ris.bka.gv.at)</td>
+</tr>
+<tr>
+<td>SA</td>
+<td>schulautonom</td>
+<td>Einheiten-Präfix ohne KM-Lehrstoff (z. B. R-Toolchain); <code>unterricht/SA-&lt;NN&gt;-&lt;slug&gt;/</code></td>
+</tr>
+<tr>
+<td>SchOG</td>
+<td>Schulorganisationsgesetz</td>
+<td>Ermächtigungsgrundlage (§§ 6, 68a, 72)</td>
+</tr>
+<tr>
+<td>Stundentafel</td>
+<td>—</td>
+<td>Wochenstunden je Fach/Jahrgang; schulautonom anpassbar (IV. Abschnitt)</td>
+</tr>
+<tr>
+<td>UE</td>
+<td>Unterrichtseinheit</td>
+<td>Eine Doppelstunde; Semester = 13 echte UE + 2 reservierte DS</td>
+</tr>
+<tr>
+<td>WIT</td>
+<td>Wirtschaftsingenieurwesen – Technisches Management</td>
+<td>Abteilung an der HTL Spengergasse</td>
+</tr>
+<tr>
+<td>WS / SS</td>
+<td>Wintersemester / Sommersemester</td>
+<td>Semester 7+9 = WS (4HWIT/5HWIT), 8+10 = SS</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Statistik &amp; Qualitätssicherung</h2>
+<table>
+<thead><tr>
+<th scope="col">Begriff</th>
+<th scope="col">Bedeutung</th>
+<th scope="col">Kurzerklärung &amp; Kontext</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>ANOVA</td>
+<td>Analysis of Variance (Varianzanalyse)</td>
+<td>Mittelwertvergleich von ≥3 Gruppen; UE 8 (KM7, 4HWIT WS), Konzeptbrücke zu DoE</td>
+</tr>
+<tr>
+<td>AQL</td>
+<td>Acceptable Quality Limit</td>
+<td>Schlechtester noch akzeptabler Qualitätszustand; Kerngröße ISO 2859, UE 9–10 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>ARL</td>
+<td>Average Run Length</td>
+<td>Mittlere Anzahl Punkte bis zum Regelkarten-Alarm; KM8</td>
+</tr>
+<tr>
+<td>Ausschuss</td>
+<td>Scrap (rejects)</td>
+<td>Teile außerhalb der Toleranzgrenzen, als Anteil gemessen; Lektion 0003 (R-On-Ramp, 5AHWIT WS)</td>
+</tr>
+<tr>
+<td>Ausreißer</td>
+<td>outlier</td>
+<td>Punkt jenseits der 1,5-IQR-Schranke; <strong>statistische</strong> Kategorie, nicht spezifikationsbezogen — nicht mit Ausschuss verwechseln; <code>KM6-01</code></td>
+</tr>
+<tr>
+<td>Badewannenkurve</td>
+<td>Bathtub curve</td>
+<td>Ausfallrate über der Lebensdauer: Früh-/Zufalls-/Verschleißphase; KM9b</td>
+</tr>
+<tr>
+<td>Bessel-Korrektur</td>
+<td>Bessel's correction</td>
+<td>Teilen durch n − 1 in <code>sd()</code>/<code>var()</code> macht die Stichprobenvarianz erwartungstreu; UE 4 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>Binomialkoeffizient</td>
+<td>n choose k</td>
+<td><code>(n über k)</code>: Anzahl der Wege mit genau k Erfolgen unter n; <code>choose(n, k)</code>; UE 4 (KM5-Wiederholung, <code>KM5-01</code>)</td>
+</tr>
+<tr>
+<td>Binomialverteilung</td>
+<td>binomial distribution</td>
+<td>P(X = k) = <code>(n über k)</code> · pᵏ · (1−p)ⁿ⁻ᵏ; <code>dbinom</code>/<code>pbinom</code>; UE 4 (KM5-Wiederholung, <code>KM5-01</code>)</td>
+</tr>
+<tr>
+<td>Binomial-Voraussetzungen</td>
+<td>binomial conditions</td>
+<td>Genau zwei Ausgänge je Teil, konstantes p, unabhängige Versuche; beim Ziehen ohne Zurücklegen aus endlichem Los stattdessen hypergeometrisch (<code>dhyper</code>); KM5-02 (Wiederholung aus KM5)</td>
+</tr>
+<tr>
+<td>Bootstrap</td>
+<td>Resampling mit Zurücklegen</td>
+<td>Simulationsweg zu Konfidenzintervallen; ModernDive Kap. 8, UE 5 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>CI</td>
+<td>Confidence Interval (Konfidenzintervall)</td>
+<td>⚠ Kollision, s.o.; UE 5 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>CLT</td>
+<td>Central Limit Theorem (Zentraler Grenzwertsatz)</td>
+<td>Stichprobenmittel → approx. normal für großes n; UE 5 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>Cp / Cpk</td>
+<td>Process Capability (Prozessfähigkeitsindizes)</td>
+<td>Toleranzbreite vs. Streuung (Cpk zusätzlich lagebezogen); KM8</td>
+</tr>
+<tr>
+<td>CUSUM</td>
+<td>Cumulative Sum (Regelkarte)</td>
+<td>Sensitiv für kleine, anhaltende Shifts; KM8</td>
+</tr>
+<tr>
+<td>EDA</td>
+<td>Exploratory Data Analysis</td>
+<td>Explorative Datenanalyse; R4DS Kap. 10, UE 3 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>EWMA</td>
+<td>Exponentially Weighted Moving Average (Karte)</td>
+<td>Regelkarte mit „Gedächtnis"; KM8</td>
+</tr>
+<tr>
+<td>FWER</td>
+<td>Family-Wise Error Rate</td>
+<td>α-Inflation bei multiplen Tests; Korrektur: Bonferroni-Holm</td>
+</tr>
+<tr>
+<td>H0 / H1</td>
+<td>Null- / Alternativhypothese</td>
+<td>Grundgerüst jedes Tests; UE 6 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>Histogramm</td>
+<td>Histogram</td>
+<td>Diagramm für <strong>stetige</strong> Merkmale (Klassen/Bins); kategorial → Balkendiagramm (<code>geom_bar</code>); UE 4 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>I-MR</td>
+<td>Individuals &amp; Moving Range (Karte)</td>
+<td>Regelkarte für Einzelmesswerte; KM8</td>
+</tr>
+<tr>
+<td>KPI</td>
+<td>Key Performance Indicator</td>
+<td>Kennzahl; KM4 (Kennzahlensysteme)</td>
+</tr>
+<tr>
+<td>Lagemaß / Streumaß</td>
+<td>measure of location / dispersion</td>
+<td>Lage: Mittelwert, Median · Streuung: Varianz, Standardabweichung, IQR; UE 4 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>LTPD</td>
+<td>Lot Tolerance Percent Defective</td>
+<td>Schlechtes Qualitätsniveau, das fast immer zurückgewiesen werden soll; UE 9 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>MSA</td>
+<td>Measurement System Analysis (Messsystemanalyse)</td>
+<td>Prüfmittelfähigkeit, Gage R&amp;R; KM8, NIST Kap. 2</td>
+</tr>
+<tr>
+<td>MTBF / MTTF / MTTR</td>
+<td>Mean Time Between Failures / To Failure / To Repair</td>
+<td>Zuverlässigkeits- und Instandhaltungskennzahlen; KM9b, UE 12 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>OC-Kurve</td>
+<td>Operating Characteristic</td>
+<td>Annahmewahrscheinlichkeit in Abhängigkeit vom Qualitätsniveau; UE 9 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>p-Wert</td>
+<td>—</td>
+<td>Wahrscheinlichkeit für Daten, die unter H0 mindestens so extrem sind — <strong>nicht</strong> die Wahrscheinlichkeit, dass H0 gilt!; UE 6 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>Pascalsches Dreieck</td>
+<td>Pascal's triangle</td>
+<td>Zahlenmuster: Zeile n = die <code>(n über k)</code>; „zwei darüber addieren"; R: <code>choose(n, 0:n)</code>; UE 4 (KM5-Wiederholung, <code>KM5-01</code>)</td>
+</tr>
+<tr>
+<td>QS</td>
+<td>Qualitätssicherung</td>
+<td>Anwendungsdomäne des Fachs</td>
+</tr>
+<tr>
+<td>RBD</td>
+<td>Reliability Block Diagram</td>
+<td>Systemzuverlässigkeit: Serie/Parallel/k-aus-n; KM9b</td>
+</tr>
+<tr>
+<td>Schranke (Boxplot)</td>
+<td>fence</td>
+<td>Grenze für Ausreißer: Q1 − 1,5·IQR bzw. Q3 + 1,5·IQR; nicht die Toleranzgrenze; <code>KM6-01</code></td>
+</tr>
+<tr>
+<td>Schätzwert / Parameter</td>
+<td>estimate / parameter</td>
+<td>x̄, s (aus der Stichprobe) schätzen μ, σ (Grundgesamtheit); p̂ = relative Häufigkeit schätzt p (Binomial); KM5-02, UE 4 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>Shewhart</td>
+<td>Walter A. Shewhart</td>
+<td>Erfinder der Regelkarte (1930er); KM8</td>
+</tr>
+<tr>
+<td>Sollwert</td>
+<td>Target value</td>
+<td>Zielwert eines Merkmals, auf den der Prozess mittig einstellt (z. B. 10,00 mm); Lektion 0003 (R-On-Ramp, 5AHWIT WS)</td>
+</tr>
+<tr>
+<td>SPC</td>
+<td>Statistical Process Control (Statistische Prozesslenkung)</td>
+<td>Prozessüberwachung mit Regelkarten; KM8-Kern</td>
+</tr>
+<tr>
+<td>Toleranz</td>
+<td>Tolerance</td>
+<td>Erlaubte Abweichung vom Sollwert (z. B. ±0,15 mm); Lektion 0003 (R-On-Ramp, 5AHWIT WS)</td>
+</tr>
+<tr>
+<td>T²-Karte</td>
+<td>Hotelling's T²</td>
+<td>Multivariate Regelkarte; KM8</td>
+</tr>
+<tr>
+<td>Weibull</td>
+<td>Weibull-Verteilung</td>
+<td>Zentrale Lebensdauerverteilung; KM9b, NIST Kap. 8</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Versuchsplanung (DoE/RSM)</h2>
+<table>
+<thead><tr>
+<th scope="col">Begriff</th>
+<th scope="col">Bedeutung</th>
+<th scope="col">Kurzerklärung &amp; Kontext</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>2^k</td>
+<td>Vollfaktorieller Plan, k Faktoren à 2 Stufen</td>
+<td>Alle Kombinationen; UE 2–4 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>2^(k−p)</td>
+<td>Teilfaktorieller Plan</td>
+<td>Bruchteil der Kombinationen, Preis: Confounding; UE 5 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>Alias / Confounding</td>
+<td>Vermengung</td>
+<td>Effekte nicht einzeln identifizierbar; Auflösung III/IV/V sagt, wie schlimm; UE 5 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>BBD</td>
+<td>Box-Behnken Design</td>
+<td>RSM-Design ohne extreme Eckpunkte; UE 8 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>Block</td>
+<td>—</td>
+<td>Homogene Teilmenge der Versuche; schirmt bekannte Störgröße ab; UE 6 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>CCD</td>
+<td>Central Composite Design</td>
+<td>Standard-RSM-Design (Faktorial + Sternpunkte + Zentrum); UE 8 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>Desirability</td>
+<td>Zielufunktion</td>
+<td>Mehrzieloptimierung über Wünschbarkeit 0–1; UE 10 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>DoE</td>
+<td>Design of Experiments (Versuchsplanung)</td>
+<td>Gezieltes Erzeugen von Daten statt Analysieren vorhandener; KM9a-Kern</td>
+</tr>
+<tr>
+<td>Faktor / Stufe</td>
+<td>Factor / Level</td>
+<td>Eingangsgröße und deren gewählte Ausprägung im Versuch; UE 1 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>OFAT</td>
+<td>One Factor At a Time</td>
+<td>Naives Vorgehen (einen Faktor nach dem anderen) — versagt bei Wechselwirkungen; UE 1 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>Randomisierung</td>
+<td>Randomization</td>
+<td>Zufällige Versuchsreihenfolge; schützt vor versteckten Störgrößen; UE 1 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>Replikation</td>
+<td>Replication</td>
+<td>Echte Wiederholung eines Versuchspunkts (nicht: wiederholt messen!); UE 1 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>RSM</td>
+<td>Response Surface Methodology</td>
+<td>Quadratische Modelle + Optimumsuche; UE 8–10 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>S/N</td>
+<td>Signal-to-Noise Ratio</td>
+<td>Taguchi-Robustheitsmaß; UE 10 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>Taguchi</td>
+<td>Genichi Taguchi</td>
+<td>Robust Design: Prozess unempfindlich gegen Rauschen machen; UE 10 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>Zentrumspunkt</td>
+<td>Center point</td>
+<td>Versuch in der Faktorraum-Mitte; deckt Krümmung auf; UE 4 (KM9a, 5HWIT WS)</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Umwelt, Facility &amp; Normen</h2>
+<table>
+<thead><tr>
+<th scope="col">Begriff</th>
+<th scope="col">Bedeutung</th>
+<th scope="col">Kurzerklärung &amp; Kontext</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>AWG</td>
+<td>Abfallwirtschaftsgesetz 2002</td>
+<td>Österr. Abfallrecht; KM8</td>
+</tr>
+<tr>
+<td>DIN EN 15221</td>
+<td>Facility-Management-Normfamilie</td>
+<td>Begriffe und Strukturen des FM; UE 12 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>EMAS</td>
+<td>Eco-Management and Audit Scheme</td>
+<td>EU-Umweltmanagement- und Audit-System; KM8</td>
+</tr>
+<tr>
+<td>EnPI</td>
+<td>Energy Performance Indicator</td>
+<td>Energiekennzahl; KM9b</td>
+</tr>
+<tr>
+<td>IMS</td>
+<td>Integriertes Managementsystem</td>
+<td>Gemeinsame Struktur für Qualität+Umwelt+… (High Level Structure); KM8</td>
+</tr>
+<tr>
+<td>ISO 2859</td>
+<td>Annahmeprüfung, attributiv</td>
+<td>AQL-basierte Stichprobenpläne; UE 10 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>ISO 3951</td>
+<td>Annahmeprüfung, variabel</td>
+<td>k-Methode auf Messwerten; UE 11 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>ISO 9001</td>
+<td>Qualitätsmanagementsystem</td>
+<td>Basisnorm QM; KM8</td>
+</tr>
+<tr>
+<td>ISO 14001</td>
+<td>Umweltmanagementsystem</td>
+<td>KM8</td>
+</tr>
+<tr>
+<td>ISO 14051</td>
+<td>Materialflusskostenrechnung</td>
+<td>Norm zu MFCA; KM8</td>
+</tr>
+<tr>
+<td>ISO 22514</td>
+<td>Prozessfähigkeit</td>
+<td>Norm für Fähigkeitsberechnung/-berichte; KM8</td>
+</tr>
+<tr>
+<td>ISO 50001</td>
+<td>Energiemanagementsystem</td>
+<td>KM9b</td>
+</tr>
+<tr>
+<td>LCA</td>
+<td>Life Cycle Assessment (Ökobilanz)</td>
+<td>Lebenszyklus-Bilanz eines Produkts; UE 12 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>MFCA</td>
+<td>Material Flow Cost Accounting</td>
+<td>Materialflusskostenrechnung; KM8</td>
+</tr>
+<tr>
+<td>ÖNORM</td>
+<td>Österreichische Norm</td>
+<td>Nationale Normung; ISO-Spezifika brauchen Eigenmaterial (kein freier Text)</td>
+</tr>
+<tr>
+<td>Sankey(-Diagramm)</td>
+<td>—</td>
+<td>Flussdiagramm mit mengenproportionalen Pfeilen; <code>networkD3</code>; UE 12 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>Stoffflussanalyse</td>
+<td>Material Flow Analysis</td>
+<td>Bilanzierung von Materialströmen; UE 12 (KM7, 4HWIT WS)</td>
+<td></td>
+<td>TQM</td>
+<td>Total Quality Management</td>
+<td>Managementphilosophie; KM3</td>
+</tr>
+<tr>
+<td>UVP-G</td>
+<td>Umweltverträglichkeitsprüfungsgesetz</td>
+<td>Österr. Umweltrecht; KM8</td>
+</tr>
+<tr>
+<td>Verfüllung</td>
+<td>Backfilling (RCV_B)</td>
+<td>Mineralische Abfälle als Wiederauffüllung von Gruben/Baugruben — stoffliche Verwertung (BML: 18 %), aber nicht Rezyklierung; UE 12 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>WRG</td>
+<td>Wasserrechtsgesetz 1959</td>
+<td>Österr. Wasserrecht; KM8</td>
+</tr>
+</tbody>
+</table>
+<h2>5. R &amp; Data Science</h2>
+<table>
+<thead><tr>
+<th scope="col">Begriff</th>
+<th scope="col">Bedeutung</th>
+<th scope="col">Kurzerklärung &amp; Kontext</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>68-95-Regel</td>
+<td>„68–95“-Daumenregel</td>
+<td>Bei glockenförmiger Verteilung liegen ~68 % der Werte im Bereich ±1 sd und ~95 % im Bereich ±2 sd um den Mittelwert — Faustregel, keine Formel-Garantie; Grundlage der Regelkarten (Brücke zu KM 8); SA-03</td>
+</tr>
+<tr>
+<td>0-basiert</td>
+<td>zero-based</td>
+<td>D3/JavaScript zählt Elemente ab 0, R ab 1 — deshalb <code>match(...) - 1</code>, wenn networkD3 eine Kantenliste liest; UE 12 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>Arbeitsverzeichnis</td>
+<td>Working Directory</td>
+<td>Ordner, in dem R Dateien sucht und speichert; mit <code>getwd()</code> abfragbar; im RStudio-Projekt = Projektordner; KM7-04</td>
+</tr>
+<tr>
+<td>Batch-Ausführung</td>
+<td>Batch Mode</td>
+<td>Ein Skript komplett und ohne Interaktion ausführen; in R per <code>Rscript</code>; KM7-05</td>
+</tr>
+<tr>
+<td>CDN</td>
+<td>Content Delivery Network</td>
+<td>Zentrale Auslieferung von Bibliotheken (CSS/JS) über das Netz statt lokale Dateien — im Repo nicht mehr im Einsatz, Lessons laufen ohne CDN</td>
+</tr>
+<tr>
+<td>CRAN</td>
+<td>Comprehensive R Archive Network</td>
+<td>Offizielles Paket-Repository für R</td>
+</tr>
+<tr>
+<td>d/p/q/r</td>
+<td>density / probability / quantile / random</td>
+<td>R-Funktionsfamilien für Verteilungen (<code>dnorm</code>, <code>pnorm</code>, <code>qnorm</code>, <code>rnorm</code>, …); UE 4 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>choose / dbinom / pbinom</td>
+<td>—</td>
+<td><code>choose(n,k)</code> Koeffizient · <code>dbinom(k,n,p)</code> genau k · <code>pbinom(k,n,p)</code> höchstens k; UE 4 (KM5-Wiederholung, <code>KM5-01</code>)</td>
+</tr>
+<tr>
+<td>data frame</td>
+<td>—</td>
+<td>Tabellarische Datenstruktur in R (Zeilen = Beobachtungen, Spalten = Variablen)</td>
+</tr>
+<tr>
+<td>desc()</td>
+<td>descending</td>
+<td>dplyr-Helper für absteigende Sortierung in <code>arrange()</code>; SA-02</td>
+</tr>
+<tr>
+<td>Dimensions-Datei</td>
+<td>—</td>
+<td>Beim Statistik-Austria-OGD-Portal: separate Übersetzungsdatei, die Codes (<code>KRIMEA9-7</code>) in Klartexte („LG Linz") übersetzt — per <code>left_join()</code> an die Datentabelle kleben; SA-04</td>
+</tr>
+<tr>
+<td>dplyr</td>
+<td>—</td>
+<td>Paket der fünf Daten-Verben (filter, select, mutate, arrange, summarise); SA-02</td>
+</tr>
+<tr>
+<td>dplyr-Verben</td>
+<td>filter · select · mutate · arrange · summarise</td>
+<td>Zeilen behalten / Spalten wählen / Spalte berechnen / sortieren / zusammenfassen; jeweils ein Verb pro Pipe-Schritt; SA-02</td>
+</tr>
+<tr>
+<td>DSL</td>
+<td>Domain-Specific Language</td>
+<td>Interne Mini-Sprachen in R (Formel-Interface <code>y ~ x</code>, ggplot2, dplyr) — via NSE umgesetzt</td>
+</tr>
+<tr>
+<td>Exit-Code</td>
+<td>Exit Status</td>
+<td>Rückgabewert eines Programms an die Shell (0 = Erfolg, sonst Fehler); Automatisierungen entscheiden danach über Erfolg/Misserfolg; KM7-05</td>
+</tr>
+<tr>
+<td>Facetting</td>
+<td>facet_wrap()</td>
+<td>Eine Mini-Grafik pro Gruppe statt Überlagerung mit Farbe — Gruppen vergleichen, ohne sie auf einen Plot zu drücken; SA-01</td>
+</tr>
+<tr>
+<td>Five-Number-Summary</td>
+<td>Min/Q1/Median/Q3/Max</td>
+<td>Fünf Kennzahlen, die Lage und Streuung kompakt beschreiben; identisch mit der Boxplot-Lesung („dieselbe Info, zweimal gelesen"); SA-03</td>
+</tr>
+<tr>
+<td>Geom</td>
+<td>Geometrie</td>
+<td>ggplot2-Baustein, der Daten zeichnet: <code>geom_point()</code> = jeder Pinguin ein Punkt, <code>geom_bar()</code> = Balken; Faustregel „ein Geom = ein Fragetyp"; SA-00/01</td>
+</tr>
+<tr>
+<td>geom_smooth()</td>
+<td>—</td>
+<td>Glatte Trendlinie (loess) mit Vertrauensband; ohne <code>color</code>-Mapping eine Linie, mit Mapping eine pro Gruppe; SA-01</td>
+</tr>
+<tr>
+<td>glimpse()</td>
+<td>—</td>
+<td>Datenstruktur + Spaltentypen anzeigen; Teil des „Ersten Rituals" vor jeder Auswertung; SA-00/01</td>
+</tr>
+<tr>
+<td>ggplot2</td>
+<td>—</td>
+<td>Visualisierungspaket nach Grammar of Graphics; UE 1 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>Grammar of Graphics</td>
+<td>—</td>
+<td>Schichten-Logik hinter ggplot2: Daten + <code>aes</code> + <code>geom</code> + stats/scales/facets</td>
+</tr>
+<tr>
+<td>group_by()</td>
+<td>—</td>
+<td>Gruppierungsschalter in dplyr: eine Gruppe = eine Zeile bei <code>summarise()</code>; allein ohne <code>summarise()</code> ändert sie nichts Sichtbares; SA-02</td>
+</tr>
+<tr>
+<td>IDE</td>
+<td>Integrated Development Environment</td>
+<td>Programmier-Oberfläche zum Schreiben und Ausführen von Code; RStudio ist die R-IDE; KM7-04</td>
+</tr>
+<tr>
+<td>is.na()</td>
+<td>—</td>
+<td>Test auf fehlende Werte: <code>is.na(x)</code> liefert TRUE/FALSE je Element; NA „steckt an" — jede Rechnung mit NA ergibt NA; SA-02/03</td>
+</tr>
+<tr>
+<td>ISLR</td>
+<td>An Introduction to Statistical Learning (Buch)</td>
+<td>Weiterführende Lektüre (statlearning.com), frei verfügbar</td>
+</tr>
+<tr>
+<td>Kantenliste</td>
+<td>edge list</td>
+<td>Gerichteter, gewichteter Graph als Tabelle: eine Zeile pro Kante (von, nach, Gewicht) — genau das Format, das <code>networkD3</code> als <code>Links</code> liest; UE 12 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>locale</td>
+<td>Ländereinstellung</td>
+<td>Legt Dezimal-/Gruppierungszeichen fest: <code>read_csv2()</code> nimmt Komma als Dezimal, <code>locale(decimal_mark = ".")</code> stellt um; SA-04</td>
+</tr>
+<tr>
+<td>LSR</td>
+<td>Learning Statistics with R (Navarro)</td>
+<td>Freie Statistik-Lektüre; Anker für Verteilungen/Tests (Kap. 9–16)</td>
+</tr>
+<tr>
+<td>Mapping (vs. Einstellung)</td>
+<td>—</td>
+<td><code>color = species</code> in <code>aes()</code> ordnet eine Spalte zu (Info aus den Daten) ≠ <code>color = "red"</code> im Geom (feste Deko, unverändert); SA-00/01</td>
+</tr>
+<tr>
+<td>ML</td>
+<td>Machine Learning</td>
+<td>Bewusst <strong>out of scope</strong> (siehe <code>selbststudium/MISSION.md</code>)</td>
+</tr>
+<tr>
+<td>n()</td>
+<td>—</td>
+<td>dplyr-Helper: zählt die Zeilen je Gruppe in <code>summarise()</code> — zählt alle Zeilen, auch die mit NA; SA-02</td>
+</tr>
+<tr>
+<td>NA</td>
+<td>Not Available</td>
+<td>Fehlender Wert in R; sobald einer im Vektor liegt, liefern <code>mean()</code> &amp; Co. NA, bis <code>na.rm = TRUE</code> die Lücken für die Rechnung weglässt; SA-00</td>
+</tr>
+<tr>
+<td>NA-Marker</td>
+<td>—</td>
+<td>Zeichen für fehlende Werte in Dateien (NASA: <code>***</code>, Werkstatt: „n. gemessen") — per <code>na =</code> beim Einlesen deklarieren, sonst wird die ganze Spalte Text; SA-04</td>
+</tr>
+<tr>
+<td>na.rm</td>
+<td>remove NA</td>
+<td>Argument (<code>na.rm = TRUE</code>), das fehlende Werte aus einer Rechnung ausschließt — vergessen heißt meist NA statt Zahl; SA-00/02/03</td>
+</tr>
+<tr>
+<td>networkD3</td>
+<td>—</td>
+<td>R-Paket für D3.js-Widgets: interaktive Sankey-/Netzwerkdiagramme als (self-contained) HTML; UE 12 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>NSE</td>
+<td>Non-Standard Evaluation</td>
+<td>Auswertungstrick hinter dplyr &amp; Co. (Ausdrücke werden im Daten-Kontext evaluiert)</td>
+</tr>
+<tr>
+<td>palmerpenguins</td>
+<td>—</td>
+<td>Pinguin-Datensatz (344 Zeilen, 3 Arten) für UE 1–2 und UE 4 (KM7, 4HWIT WS); Lizenz CC0</td>
+</tr>
+<tr>
+<td>Pipe</td>
+<td><code>%&gt;%</code> bzw. `\</td>
+<td>&gt;`</td>
+<td>Verkettet Operationen lesbar von links nach rechts; UE 2 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>Preamble</td>
+<td>—</td>
+<td>Titel-/Kommentarzeile(n) über der eigentlichen Kopfzeile einer Datei (z. B. „Land-Ocean: Global Means") — per <code>skip = 1</code> überspringen; SA-04</td>
+</tr>
+<tr>
+<td>Quantil</td>
+<td>Quantile</td>
+<td>Position in der sortierten Liste: Q1 = 25 %, Median = 50 %, Q3 = 75 %; <code>quantile()</code> liefert das Fünf-Zahlen-Muster; SA-03</td>
+</tr>
+<tr>
+<td>R-Projekt</td>
+<td><code>.Rproj</code></td>
+<td>Ordner mit Projektdatei <code>&lt;name&gt;.Rproj</code>; Doppelklick öffnet RStudio mit festgelegtem Arbeitsverzeichnis; KM7-04</td>
+</tr>
+<tr>
+<td>R-Skript</td>
+<td>—</td>
+<td>Datei (<code>*.R</code>) mit R-Befehlen, gespeichert und wiederholbar ausführbar (<code>Ctrl + Enter</code>); KM7-04</td>
+</tr>
+<tr>
+<td>R4DS</td>
+<td>R for Data Science (Wickham, Çetinkaya-Rundel, Grolemund; 2e)</td>
+<td>Hauptlektüre der Toolchain; r4ds.hadley.nz; UE 1–3 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>read_csv2</td>
+<td>—</td>
+<td>readrs „europäischer" CSV-Bruder: Semikolon als Trenner, Komma als Dezimalzeichen (österr./dt. Export-Standard); SA-04</td>
+</tr>
+<tr>
+<td>readxl</td>
+<td>—</td>
+<td>Excel-Einlese-Paket (<code>read_excel()</code>, <code>excel_sheets()</code>); Sheets immer zuerst listen, <code>sheet =</code> explizit setzen, Textzellen per <code>na =</code> abfangen; SA-04</td>
+</tr>
+<tr>
+<td>REPL</td>
+<td>Read-Eval-Print-Loop</td>
+<td>Interaktive R-Konsole (Prompt <code>&gt;</code>): Ausdruck eingeben, Enter, R wertet aus und druckt; KM7-05</td>
+</tr>
+<tr>
+<td>Rscript</td>
+<td>—</td>
+<td>Batch-Läufer von R: liest eine <code>.R</code>-Datei komplett aus (frische Session, kein Prompt) und beendet sich; Exit-Code signalisiert Erfolg/Fehler; KM7-05</td>
+</tr>
+<tr>
+<td>RStudio</td>
+<td>—</td>
+<td>IDE für R (Posit); Oberfläche zu R — „erst R, dann RStudio"; KM7-04</td>
+</tr>
+<tr>
+<td>sd()</td>
+<td>Standard Deviation</td>
+<td>Standardabweichung: typische Abweichung vom Mittelwert (Wurzel der Varianz); ohne <code>na.rm</code> → NA; SA-02/03</td>
+</tr>
+<tr>
+<td>Schwanz-Regel</td>
+<td>Eselsbrücke</td>
+<td>Der Schwanz der Verteilung zieht den Mittelwert: Mittel ≈ Median = symmetrisch, Mittel &gt; Median = rechtssteil (Ausreißer), Mittel &lt; Median = linkssteil; SA-03</td>
+</tr>
+<tr>
+<td>Shebang</td>
+<td><code>#!</code></td>
+<td>Erste Skript-Zeile (<code>#!/usr/bin/env Rscript</code>); sagt Linux/macOS, womit die Datei auszuführen ist (nach <code>chmod +x</code>); KM7-05</td>
+</tr>
+<tr>
+<td>Simpson-Paradoxon</td>
+<td>—</td>
+<td>Trend kippt auf aggregierter Ebene: hier r = −0.24 gesamt trotz positiver Trends in jeder Art, weil die (in der Aggregation unsichtbare) Art die Höhenlage bestimmt; SA-01</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td>—</td>
+<td>Kommandozeile des Betriebssystems (in RStudio als Tab); startet Programme wie <code>Rscript</code> — die Console ist das R-REPL, nicht das Terminal; KM7-05</td>
+</tr>
+<tr>
+<td>snake_case</td>
+<td>—</td>
+<td>Namenskonvention: Kleinbuchstaben mit <code>_</code> (<code>mittel_wert</code>); KM7-04</td>
+</tr>
+<tr>
+<td>tibble</td>
+<td>—</td>
+<td>Moderner data frame im tidyverse</td>
+</tr>
+<tr>
+<td>tidyverse</td>
+<td>—</td>
+<td>Paketsammlung (ggplot2, dplyr, readr, tidyr, …); UE 1–3 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>Variation / Kovariation</td>
+<td>—</td>
+<td>Die zwei EDA-Leitfragen: Wie stark variieren Werte einzeln (Variation), und welche Merkmale verändern sich gemeinsam (Kovariation)?; R4DS Kap. 10; SA-03</td>
+</tr>
+<tr>
+<td>Vektor</td>
+<td>—</td>
+<td>Zahlenreihe per <code>c()</code> verbunden; Grundform, aus der <code>mean()</code> &amp; Co. rechnen; SA-00</td>
+</tr>
+<tr>
+<td>Whole Game</td>
+<td>—</td>
+<td>R4DS-Didaktik: erst das ganze Spiel erleben (Visualisierung!), dann Details; unser UE-1–3-Prinzip (KM7, 4HWIT WS)</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Lizenzen</h2>
+<table>
+<thead><tr>
+<th scope="col">Begriff</th>
+<th scope="col">Bedeutung</th>
+<th scope="col">Kurzerklärung &amp; Kontext</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>CC0</td>
+<td>Creative Commons Zero</td>
+<td>Public-Domain-ähnlich; palmerpenguins-Datensatz</td>
+</tr>
+<tr>
+<td>CC BY-NC-ND</td>
+<td>CC Namensnennung–NichtKommerziell–KeineBearbeitung</td>
+<td><strong>R4DS-Lizenz!</strong> Lesen/Verlinken ok, Übersetzen/Adaptieren verboten → „link, don't copy"</td>
+</tr>
+<tr>
+<td>CC BY-NC-SA</td>
+<td>CC …–Weitergabe unter gleichen Bedingungen</td>
+<td>ModernDive</td>
+</tr>
+<tr>
+<td>CC BY-SA</td>
+<td>CC Namensnennung–ShareAlike</td>
+<td>Navarro LSR (kommerziell erlaubt)</td>
+</tr>
+<tr>
+<td>GPL</td>
+<td>GNU General Public License</td>
+<td>Lizenzfamilie der R-Pakete; lesen/verlinken/zitieren ok</td>
+</tr>
+<tr>
+<td>link, don't copy</td>
+<td>—</td>
+<td>Grundregel (#6): Lektüre per URL/Kapitel zuweisen, nie Text übernehmen</td>
+</tr>
+<tr>
+<td>US-Gov</td>
+<td>US Government Work</td>
+<td>Gemeinfrei in den USA; NIST e-Handbook — zitieren mit Quellenangabe</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Projekt-Konventionen</h2>
+<table>
+<thead><tr>
+<th scope="col">Begriff</th>
+<th scope="col">Bedeutung</th>
+<th scope="col">Kurzerklärung &amp; Kontext</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Einstiegstest</td>
+<td>—</td>
+<td>Test zu Schuljahresbeginn (Repo GRG-PMM-T, 2026-09-07); prüft KM5/KM6-Vorwissen; reservierte DS R1 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>GRG-PMM</td>
+<td>—</td>
+<td>Dieses Repository (Unterrichtsmaterial, öffentlich)</td>
+</tr>
+<tr>
+<td>GRG-PMM-T</td>
+<td>—</td>
+<td>Test-Repository (privat) mit Prüfungsangaben</td>
+</tr>
+<tr>
+<td>JG3-Track</td>
+<td>—</td>
+<td>Georgs Selbststudium-Pfad durch KM5/KM6; <code>selbststudium/reference/jg3-verlauf.html</code></td>
+</tr>
+<tr>
+<td>L03 …</td>
+<td>—</td>
+<td>Lektions-Nummern im Selbststudium (<code>selbststudium/prepared-lessons/</code>)</td>
+</tr>
+<tr>
+<td>Lern-Lektion</td>
+<td>—</td>
+<td>Interaktive HTML-Lektion für Georg (teach skill), Artefakt 1 von 3 pro UE</td>
+</tr>
+<tr>
+<td>LR</td>
+<td>Learning Record</td>
+<td>Lernprotokoll nach jeder Selbststudium-Einheit — ⚠ Kollision, s.o.</td>
+</tr>
+<tr>
+<td>Matrix-Key</td>
+<td>—</td>
+<td>Slug je Lehrplan-Thema in <code>lehrplan/ressourcen-matrix.md</code> (z.B. <code>KM7-tests</code>)</td>
+</tr>
+<tr>
+<td>Meisterschaft</td>
+<td>—</td>
+<td>Lernziel-Status im teach skill (LR mit voller Punktzahl)</td>
+</tr>
+<tr>
+<td>KM-/SA-&lt;NN&gt;-slug</td>
+<td>—</td>
+<td>Ordnername vor Datumsfixierung: KM-Präfix (z.B. <code>KM5-01-…</code>) bzw. <code>SA</code> für schulautonom, <code>&lt;NN&gt;</code> läuft pro KM/Gruppe; datiert wird zu <code>YYYY-MM-DD__thema/</code></td>
+</tr>
+<tr>
+<td>YYYY-MM-DD</td>
+<td>ISO 8601</td>
+<td>Datumsformat für alle Unterrichtsordner und datierten Dokumente</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Daten, Recht &amp; Kontrolle</h2>
+<table>
+<thead><tr>
+<th scope="col">Begriff</th>
+<th scope="col">Bedeutung</th>
+<th scope="col">Kurzerklärung &amp; Kontext</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Amtsverschwiegenheit</td>
+<td>auch: Amtsgeheimnis</td>
+<td>Pflicht der Organe zur Geheimhaltung; bis 31.8.2025 in Art. 20 Abs. 3 B-VG, daneben die Auskunftspflicht (Abs. 4); seit 1.9.2025 durch das Recht auf Zugang zu Informationen (Art. 22a B-VG) ersetzt; SA-08</td>
+</tr>
+<tr>
+<td>ARGE DATEN</td>
+<td>Österreichische Gesellschaft für Datenschutz</td>
+<td>1983 gegründeter, gemeinnütziger und parteipolitisch unabhängiger Verein („Aktion Feigenblatt" 1988); kontrolliert, ob Firmen und Behörden das Auskunftsrecht ernst nehmen; SA-08</td>
+</tr>
+<tr>
+<td>BStatG</td>
+<td>Bundesstatistikgesetz 2000 (BGBl. I Nr. 163/1999)</td>
+<td>Regelt die Bundesstatistik als „nicht personenbezogenes Informationssystem" (§ 1); § 17 Statistikgeheimnis, § 19 Veröffentlichung ohne Rückschluss auf Personen; SA-08</td>
+</tr>
+<tr>
+<td>DSG</td>
+<td>Datenschutzgesetz (2000)</td>
+<td>Österreichisches Gesetz; Art. 1 § 1 enthält das Grundrecht auf Datenschutz als Verfassungsbestimmung (Geheimhaltung, Auskunft, Richtigstellung, Löschung); SA-08</td>
+</tr>
+<tr>
+<td>DSGVO</td>
+<td>Datenschutz-Grundverordnung (Verordnung (EU) 2016/679)</td>
+<td>Datenschutzrecht der Europäischen Union; nach Angabe anwendbar ab 25.5.2018; Art. 15 regelt das Auskunftsrecht der betroffenen Person; SA-08</td>
+</tr>
+<tr>
+<td>EMRK</td>
+<td>Europäische Menschenrechtskonvention</td>
+<td>Art. 8 schützt das Privat- und Familienleben, Art. 10 die Meinungsäußerung; in Österreich als BGBl. Nr. 210/1958 kundgemacht; SA-08</td>
+</tr>
+<tr>
+<td>IFG</td>
+<td>Informationsfreiheitsgesetz</td>
+<td>Seit 1.9.2025 in Kraft; regelt den Zugang zu Informationen (gebührenfrei, Frist vier Wochen, sieben Versagungsgründe, Bescheid und Verwaltungsgericht); SA-08</td>
+</tr>
+<tr>
+<td>Informationsfreiheit</td>
+<td>Recht auf Zugang zu Informationen</td>
+<td>„Jedermann" hat gegenüber den mit Bundes- oder Landesverwaltung betrauten Organen ein Recht auf Zugang (Art. 22a Abs. 2 B-VG); kein Recht auf Einsicht in jeden Akteninhalt; SA-08</td>
+</tr>
+<tr>
+<td>Konvention 108</td>
+<td>Übereinkommen des Europarats</td>
+<td>Schutz personenbezogener Daten (nach Angabe 1981); 2018 als Konvention 108+ geöffnet — nicht mit einem Recht der Europäischen Union zu verwechseln; SA-08</td>
+</tr>
+<tr>
+<td>Open Data</td>
+<td>Open Government Data (OGD)</td>
+<td>Der Staat veröffentlicht Daten von sich aus (Portal data.gv.at, präsentiert am 20. April 2012); laut RIS ohne personenbezogene Daten; SA-08</td>
+</tr>
+<tr>
+<td>Personenbezogene Daten</td>
+<td>—</td>
+<td>Angaben, die eine bestimmte Person betreffen; kein Anspruch auf Geheimhaltung, wenn sie allgemein verfügbar oder nicht rückführbar sind (Art. 1 § 1 DSG); SA-08</td>
+</tr>
+<tr>
+<td>Rechnungshof</td>
+<td>Rechnungshof Österreich</td>
+<td>Organ des Parlaments zur Überprüfung der Gebarung (Art. 121–127 B-VG); sieht Daten, die sonst niemand sieht, und berichtet öffentlich; SA-08</td>
+</tr>
+<tr>
+<td>RHG 1948</td>
+<td>Rechnungshofgesetz 1948 (BGBl. Nr. 144/1948)</td>
+<td>Rechte des Rechnungshofs: § 3 Abs. 2 (Auskunft, Vorlage von Unterlagen, Einsicht an Ort und Stelle, Lokalerhebungen), § 4 Mitwirkungspflicht, § 3a Verarbeitung personenbezogener Daten; SA-08</td>
+</tr>
+<tr>
+<td>Statistikgeheimnis</td>
+<td>§ 17 BStatG</td>
+<td>Daten dürfen nicht so ausgewertet werden, dass Merkmale personenbezogen dargestellt werden; seit 1.9.2025 als „Pflicht zur Geheimhaltung gemäß § 310 StGB"; SA-08</td>
+</tr>
+<tr>
+<td>ZVR</td>
+<td>Zentrales Vereinsregister</td>
+<td>Register für Vereine in Österreich; die ZVR-Nummer ist ihr Registrierungszeichen (z. B. ARGE DATEN: 774004629); SA-08</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><em>Erstellt 2026-07-23 · Issue #6 · Pflege: neue Abkürzungen bei erster Verwendung hier eintragen; UE-Verweise immer vollqualifiziert (<code>UE n (KMx, Klasse WS/SS)</code>).</em></p>
+</main>
+
+</body>
+</html>

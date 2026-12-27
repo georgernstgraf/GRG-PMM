@@ -600,6 +600,13 @@ dialog.site-panel::backdrop { background: rgba(15, 15, 12, 0.45); }
 /* Übergeordneter h2, wenn eines seiner h3 aktiv ist */
 .toc-liste li.eltern-aktiv > a { color: var(--accent); }
 
+/* Nachschlagen-Block am Ende von Sidebar und TOC */
+.panel-ressourcen {
+  margin-top: 1rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+
 /* Scroll-Lock solange ein Panel offen ist. scrollbar-gutter hält die
    Spaltenbreite stabil — ohne ihn verschwindet die Scrollleiste, der
    Inhalt springt um die Scrollbreite und tables.js misst nicht neu. */

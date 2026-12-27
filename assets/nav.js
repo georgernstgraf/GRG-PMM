@@ -59,6 +59,37 @@
   var IST_UNTERRICHT = REL.indexOf("unterricht/") === 0;
   if (!IST_LANDING && !IST_UNTERRICHT) { return; }
 
+  // Nachschlage-Seiten der Lernplattform — feste Ziele neben den Lessons
+  // (generierte Ressourcen-Seiten, s. Unterlagen/build-ressourcen.py).
+  var RESSOURCEN = [
+    { path: "unterricht/ressourcen/glossar.html", title: "Glossar — Begriffe & Abkürzungen" },
+    { path: "unterricht/ressourcen/videos.html", title: "Video-Kanäle Statistik" }
+  ];
+
+  function ressourcenBlock() {
+    var block = document.createElement("div");
+    block.className = "nav-gruppe panel-ressourcen";
+    var kopf = document.createElement("div");
+    kopf.className = "baustein";
+    kopf.textContent = "Nachschlagen";
+    block.appendChild(kopf);
+    var liste = document.createElement("ul");
+    liste.className = "nav-liste";
+    for (var i = 0; i < RESSOURCEN.length; i++) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = ROOT + RESSOURCEN[i].path;
+      a.textContent = RESSOURCEN[i].title;
+      if (REL === RESSOURCEN[i].path) {
+        a.setAttribute("aria-current", "page");
+      }
+      li.appendChild(a);
+      liste.appendChild(li);
+    }
+    block.appendChild(liste);
+    return block;
+  }
+
   var MANIFEST_TREFFER = null;
   for (var m = 0; m < LESSONS.length; m++) {
     if (LESSONS[m] && LESSONS[m].path === REL) { MANIFEST_TREFFER = LESSONS[m]; break; }
@@ -105,6 +136,7 @@
       abschnitt.appendChild(liste);
       nav.appendChild(abschnitt);
     }
+    nav.appendChild(ressourcenBlock());
     return nav;
   }
 
@@ -339,6 +371,7 @@
         kopf.textContent = "Auf dieser Seite";
         tocDialog.appendChild(kopf);
         tocDialog.appendChild(toc.liste);
+        tocDialog.appendChild(ressourcenBlock());
         tocToggle = toggleBauen(tocDialog, "Inhalt dieser Seite", "≡");
         chrome.appendChild(tocToggle);
         document.body.appendChild(tocDialog);

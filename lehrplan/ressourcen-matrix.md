@@ -24,7 +24,7 @@ Ressourcen-Wahl).
 | **ModernDive** (moderndive.com/v2) | CC BY-NC-SA 4.0 | Adaptieren mit Namensnennung, nicht-kommerziell |
 | **NIST e-Handbook** (itl.nist.gov/div898/handbook) | US-Gov (gemeinfrei) | Frei nutzbar, Quellenangabe empfohlen |
 | **R-Paket-Vignetten** (CRAN) | GPL-Familie | Lesen/Verlinken |
-| **Video-Kanäle Statistik** (Katalog: [ressourcen-youtube.md](ressourcen-youtube.md)) | YouTube (frei abrufbar) | Verlinken/Zuweisen; Spanne + Community-Einschätzung im Katalog (#63) |
+| **Video-Kanäle Statistik** (Katalog: [ressourcen-youtube.md](ressourcen-youtube.md); Lernplattform: [videos.html](../unterricht/ressourcen/videos.html)) | YouTube (frei abrufbar) | Verlinken/Zuweisen; Spanne + Community-Einschätzung im Katalog (#63); auf der Lernplattform generiert aus dem Katalog (#68) |
 
 ---
 

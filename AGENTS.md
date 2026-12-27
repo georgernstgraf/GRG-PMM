@@ -55,6 +55,14 @@ This repository contains coursework for **Prozessmanagement (PMM)** at HTL Speng
   Manifest `assets/lessons.js` (`assets/nav.js` rendert daraus die
   Landing-Liste und die Docs-Sidebars, #65) — **jede neue Lesson wird im
   selben Commit im Manifest eingetragen** (nicht mehr im `index.html`).
+- **Nachschlage-Seiten (generiert, #68):** `unterricht/ressourcen/glossar.html`
+  und `unterricht/ressourcen/videos.html` werden von
+  `Unterlagen/build-ressourcen.py` aus `GLOSSAR.md` bzw.
+  `lehrplan/ressourcen-youtube.md` erzeugt (Seiten nie direkt bearbeiten).
+  Nach Änderungen an einer Quelle den Generator laufen lassen;
+  `Unterlagen/build-ressourcen.py --check` prüft auf Drift. Die beiden
+  Seiten sind keine Lessons: kein Manifest-Eintrag; in Landing Page und
+  Docs-Sidebar (`assets/nav.js`) fest verlinkt.
 - All non-asset links stay **relative**; do not use `<base>` or root-absolute
   asset paths.
 - **Externe Links prüfen:** `Unterlagen/check-links.sh` testet die Link-Ziele

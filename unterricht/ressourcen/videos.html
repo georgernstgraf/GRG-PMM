@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video-Kanal-Katalog Statistik — YouTube-Empfehlungen — GRG-PMM</title>
+<!-- GENERIERT von Unterlagen/build-ressourcen.py aus lehrplan/ressourcen-youtube.md —
+     nicht direkt bearbeiten; Quelle ändern und Generator neu laufen lassen. -->
+<script>(function(){var s=location.pathname.split("/");s.pop();(function t(){if(!s.length)return;var r=s.join("/")+"/",e=document.createElement("script");e.src=r+"assets/loader.js";e.setAttribute("data-css","lesson.css");e.setAttribute("data-js","theme.js");e.onerror=function(){s.pop();t()};e.onload=function(){if(!window.__SITE_ROOT__){s.pop();t()}};document.head.appendChild(e)})()})();</script>
+</head>
+<body>
+
+<header class="meta">
+  <button type="button" class="theme-toggle" id="theme-toggle"
+          aria-pressed="false">Dunkel</button>
+  <span class="kicker">Ressource · Nachschlagen · Video-Kanäle</span>
+  <h1>Video-Kanal-Katalog Statistik — YouTube-Empfehlungen</h1>
+</header>
+
+<main>
+<p><strong>Zweck:</strong> Zentraler Katalog der empfohlenen Statistik-YouTube-Kanäle, ab KM5-Basis (Verteilungen, Parameterschätzer) bis sehr fortgeschritten (Bayes, MCMC, ML). Hier steht <em>welche Kanäle es gibt</em> (Spanne, Community-Urteil, Einstiegs-Playlists); die Zuordnung <em>Medium → Lehrstoff-Key</em> bleibt in <a href="https://github.com/georgernstgraf/GRG-PMM/blob/main/lehrplan/ressourcen-matrix.md"><code>ressourcen-matrix.md</code></a> (dort nur ein Pointer auf diesen Katalog — Kanäle spannen mehrere KM, Lizenzprüfung entfällt beim bloßen Verlinken).</p>
+<p>Erstellt: 2026-12-16 · Issue: <a href="https://github.com/georgernstgraf/GRG-PMM/issues/63">#63</a> (Sub-Issue von #6) · Recherche: House-Search <code>deepseek_search</code>, Quellenarten: Reddit/Foren-Zitate über Aggregatoren, Hacker News, Kaggle-Diskussionen, LinkedIn-Fachposts, kuratierte Uni-Ressourcenlisten (GMU Infoguide, Morrison-Lab, Statology, learnwithpath).</p>
+<h2>Top 5</h2>
+<h3>1. StatQuest with Josh Starmer — Basis bis sehr fortgeschritten</h3>
+<ul>
+  <li><strong>Kanal:</strong> <a href="https://www.youtube.com/@statquest">https://www.youtube.com/@statquest</a></li>
+  <li><strong>Spanne:</strong> Histogramm/Mittelwert/Normalverteilung → Konfidenzintervalle, t-Test, Regression, MLE → MCMC, Bayes, neuronale Netze. Deckt KM5 bis weit über KM9.</li>
+  <li><strong>Community:</strong> In Data-Science-Threads meistgenannter Statistik-Kanal — Zitate: „life saver", „second to none", „the MVP for absolute beginners"; Hacker News: „To this day I haven't found a teacher who could express complex ideas as clearly and concisely as Starmer does". Einhelliger Einwand: Konzept-Bibliothek statt kompletter Kurs — Aufgaben daneben nötig.</li>
+  <li><strong>Einstieg:</strong> Playlist <em>Statistics Fundamentals</em>.</li>
+</ul>
+<h3>2. MarinStatsLectures (Mike Marin, UBC) — Basis bis Mittelstufe, mit R</h3>
+<ul>
+  <li><strong>Kanal:</strong> <a href="https://www.youtube.com/@marinstatslectures">https://www.youtube.com/@marinstatslectures</a></li>
+  <li><strong>Spanne:</strong> Deskriptive Statistik, Verteilungen (KM5) → Inferenz (KM6) → Regression (KM7), durchgehend mit R-Demos; echte UBC-Vorlesungen (SPPH400).</li>
+  <li><strong>Community:</strong> In Lern-Roadmaps fast immer neben Khan Academy und StatQuest gelistet; Uni-Kurs-Herkunft und konzeptioneller (statt formelgetriebener) Stil werden hervorgehoben (Statology „7 Best", diverse GitHub-Roadmaps).</li>
+  <li><strong>Einstieg:</strong> Playlist <em>Statistics Course for Beginners</em>.</li>
+  <li><strong>Anmerkung:</strong> R-Fokus passt direkt zum PMM-Unterricht — Erst-Kandidat.</li>
+</ul>
+<h3>3. Harvard Stat 110 (Joe Blitzstein) — sehr fortgeschritten</h3>
+<ul>
+  <li><strong>Kanal:</strong> <a href="https://www.youtube.com/@harvard">https://www.youtube.com/@harvard</a>(Playlist <em>Stat 110</em>) · Kursseite: <a href="https://projects.iq.harvard.edu/stat110/home">https://projects.iq.harvard.edu/stat110/home</a></li>
+  <li><strong>Spanne:</strong> Vollständige Wahrscheinlichkeitsvorlesung (34 Vorträge) inkl. Buch (Blitzstein &amp; Hwang, frei) — die rigorose Basis hinter KM6/KM9 (Schätzen, Verteilungstheorie, Bayes).</li>
+  <li><strong>Community:</strong> Seltene Foren-Einstimmigkeit: „the single best probability course on the internet", „the gold-standard probability course, free" (Roadmaps, LinkedIn, Reddit); gelobt werden die „story proofs" (Intuition vor Formalismus).</li>
+  <li><strong>Einstieg:</strong> Lecture 1 (Probability and Counting).</li>
+</ul>
+<h3>4. jbstatistics (Jeremy Balka) — Basis bis Mittelstufe, prüfungsnah</h3>
+<ul>
+  <li><strong>Kanal:</strong> <a href="https://www.youtube.com/@jbstatistics">https://www.youtube.com/@jbstatistics</a></li>
+  <li><strong>Spanne:</strong> Verteilungen, Stichprobenverteilungen, Konfidenzintervalle, Hypothesentests, ANOVA, Regression — die Mechanik von KM5–KM7.</li>
+  <li><strong>Community:</strong> Uni-Kanallisten: „concise, accurate introductory probability and inference" (Morrison-Lab, GMU Infoguide); Nutzer nutzen ihn, um „the mechanics behind confidence intervals, hypothesis tests, ANOVA or regression" festzuzurren.</li>
+  <li><strong>Einstieg:</strong> Playlist <em>Confidence Intervals</em> oder <em>Hypothesis Testing</em>.</li>
+</ul>
+<h3>5. 3Blue1Brown (Grant Sanderson) — Intuition, Basis bis fortgeschritten</h3>
+<ul>
+  <li><strong>Kanal:</strong> <a href="https://www.youtube.com/@3blue1brown">https://www.youtube.com/@3blue1brown</a></li>
+  <li><strong>Spanne:</strong> Animiertes Konzeptverständnis: Bayes („the geometry of changing beliefs"), CLT, z-Scores, „What even IS probability?".</li>
+  <li><strong>Community:</strong> Reddit/Astral Codex Ten: „it does a great job introducing ideas like Bayes theorem at an intro college level" — der Bayes-Video- Goldstandard. Vorbehalt: kein vollständiger Kurs, sondern der Intuition-Builder <em>neben</em> einem der anderen vier.</li>
+  <li><strong>Einstieg:</strong> Video <em>Bayes theorem, the geometry of changing beliefs</em>.</li>
+</ul>
+<h2>Nahe dran / Sonderinteresse</h2>
+<table>
+<thead><tr>
+<th scope="col">Kanal</th>
+<th scope="col">Spanne</th>
+<th scope="col">Community-Stimme</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><a href="https://www.youtube.com/@zedstatistics">zedstatistics</a> (Justin Zeltzer)</td>
+<td>Basis–Mittel, stark bei Regression/Ökonometrie (KM7)</td>
+<td>Kaggle/LinkedIn: „made me learn statistics in a very easy way"; „Teach me STATISTICS in half an hour" wird überall empfohlen</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/@BrandonFoltz">Brandon Foltz</a> (Statistics 101)</td>
+<td>Basis–GLM, langsam &amp; geduldig</td>
+<td>Uni-Listen: „traditional, slow, and encouraging professor"; Achtung: letzte Aktivität 1–3 Jahre zurück</td>
+</tr>
+<tr>
+<td><a href="https://www.youtube.com/user/vonjd">vonjd</a> — Prof. Holger von Jouanne-Diedrich</td>
+<td>Einzelfälle: Quant Finance, KI, R (deutsch)</td>
+<td>Keine Kanal-Reputation, aber Foren-Größe: Top-Nutzer Quant StackExchange (User #12), Autor des OneR-R-Pakets, Blog <em>Learning Machines</em> (blog.ephorie.de; Kategorien Statistics/Learning R). Kanal klein &amp; episodisch („Reich durch Mathe", KI-Vortrag) — Einzellinks lohnen, kein Kursersatz</td>
+</tr>
+</tbody>
+</table>
+<h2>Deutschsprachige Ergänzung (Software-orientiert)</h2>
+<ul>
+  <li><strong>Statistik am PC</strong> (Björn Walther) — <a href="https://www.youtube.com/@StatistikamPC_BjoernWalther">https://www.youtube.com/@StatistikamPC_BjoernWalther</a>: größter deutschsprachiger Statistikkanal (~800 Tutorials, R/SPSS/Excel); in Uni-Wikis (Hildesheim) und Literaturlisten verlinkt.</li>
+  <li><strong>DATAtab Deutsch</strong> — kurze Konzeptclips, deutsche Auskopplung des Software-Anbieters (seit 2023).</li>
+  <li><strong>Statistik-Akademie</strong> (Daniela Keller) — deutsch, Grundlagen; in Uni-Literaturlisten (Göttingen) empfohlen.</li>
+</ul>
+<h2>Zuordnung zu Kompetenzmodulen (grob)</h2>
+<table>
+<thead><tr>
+<th scope="col">Stufe</th>
+<th scope="col">Kanäle</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>KM5 (Verteilungen, Schätzer)</td>
+<td>MarinStatsLectures, jbstatistics, StatQuest (<em>Statistics Fundamentals</em>)</td>
+</tr>
+<tr>
+<td>KM6 (Inferenz, Darstellung)</td>
+<td>jbstatistics, StatQuest, MarinStatsLectures</td>
+</tr>
+<tr>
+<td>KM7 (Tests, Regression)</td>
+<td>StatQuest, zedstatistics, Brandon Foltz</td>
+</tr>
+<tr>
+<td>KM9/fortgeschritten (Bayes, MCMC, ML)</td>
+<td>Stat 110, StatQuest, 3Blue1Brown</td>
+</tr>
+</tbody>
+</table>
+<h2>Pflege</h2>
+<p>Neue Kanäle oder Playlist-Änderungen: <strong>nur hier</strong> eintragen — die Matrix bekommt keine KM-Zeilen dazu, nur diesen einen Pointer. Kanalaktivität prüfen (Beispiel: Brandon Foltz dormat), bevor ein Kanal in eine Lesson eingebaut wird.</p>
+</main>
+
+</body>
+</html>
