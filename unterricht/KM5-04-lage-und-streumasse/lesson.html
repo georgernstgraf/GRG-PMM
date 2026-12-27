@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion KM5-04 — Lage- &amp; Streumaße</title>
+<script>(function(){var s=location.pathname.split("/");s.pop();(function t(){if(!s.length)return;var r=s.join("/")+"/",e=document.createElement("script");e.src=r+"assets/loader.js";e.setAttribute("data-css","lesson.css");e.setAttribute("data-js","quiz.js,theme.js");e.onerror=function(){s.pop();t()};e.onload=function(){if(!window.__SITE_ROOT__){s.pop();t()}};document.head.appendChild(e)})()})();</script>
+
+</head>
+<body>
+
+<header class="meta">
+  <button type="button" class="theme-toggle" id="theme-toggle"
+          aria-pressed="false">Dunkel</button>
+  <span class="kicker">Lektion KM5-04 · Lage- &amp; Streumaße</span>
+  <h1>Lage- und Streumaße: die Mitte, der Schwanz und der Ausreißer</h1>
+  <p class="subtitle">Modus, Schiefe und Robustheit — was SA-03 eingeführt hat,
+  hier vertieft an drei Wartezeit-Gruppen.</p>
+</header>
+
+<div class="callout tipp">
+  <span class="label">Lektüre</span>
+  <p>NIST/SEMATECH e-Handbook of Statistical Methods (englisch),
+     <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm">Kap. 1.3.5.11 Measures of Skewness and Kurtosis</a>
+     — lies das Kapitel vor der Aufgabe. Es erklärt, was Schiefe misst und
+     warum extreme Werte auch Schiefe-Maße verzerren.</p>
+  <p>Wiederholung: <a href="../SA-03-daten-einlesen-deskriptiv/lesson.html">Lektion
+     SA-03 — Daten einlesen &amp; deskriptive Statistik</a> (Lagemaße,
+     Streuungsmaße, Boxplot). Diese Lektion baut darauf auf. Die neue Datei
+     liegt in <a href="daten/wartezeiten.csv">daten/wartezeiten.csv</a>
+     (Herkunft: <a href="daten/README.md">daten/README.md</a>).</p>
+</div>
+
+<section>
+  <div class="baustein">Einstiegsfrage</div>
+  <p>Drei Teams bearbeiten denselben Auftragstyp. In
+  <code>daten/wartezeiten.csv</code> stehen 35 gemessene Bearbeitungsdauern
+  in Minuten. Team A und Team B melden beide exakt denselben Mittelwert:
+  <strong>50 Minuten</strong>. Team C meldet Mittelwert <strong>54,2</strong>,
+  Median <strong>50</strong>.</p>
+  <p><strong>Sind A und B wirklich gleich schnell und gleich verlässlich?
+  Und arbeitet C wirklich langsamer als die beiden?</strong></p>
+  <p>Drei Zahlen, drei Kennzahlen, ein scheinbarer Widerspruch. Heute klären
+  wir, was ein Modus aussagt, was das Verhältnis von Mittelwert und Median
+  über die Form verrät — und welche Kennzahlen ein einzelner Ausreißer
+  kaltlässt.</p>
+</section>
+
+<section>
+  <div class="baustein">Ziel-Artefakt</div>
+  <p>Das ist die Tabelle, die am Ende der Stunde steht:</p>
+<pre>
+warte |&gt;
+  group_by(gruppe) |&gt;
+  summarise(
+    n      = n(),
+    mittel = mean(dauer_min),
+    median = median(dauer_min),
+    sd     = sd(dauer_min),
+    iqr    = IQR(dauer_min)
+  )
+<span class="cmt"># → A: n 10 · mittel 50.0 · median 50 · sd  1.15 · iqr  1.5
+#   B: n 10 · mittel 50.0 · median 50 · sd 17.82 · iqr 17.5
+#   C: n 15 · mittel 54.2 · median 50 · sd 18.31 · iqr  2.5</span>
+</pre>
+  <p>Drei Zeilen, drei Geschichten: gleiche Lage bei A und B, aber ganz
+  verschiedene Streuung; ein schiefer Ausreißer bei C; und jedes Mal ist die
+  Wahl der Kennzahl eine fachliche Entscheidung. Der Win von heute: Du kannst
+  jede dieser Zahlen erklären und weißt, welche davon ein Ausreißer nicht
+  bewegt.</p>
+</section>
+
+<section>
+  <h2>Schritt 1 — Der Datensatz: erst schauen, dann rechnen</h2>
+  <p>Die Datei liegt in <code>daten/</code> neben dieser Lektion. Setze dein
+  Arbeitsverzeichnis auf den Lektionsordner (oder öffne ihn als
+  RStudio-Projekt) — dann funktionieren alle Pfade unten. Lies ein und mach
+  den Erstblick aus SA-03:</p>
+<pre>
+library(tidyverse)
+
+warte &lt;- read_csv("daten/wartezeiten.csv")
+glimpse(warte)
+<span class="cmt"># → 35 Zeilen, 2 Spalten
+#   gruppe    &lt;chr&gt;  Text: A, B, C
+#   dauer_min &lt;dbl&gt;  Zahl: Bearbeitungsdauer in Minuten</span>
+
+count(warte, gruppe)
+<span class="cmt"># → A: 10 · B: 10 · C: 15</span>
+</pre>
+  <p>Zwei Spalten, 35 Zeilen: <code>gruppe</code> ist Text,
+  <code>dauer_min</code> ist eine Zahl. Mehr braucht es nicht. Die
+  Bearbeitungsdauern sind in ganzen Minuten erfasst — deshalb kommen Werte
+  mehrfach vor. Genau das macht den <strong>Modus</strong> gleich sinnvoll.</p>
+  <p>Die drei Gruppen sind bewusst verschieden gebaut: A eng um 50,
+  B ebenfalls um 50, aber weit gestreut, C mit einem Wert, der weit
+  ausreißt. Dieses eine Muster erklären wir jetzt Stück für Stück.</p>
+
+  <div class="callout tipp">
+    <span class="label">Merke</span>
+    <p>Die Spalte <code>gruppe</code> ist Text und taugt nur zum Gruppieren.
+    Rechnen (Mittelwert, Streuung, Modus) tust du immer auf der Zahlenspalte
+    <code>dauer_min</code>. Verwechselst du die beiden, liefert R entweder
+    <code>NA</code> oder eine Warnung.</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: datensatz-wartezeiten">
+    <fieldset class="frage">
+      <legend class="frage-text">Was zeigt <code>glimpse(warte)</code> für
+      diesen Datensatz? (Zwei Aussagen stimmen.)</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q1" value="0" data-richtig data-grund="Richtig — im Erstblick steht dauer_min als &lt;dbl&gt;, also als Dezimalzahl."> dauer_min ist als &lt;dbl&gt; (Zahl) gespeichert</label>
+        <label><input type="checkbox" name="km5-04-q1" value="1" data-richtig data-grund="Richtig — gruppe ist &lt;chr&gt;, also Text mit den Ausprägungen A, B und C."> gruppe ist als &lt;chr&gt; (Text) gespeichert</label>
+        <label><input type="checkbox" name="km5-04-q1" value="2" data-grund="Falsch — die Datei hat 35 Zeilen: 10 in A, 10 in B und 15 in C."> Die Datei enthält 120 Messzeilen</label>
+        <label><input type="checkbox" name="km5-04-q1" value="3" data-grund="Falsch — dauer_min ist laut glimpse() &lt;dbl&gt;; als Text gelesen wäre es &lt;chr&gt; und mean() würde scheitern."> dauer_min wurde als Text eingelesen</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Was liefert <code>count(warte, gruppe)</code>?
+      (Zwei Aussagen stimmen.)</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q2" value="0" data-richtig data-grund="Richtig — count() zählt die Zeilen je Gruppe: A und B haben je 10 Werte."> Gruppe A und Gruppe B haben je 10 Beobachtungen</label>
+        <label><input type="checkbox" name="km5-04-q2" value="1" data-richtig data-grund="Richtig — 10 + 10 + 15 = 35 Beobachtungen insgesamt."> Insgesamt enthält die Datei 35 Beobachtungen</label>
+        <label><input type="checkbox" name="km5-04-q2" value="2" data-grund="Falsch — Gruppe C hat 15 Beobachtungen, mehr als A oder B."> Gruppe C hat 10 Beobachtungen</label>
+        <label><input type="checkbox" name="km5-04-q2" value="3" data-grund="Falsch — die Datei hat zwei Spalten (gruppe, dauer_min), nicht drei numerische."> Die Datei enthält drei numerische Spalten</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 2 — Modus: das dritte Lagemaß</h2>
+  <p>SA-03 hat Mittelwert und Median eingeführt. Es gibt ein drittes
+  Lagemaß: den <strong>Modus</strong> (auch Modalwert) — den Wert, der in den
+  Daten am häufigsten vorkommt. Er ist besonders dann nützlich, wenn sich
+  Werte wiederholen: bei ganzen Minuten, Stückzahlen, Kategorien.</p>
+  <p>In R gibt es dafür keine eigene Funktion im Basisumfang, die den
+  häufigsten Wert zurückgibt. Du zählst selbst — mit <code>table()</code>:</p>
+<pre>
+table(warte$dauer_min[warte$gruppe == "C"])
+<span class="cmt"># → 45  47  48  49  50  51  52  53  120
+#     1   1   2   2   4   2   1   1    1</span>
+
+names(which.max(table(warte$dauer_min[warte$gruppe == "C"])))
+<span class="cmt"># → "50" — der Wert mit der größten Häufigkeit</span>
+</pre>
+  <p><code>table()</code> zählt, wie oft jeder Wert vorkommt. In Gruppe C
+  kommt <strong>50 viermal</strong> vor, kein anderer Wert häufiger — der
+  Modus ist 50. <code>which.max()</code> findet die größte Häufigkeit,
+  <code>names()</code> liefert den Wert dazu.</p>
+  <p>Bei Gruppe B ist es anders:</p>
+<pre>
+table(warte$dauer_min[warte$gruppe == "B"])
+<span class="cmt"># → 20 30 40 45 48 52 55 60 70 80 — jeder Wert kommt 1-mal vor</span>
+</pre>
+  <p>Bei Gruppe B sind alle zehn Werte verschieden. Jeder hat die Häufigkeit
+  1 — ein Modus würde dort nichts unterscheiden. Deshalb sagt man: Bei
+  kontinuierlichen oder fein gerundeten Messreihen ohne Wiederholungen ist
+  der Modus <strong>nicht aussagekräftig</strong>.</p>
+
+  <div class="callout achtung">
+    <span class="label">Achtung: <code>mode()</code> ist nicht der Modus</span>
+    <p>Der Name täuscht: <code>mode(x)</code> liefert in R den
+    <strong>Datentyp</strong> (<code>"numeric"</code>), nicht den häufigsten
+    Wert. Den Modus berechnest du dir über
+    <code>table()</code> und <code>which.max()</code> — oder du schreibst dir
+    eine kleine Hilfsfunktion.</p>
+  </div>
+  <p>Und noch ein Unterschied zu SA-03: <code>summary()</code> zeigt Minimum,
+  Q1, Median, Mittelwert, Q3 und Maximum — den Modus listet es
+  <strong>nicht</strong> auf. Wenn du ihn brauchst, zählst du mit
+  <code>table()</code>.</p>
+
+  <div class="quiz" data-titel="Quiz: modus">
+    <fieldset class="frage">
+      <legend class="frage-text">Welcher R-Aufruf liefert den häufigsten Wert
+      einer Zahlenreihe <code>x</code>?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q3" value="0" data-richtig data-grund="Richtig — table(x) zählt die Häufigkeiten, which.max() sucht die größte, names() liefert den Wert dazu."> <code>names(which.max(table(x)))</code></label>
+        <label><input type="checkbox" name="km5-04-q3" value="1" data-grund="Falsch — mode(x) liefert den Datentyp der Reihe, z. B. &quot;numeric&quot;, nicht den häufigsten Wert."> <code>mode(x)</code></label>
+        <label><input type="checkbox" name="km5-04-q3" value="2" data-grund="Falsch — mean(x) berechnet den Mittelwert (Summe durch Anzahl), nicht den häufigsten Wert."> <code>mean(x)</code></label>
+        <label><input type="checkbox" name="km5-04-q3" value="3" data-grund="Falsch — median(x) liefert den mittleren Wert der sortierten Liste, nicht den Modus."> <code>median(x)</code></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zum Modus in diesem Datensatz
+      stimmen? (Zwei Aussagen stimmen.)</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q4" value="0" data-richtig data-grund="Richtig — 50 kommt in Gruppe C viermal vor, kein anderer Wert häufiger; der Modus ist 50."> In Gruppe C ist 50 der Modus (4 von 15 Werten)</label>
+        <label><input type="checkbox" name="km5-04-q4" value="1" data-richtig data-grund="Richtig — in Gruppe B sind alle Werte verschieden; jeder hat Häufigkeit 1, ein Modus wäre willkürlich."> In Gruppe B gibt es keinen ausgezeichneten Modus</label>
+        <label><input type="checkbox" name="km5-04-q4" value="2" data-grund="Falsch — Modus und Median sind verschiedene Lagemaße; der Modus muss nicht mit dem Median übereinstimmen."> Der Modus ist immer gleich dem Median</label>
+        <label><input type="checkbox" name="km5-04-q4" value="3" data-grund="Falsch — summary() zeigt Min, Q1, Median, Mean, Q3 und Max, aber keine Modus-Zeile."> <code>summary()</code> listet den Modus in einer eigenen Zeile</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 3 — Schiefe: der Schwanz zieht den Mittelwert</h2>
+  <p>Mittelwert und Median beschreiben beide die Lage. Ihr Verhältnis
+  verrät zusätzlich die <strong>Form</strong> der Verteilung:
+  <strong>Schiefe</strong> (skewness) heißt, dass ein Schwanz länger ist als
+  der andere.</p>
+  <table>
+    <tr><th>Vergleich</th><th>Form</th><th>Typisches Beispiel</th></tr>
+    <tr><td>Mittel ≈ Median</td><td>symmetrisch</td>
+        <td>Messrauschen, Körpergröße</td></tr>
+    <tr><td>Mittel &gt; Median</td><td><strong>rechtssteil</strong> (right-skewed) —
+        langer Schwanz rechts</td>
+        <td>Einkommen, Wartezeiten mit Störung</td></tr>
+    <tr><td>Mittel &lt; Median</td><td><strong>linkssteil</strong> (left-skewed) —
+        langer Schwanz links</td>
+        <td>Prüfungsnoten mit wenigen sehr schlechten</td></tr>
+  </table>
+
+  <div class="callout tipp">
+    <span class="label">Eselsbrücke: der Schwanz zieht den Mittelwert</span>
+    <p>Stell dir den Mittelwert als Schwerpunkt einer Balkenwaage vor. Liegt
+    ein langer Schwanz rechts, zieht er den Schwerpunkt nach rechts: dann ist
+    der Mittelwert <strong>größer</strong> als der Median — die Verteilung
+    heißt <strong>rechtssteil</strong>. Liegt der Schwanz links, ist der
+    Mittelwert <strong>kleiner</strong> als der Median — <strong>linkssteil</strong>.
+    Der Median zählt nur Positionen und rührt sich kaum.</p>
+  </div>
+
+  <p>Schau auf Gruppe C. Dort gilt:</p>
+<pre>
+c_werte &lt;- warte$dauer_min[warte$gruppe == "C"]
+mean(c_werte)      <span class="cmt"># → 54.2</span>
+median(c_werte)    <span class="cmt"># → 50</span>
+
+summary(c_werte)
+<span class="cmt"># → Min. 45.0 · 1st Qu. 48.5 · Median 50.0
+#   Mean 54.2 · 3rd Qu. 51.0 · Max. 120.0</span>
+</pre>
+  <p>Mittelwert 54,2 liegt über Median 50 — also <strong>Mittel &gt; Median</strong>,
+  also <strong>rechtssteil</strong>. Der lange Schwanz besteht hier aus einem
+  einzigen Wert: 120. Und jetzt der Gegencheck bei A und B:</p>
+<pre>
+a &lt;- warte$dauer_min[warte$gruppe == "A"]
+b &lt;- warte$dauer_min[warte$gruppe == "B"]
+c(mean(a), median(a))   <span class="cmt"># → 50 50 — symmetrisch</span>
+c(mean(b), median(b))   <span class="cmt"># → 50 50 — ebenfalls symmetrisch</span>
+</pre>
+  <p>Bei A und B fallen Mittelwert und Median zusammen — nach der
+  Schwanz-Regel sind beide symmetrisch. Dass B trotzdem ganz anders streut
+  als A, ist eine Frage der Streuung (Schritt 5), nicht der Lage.</p>
+
+  <p><strong>Alltagsbeispiel:</strong> Neun Angestellte verdienen je 3 000 €,
+  ein Chef 30 000 €. Der Mittelwert ist
+  (9 · 3 000 + 30 000) / 10 = <strong>5 700 €</strong>, der Median
+  <strong>3 000 €</strong>. Mittel &gt; Median: rechtssteil. Der eine Chef
+  zieht den Mittelwert nach oben; der Median beschreibt die typische
+  Angestellte besser.</p>
+
+  <div class="quiz" data-titel="Quiz: schiefe">
+    <fieldset class="frage">
+      <legend class="frage-text">Gruppe C hat <code>mean = 54,2</code> und
+      <code>median = 50</code>. Welche zwei Aussagen stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q5" value="0" data-richtig data-grund="Richtig — der Ausreißer 120 liegt rechts und zieht den Mittelwert über den Median; die Verteilung ist rechtssteil."> Der Ausreißer 120 liegt rechts und zieht den Mittelwert über den Median</label>
+        <label><input type="checkbox" name="km5-04-q5" value="1" data-richtig data-grund="Richtig — der Median ist der mittlere Wert der sortierten Liste und bleibt bei 50, weil die mittleren Werte um 50 liegen."> Der Median bleibt bei 50, weil die mittleren sortierten Werte um 50 liegen</label>
+        <label><input type="checkbox" name="km5-04-q5" value="2" data-grund="Falsch — Mittel &gt; Median bedeutet rechtssteil, nicht linkssteil; der Schwanz liegt rechts."> Gruppe C ist linkssteil, weil der Mittelwert größer als der Median ist</label>
+        <label><input type="checkbox" name="km5-04-q5" value="3" data-grund="Falsch — Sortieren ändert die Lage nicht; mean und median bleiben, wie sie sind."> Mittelwert und Median werden gleich, sobald man die Werte sortiert</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Verknüpfungen von Mittelwert und
+      Median mit der Schiefe stimmen? (Drei Aussagen stimmen.)</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q6" value="0" data-richtig data-grund="Richtig — liegen Mittel und Median beieinander, ist die Verteilung symmetrisch."> Mittel ≈ Median → symmetrische Verteilung</label>
+        <label><input type="checkbox" name="km5-04-q6" value="1" data-richtig data-grund="Richtig — Mittel &gt; Median heißt rechtssteil: der rechte Schwanz zieht den Mittelwert nach oben."> Mittel &gt; Median → rechtssteil</label>
+        <label><input type="checkbox" name="km5-04-q6" value="2" data-richtig data-grund="Richtig — Mittel &lt; Median heißt linkssteil: der linke Schwanz zieht den Mittelwert nach unten."> Mittel &lt; Median → linkssteil</label>
+        <label><input type="checkbox" name="km5-04-q6" value="3" data-grund="Falsch — Mittel &gt; Median ist rechtssteil; linkssteil wäre Mittel &lt; Median."> Mittel &gt; Median → linkssteil</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Eine Gehaltsliste hat Median 3 000 € und
+      Mittelwert 5 700 €. Was folgt?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q7" value="0" data-richtig data-grund="Richtig — Mittel &gt; Median heißt rechtssteil; wenige sehr hohe Gehälter ziehen den Mittelwert nach oben."> Die Verteilung ist rechtssteil — wenige sehr hohe Werte ziehen den Mittelwert nach oben</label>
+        <label><input type="checkbox" name="km5-04-q7" value="1" data-grund="Falsch — linkssteil wäre Mittel &lt; Median; hier ist der Mittelwert größer als der Median."> Die Verteilung ist linkssteil — wenige sehr niedrige Werte ziehen den Mittelwert nach unten</label>
+        <label><input type="checkbox" name="km5-04-q7" value="2" data-grund="Falsch — bei symmetrischer Verteilung lägen Mittel und Median nahe beieinander, nicht 2 700 € auseinander."> Die Verteilung ist symmetrisch — Mittel und Median liegen nur zufällig auseinander</label>
+        <label><input type="checkbox" name="km5-04-q7" value="3" data-grund="Falsch — der Median 3 000 € ist kleiner als der Mittelwert 5 700 €, nicht größer."> Der Median ist größer als der Mittelwert, weil Gehälter nach oben offen sind</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 4 — Robustheit: ein Ausreißer und seine Wirkung</h2>
+  <p>Der Wert 120 in Gruppe C ist ein <strong>Ausreißer</strong>: Er liegt
+  weit weg von den übrigen 14 Werten (45 bis 53). Was passiert, wenn wir ihn
+  aus der Rechnung nehmen? Nicht gelöscht aus den Daten — nur zum Vergleich
+  herausgenommen:</p>
+<pre>
+c_ohne &lt;- c_werte[c_werte != 120]
+
+c(mean = mean(c_werte), mean_ohne = mean(c_ohne))
+<span class="cmt"># → mean 54.2 · mean_ohne 49.5</span>
+
+c(median = median(c_werte), median_ohne = median(c_ohne))
+<span class="cmt"># → median 50 · median_ohne 50</span>
+
+c(sd = round(sd(c_werte), 2), sd_ohne = round(sd(c_ohne), 2))
+<span class="cmt"># → sd 18.31 · sd_ohne 2.07</span>
+
+c(iqr = IQR(c_werte), iqr_ohne = IQR(c_ohne))
+<span class="cmt"># → iqr 2.5 · iqr_ohne 2.5</span>
+</pre>
+  <p>Ein einziger von 15 Werten hebt den Mittelwert um 4,7 Minuten
+  (49,5 → 54,2). Der Median bleibt bei 50. Die Standardabweichung springt von
+  2,07 auf 18,31 — fast das Neunfache; der IQR bleibt exakt bei 2,5. Auch
+  Varianz und Spannweite reagieren heftig: <code>var</code> steigt von 4,27
+  auf 335,31, die Spannweite von 8 auf 75.</p>
+
+  <table>
+    <tr><th>Maß</th><th>Mit 120</th><th>Ohne 120</th><th>Reaktion</th></tr>
+    <tr><td>Mittelwert</td><td>54,20</td><td>49,50</td><td>empfindlich</td></tr>
+    <tr><td>Median</td><td>50</td><td>50</td><td><strong>robust</strong></td></tr>
+    <tr><td>Standardabweichung</td><td>18,31</td><td>2,07</td><td>empfindlich</td></tr>
+    <tr><td>IQR</td><td>2,5</td><td>2,5</td><td><strong>robust</strong></td></tr>
+    <tr><td>Varianz</td><td>335,31</td><td>4,27</td><td>empfindlich</td></tr>
+    <tr><td>Spannweite</td><td>75</td><td>8</td><td>empfindlich</td></tr>
+  </table>
+
+  <p><strong>Warum ist das so?</strong> Median und IQR sind
+  <em>Positionsmaße</em>: Sie schauen auf die sortierte Liste und interessieren
+  sich für die mittleren Werte. Ein Ausreißer am Rand verschiebt seine
+  Position, aber nicht die Mitte. Mittelwert, Varianz und
+  Standardabweichung verrechnen dagegen <em>jeden</em> Wert; die Varianz
+  quadriert die Abweichung sogar. Ein Wert weit draußen zählt dadurch
+  überproportional stark. Die Spannweite nutzt nur das Minimum und das
+  Maximum — deshalb genügt ein extremer Wert, um sie aufzublähen.</p>
+
+  <p>Der Boxplot zeigt genau diese Aufteilung:</p>
+<pre>
+ggplot(warte, aes(x = gruppe, y = dauer_min)) +
+  geom_boxplot()
+</pre>
+  <p>Der Kasten reicht von Q1 bis Q3 — seine Breite ist der IQR. Der Strich
+  im Kasten ist der Median. Bei Gruppe C erscheint 120 als einzelner Punkt
+  weit über dem Kasten; die Boxplot-Schranke Q3 + 1,5 · IQR liegt bei
+  51 + 1,5 · 2,5 = 54,75. Die übrigen Werte von C liegen zwischen 45 und 53,
+  die Box ist mit einem IQR von 2,5 schmal.</p>
+
+  <div class="callout achtung">
+    <span class="label">Ausreißer nicht einfach löschen</span>
+    <p>Robust heißt nicht „unwichtig". Bevor du einen Ausreißer entfernst,
+    prüfst du die Ursache: Messfehler, Tippfehler, Störung — oder ein echtes
+    Ereignis? Wer 120 nur entfernt, weil er den Mittelwert stört, betreibt
+    Datenkosmetik. Sauber berichten heißt: Median und IQR nennen und den
+    Ausreißer getrennt erwähnen.</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: robustheit">
+    <fieldset class="frage">
+      <legend class="frage-text">Du entfernst in Gruppe C den Wert 120.
+      Welche Kennzahlen bleiben (praktisch) gleich?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q8" value="0" data-richtig data-grund="Richtig — Median bleibt 50 und IQR bleibt 2,5; beide sind Positionsmaße und reagieren kaum auf einen Ausreißer."> Median und IQR</label>
+        <label><input type="checkbox" name="km5-04-q8" value="1" data-grund="Falsch — der Mittelwert fällt von 54,2 auf 49,5 und sd von 18,31 auf 2,07; beide sind empfindlich."> Mittelwert und Standardabweichung</label>
+        <label><input type="checkbox" name="km5-04-q8" value="2" data-grund="Falsch — die Varianz fällt von 335,31 auf 4,27 und die Spannweite von 75 auf 8; beide reagieren stark."> Varianz und Spannweite</label>
+        <label><input type="checkbox" name="km5-04-q8" value="3" data-grund="Falsch — der IQR bleibt gleich, aber der Mittelwert ändert sich von 54,2 auf 49,5."> Mittelwert und IQR</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Warum sind Median und IQR robuster als
+      <code>sd()</code> und Spannweite? (Zwei Aussagen stimmen.)</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q9" value="0" data-richtig data-grund="Richtig — Median und IQR schauen auf Positionen in der sortierten Liste; ein Ausreißer am Rand verschiebt sie kaum."> Median und IQR zählen Positionen in der sortierten Liste</label>
+        <label><input type="checkbox" name="km5-04-q9" value="1" data-richtig data-grund="Richtig — der IQR ist Q3 − Q1 und damit die Spannweite der mittleren 50 % der Werte."> Der IQR betrachtet nur die mittleren 50 % der Werte</label>
+        <label><input type="checkbox" name="km5-04-q9" value="2" data-grund="Falsch — die Spannweite hängt nur an Min und Max; ein extremer Wert reicht, um sie aufzublähen."> Die Spannweite ist robust, weil sie nur zwei Werte braucht</label>
+        <label><input type="checkbox" name="km5-04-q9" value="3" data-grund="Falsch — die Quadrierung verstärkt große Abweichungen; sd reagiert deshalb empfindlich auf Ausreißer."> <code>sd()</code> ist robust, weil die Quadrierung kleine Abweichungen dämpft</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 5 — Streuungsmaße im Vergleich: var, sd, Spannweite, IQR</h2>
+  <p>Lage allein täuscht. A und B haben beide Mittelwert 50 und Median 50 —
+  sind sie deshalb gleich? Schau auf die Streuung:</p>
+<pre>
+c(mean(a), mean(b))   <span class="cmt"># → 50 50 — gleiche Lage</span>
+c(sd(a), sd(b))       <span class="cmt"># → 1.1547 17.8201</span>
+c(IQR(a), IQR(b))     <span class="cmt"># → 1.5 17.5</span>
+c(var(a), var(b))     <span class="cmt"># → 1.3333 317.5556</span>
+c(diff(range(a)), diff(range(b)))
+<span class="cmt"># → 4 60</span>
+</pre>
+  <p>Beide Gruppen sind symmetrisch um 50 — aber A ist eng (sd 1,15, IQR 1,5),
+  B ist massiv breiter (sd 17,82, IQR 17,5). Derselbe Mittelwert, eine ganz
+  andere Geschichte. Die vier Streuungsmaße zusammengefasst:</p>
+
+  <table>
+    <tr><th>Maß</th><th>R</th><th>A</th><th>B</th><th>C</th><th>Was es misst</th><th>Robust?</th></tr>
+    <tr><td><strong>Varianz</strong></td><td><code>var()</code></td><td>1,33</td><td>317,56</td><td>335,31</td>
+        <td>mittlere quadrierte Abweichung, Einheit min²</td><td>nein</td></tr>
+    <tr><td><strong>Standardabweichung</strong></td><td><code>sd()</code></td><td>1,15</td><td>17,82</td><td>18,31</td>
+        <td>Wurzel der Varianz, wieder in Minuten</td><td>nein</td></tr>
+    <tr><td><strong>Spannweite</strong></td><td><code>diff(range())</code></td><td>4</td><td>60</td><td>75</td>
+        <td>Maximum − Minimum</td><td>nein</td></tr>
+    <tr><td><strong>IQR</strong></td><td><code>IQR()</code></td><td>1,5</td><td>17,5</td><td>2,5</td>
+        <td>Q3 − Q1, Spannweite der mittleren 50 %</td><td><strong>ja</strong></td></tr>
+  </table>
+
+  <p><strong>Warum quadriert die Varianz?</strong> Würde man die
+  durchschnittliche Abweichung vom Mittelwert ohne Quadrat bilden, würden
+  sich positive und negative Abweichungen zu null aufheben. Das Quadrat macht
+  alles positiv — kostet aber die Einheit: Minuten werden zu
+  Quadratminuten. Die Wurzel aus der Varianz, die Standardabweichung,
+  bringt dich zurück in die Originaleinheit und ist deshalb die Zahl, die du
+  in der Schichtbesprechung nennst.</p>
+  <p><strong>Der Blick auf C zeigt den Unterschied zwischen den Maßen:</strong>
+  <code>sd</code> = 18,31 und Spannweite = 75 sind riesig — der Ausreißer 120
+  bläht sie auf. Der IQR = 2,5 bleibt klein: Die mittleren 50 % der Werte
+  liegen zwischen Q1 = 48,5 und Q3 = 51, also in einem engen Band um den
+  Median. Bei B dagegen sind sich sd und IQR einig: B ist wirklich breit,
+  nicht nur durch einen einzelnen Extremwert.</p>
+
+  <div class="callout tipp">
+    <span class="label">Merke: zwei Zahlen, ein Bild</span>
+    <p>Berichte nie nur eine Lage-Kennzahl. Nimm mindestens eine Zahl für die
+    Lage und eine für die Streuung. Bei schiefen Daten oder Ausreißern sind
+    <strong>Median + IQR</strong> die ehrlichen Berater; bei symmetrischen,
+    sauberen Daten passt <strong>Mittelwert + sd</strong>. Erst schauen
+    (Histogramm, Boxplot), dann wählen.</p>
+  </div>
+
+  <div class="callout">
+    <span class="label">Ausblick KM5-05: warum n − 1?</span>
+    <p>In der Formel von <code>var()</code> und <code>sd()</code> teilt R
+    durch <code>n − 1</code>, nicht durch <code>n</code> — das ist die
+    Bessel-Korrektur. Warum das bei Stichproben sinnvoll ist und was
+    Parameter und Schätzwert unterscheidet, vertiefen wir in
+    <strong>KM5-05 — Parameter und Schätzwerte</strong>. Für heute genügt:
+    R macht es automatisch richtig, und du weißt, dass es Absicht ist.</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: streuungsmasse">
+    <fieldset class="frage">
+      <legend class="frage-text">Gruppe A und B haben beide Mittelwert 50.
+      Welche Kennzahlen zeigen den Unterschied?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q10" value="0" data-richtig data-grund="Richtig — sd ist 1,15 vs. 17,82 und IQR 1,5 vs. 17,5; die Lage ist gleich, die Streuung ganz verschieden."> sd (1,15 vs. 17,82) und IQR (1,5 vs. 17,5)</label>
+        <label><input type="checkbox" name="km5-04-q10" value="1" data-grund="Falsch — der Median liegt bei beiden Gruppen bei 50, er zeigt den Unterschied nicht."> Nur der Median, weil er bei B anders liegt</label>
+        <label><input type="checkbox" name="km5-04-q10" value="2" data-grund="Falsch — der Modus stammt aus Schritt 2 und beschreibt die Lage, nicht die Breite der Streuung."> Nur der Modus, weil B keinen ausgezeichneten hat</label>
+        <label><input type="checkbox" name="km5-04-q10" value="3" data-grund="Falsch — gleicher Mittelwert schließt verschiedene Streuung nicht aus; genau das zeigen A und B."> Keine, weil gleicher Mittelwert gleiche Streuung bedeutet</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zu den Streuungsmaßen
+      stimmen? (Drei Aussagen stimmen.)</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q11" value="0" data-richtig data-grund="Richtig — var() quadriert die Minuten, daher min²; sd() zieht die Wurzel und ist wieder in Minuten."> <code>var(x)</code> hat die Einheit Minuten², <code>sd(x)</code> wieder Minuten</label>
+        <label><input type="checkbox" name="km5-04-q11" value="1" data-richtig data-grund="Richtig — die Spannweite ist Max − Min; ein einziger extremer Wert verändert sie stark."> Die Spannweite nutzt nur Minimum und Maximum und ist deshalb empfindlich</label>
+        <label><input type="checkbox" name="km5-04-q11" value="2" data-richtig data-grund="Richtig — IQR = Q3 − Q1 ist die Spannweite der mittleren 50 % der Werte."> Der IQR ist die Spannweite der mittleren 50 % der Werte</label>
+        <label><input type="checkbox" name="km5-04-q11" value="3" data-grund="Falsch — Max − Min ist die Spannweite; der IQR ist Q3 − Q1."> IQR = Max − Min</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Gruppe C hat sd = 18,31, IQR = 2,5 und
+      Spannweite = 75. Welche Erklärung passt?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q12" value="0" data-richtig data-grund="Richtig — sd und Spannweite verrechnen den Extremwert 120, der IQR schaut nur auf die mittleren 50 % und bleibt bei 2,5."> sd und Spannweite werden vom Ausreißer 120 aufgebläht, der IQR nicht</label>
+        <label><input type="checkbox" name="km5-04-q12" value="1" data-grund="Falsch — 120 liegt weit außerhalb der mittleren 50 %; diese liegen zwischen Q1 = 48,5 und Q3 = 51."> Der IQR ist groß, weil 120 zu den mittleren 50 % gehört</label>
+        <label><input type="checkbox" name="km5-04-q12" value="2" data-grund="Falsch — sd verrechnet alle Werte; nur Q1 und Q3 den IQR begrenzen. sd ist hier gerade nicht klein."> sd ist klein, weil sd nur Q1 bis Q3 betrachtet</label>
+        <label><input type="checkbox" name="km5-04-q12" value="3" data-grund="Falsch — Spannweite 75 und IQR 2,5 sind verschieden; beide messen unterschiedliche Teile der Verteilung."> Spannweite und IQR müssen immer gleich groß sein</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Warum teilt R in <code>sd()</code> und
+      <code>var()</code> durch <code>n − 1</code> statt durch
+      <code>n</code>?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q13" value="0" data-richtig data-grund="Richtig — das ist die Bessel-Korrektur für Stichproben; warum sie sinnvoll ist, vertieft KM5-05."> Das ist die Bessel-Korrektur für Stichproben; die Begründung folgt in KM5-05</label>
+        <label><input type="checkbox" name="km5-04-q13" value="1" data-grund="Falsch — R kennt den Mittelwert der Daten und rechnet ihn aus; n − 1 hat mit dem Mittelwert-Abzug nichts zu tun."> Weil R den Mittelwert nicht kennt und deshalb einen Wert abzieht</label>
+        <label><input type="checkbox" name="km5-04-q13" value="2" data-grund="Falsch — die Einheit von var() ist min², die von sd() ist min; das hängt an der Wurzel, nicht an n − 1."> Weil dadurch die Einheit von <code>sd()</code> zu Minuten² wird</label>
+        <label><input type="checkbox" name="km5-04-q13" value="3" data-grund="Falsch — n − 1 gewichtet keinen Ausreißer stärker; es korrigiert die Schätzung der Varianz aus einer Stichprobe."> Weil der Ausreißer 120 sonst stärker gewichtet würde</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 6 — Alles zusammen: die Kennzahlen-Tabelle</h2>
+  <p>Jetzt fügen wir die Kennzahlen pro Gruppe in einer Tabelle zusammen.
+  Das ist das Ziel-Artefakt vom Stundenbeginn — plus die Spannweite:</p>
+<pre>
+warte |&gt;
+  group_by(gruppe) |&gt;
+  summarise(
+    n      = n(),
+    mittel = mean(dauer_min),
+    median = median(dauer_min),
+    sd     = sd(dauer_min),
+    iqr    = IQR(dauer_min),
+    spanne = diff(range(dauer_min))
+  )
+<span class="cmt"># → A: 10 | 50.0 | 50 |  1.15 |  1.5 |  4
+#   B: 10 | 50.0 | 50 | 17.82 | 17.5 | 60
+#   C: 15 | 54.2 | 50 | 18.31 |  2.5 | 75</span>
+</pre>
+  <p>Lies die Tabelle wie eine Geschichte: <strong>A</strong> ist eng und
+  symmetrisch um 50 (sd 1,15, IQR 1,5). <strong>B</strong> hat dieselbe Lage,
+  streut aber viel breiter (sd 17,82, IQR 17,5) — hier sind sich beide
+  Streuungsmaße einig. <strong>C</strong> hat Median 50, aber Mittelwert 54,2
+  (rechtssteil); sd 18,31 und Spannweite 75 sind vom Ausreißer 120 getrieben,
+  der IQR 2,5 zeigt das enge Band der mittleren 50 %. Der Modus von C ist 50
+  (Schritt 2); A hat ebenfalls 50 als Modus, B hat keinen ausgezeichneten.</p>
+
+  <div class="callout tipp">
+    <span class="label">Antwort auf die Einstiegsfrage</span>
+    <p><strong>Nein, A und B sind nicht gleich.</strong> Sie haben zwar
+    dieselbe Mitte (Mittel und Median je 50), aber B streut viel breiter:
+    sd 17,82 gegen 1,15 (etwa das 15-Fache), IQR 17,5 gegen 1,5. Für die
+    Schichtbesprechung heißt das: gleicher Mittelwert, ganz anderes Risiko.
+    <strong>Und C ist nicht einfach langsamer:</strong> Der typische Wert
+    (Median) ist auch 50; der Mittelwert 54,2 ist allein durch den einen
+    Ausreißer 120 nach oben gezogen. Wer C beurteilen will, berichtet
+    Median + IQR und nennt den Ausreißer getrennt.</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: kennzahlen-tabelle">
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Zeile der <code>summarise</code>-Tabelle
+      gehört zu Gruppe B?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q14" value="0" data-richtig data-grund="Richtig — B hat n = 10, Mittel 50,0, Median 50, sd 17,82, IQR 17,5 und Spannweite 60."> n = 10 · Mittel 50,0 · Median 50 · sd 17,82 · IQR 17,5</label>
+        <label><input type="checkbox" name="km5-04-q14" value="1" data-grund="Falsch — diese Zeile mit n = 15, Mittel 54,2 und IQR 2,5 gehört zu Gruppe C."> n = 15 · Mittel 54,2 · Median 50 · sd 18,31 · IQR 2,5</label>
+        <label><input type="checkbox" name="km5-04-q14" value="2" data-grund="Falsch — diese enge Zeile mit sd 1,15 und IQR 1,5 gehört zu Gruppe A."> n = 10 · Mittel 50,0 · Median 50 · sd 1,15 · IQR 1,5</label>
+        <label><input type="checkbox" name="km5-04-q14" value="3" data-grund="Falsch — sd 17,82 passt zu B, aber IQR 2,5 gehört zu C; die Zeile mischt zwei Gruppen."> n = 10 · Mittel 50,0 · Median 50 · sd 17,82 · IQR 2,5</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Was ist die Antwort auf die Einstiegsfrage?
+      (Zwei Aussagen stimmen.)</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q15" value="0" data-richtig data-grund="Richtig — A und B haben Mittel und Median je 50, unterscheiden sich aber in sd (1,15 vs. 17,82) und IQR (1,5 vs. 17,5)."> A und B haben dieselbe Lage, aber B streut viel breiter als A</label>
+        <label><input type="checkbox" name="km5-04-q15" value="1" data-richtig data-grund="Richtig — Mittel 54,2 &gt; Median 50 heißt rechtssteil; der Ausreißer 120 zieht den Mittelwert nach oben."> C ist rechtssteil: Der Mittelwert 54,2 liegt über dem Median 50, weil 120 ihn zieht</label>
+        <label><input type="checkbox" name="km5-04-q15" value="2" data-grund="Falsch — C hat denselben Median 50 wie A und B; der höhere Mittelwert kommt vom einzelnen Ausreißer."> C ist wegen des höheren Mittelwerts eindeutig der langsamste Prozess</label>
+        <label><input type="checkbox" name="km5-04-q15" value="3" data-grund="Falsch — der IQR von C ist 2,5, der von B 17,5; C streut in der Mitte schmaler als B."> Der IQR von C zeigt, dass C insgesamt breiter streut als B</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <div class="baustein">Jetzt du! (Interleaving: SA-03 + KM5-02)</div>
+  <ol>
+    <li><strong>Vorhersage zuerst:</strong> Was passiert mit Mittelwert,
+      Median, sd und IQR von Gruppe B, wenn du den größten Wert 80 durch 100
+      ersetzt? Schreibe deine Vermutung auf, bevor du rechnest:
+<pre>
+b_neu &lt;- c(b[b != 80], 100)
+c(mean = mean(b_neu), median = median(b_neu),
+  sd = sd(b_neu), iqr = IQR(b_neu))
+</pre>
+      Welche Kennzahlen bewegen sich deutlich, welche kaum? Begründe mit der
+      Robustheit aus Schritt 4.</li>
+    <li>Zeichne den Boxplot je Gruppe
+      (<code>ggplot(warte, aes(x = gruppe, y = dauer_min)) + geom_boxplot()</code>).
+      <strong>Vorhersage:</strong> Welche Box ist am breitesten, welche am
+      schmalsten? Welcher Punkt fällt auf? Prüfe danach am Plot: Wo liegen
+      die mittleren 50 % von Gruppe C (Q1, Q3)?</li>
+    <li><strong>Vorhersage (Wiederholung aus KM5-02):</strong> Ein Prozess hat
+      p = 0,10 Ausschuss, du prüfst n = 10 Teile. Wie wahrscheinlich sind
+      höchstens 2 Fehler? Schätze zuerst mit dem Kopf, dann rechne mit
+      <code>pbinom(2, 10, 0.10)</code> und vergleiche. Wie unterscheidet sich
+      diese Frage von einer Lage-Kennzahl wie dem Mittelwert?</li>
+  </ol>
+</section>
+
+<section>
+  <div class="baustein">Typische Fehler — die vier Klassiker</div>
+
+  <h3>Fehler 1 — <code>mode()</code> für den Modus halten</h3>
+<pre>
+mode(c_werte)                        <span class="cmt"># ✗ → "numeric" — der Datentyp!</span>
+names(which.max(table(c_werte)))     <span class="cmt"># ✓ → "50" — der Modus</span>
+</pre>
+  <p><code>mode()</code> beantwortet die Frage „Welche Art von Objekt ist
+  das?", nicht „Welcher Wert kommt am häufigsten vor?". Den Modus zählst du
+  mit <code>table()</code> und suchst mit <code>which.max()</code> die größte
+  Häufigkeit.</p>
+
+  <h3>Fehler 2 — Schiefe-Richtung verwechseln</h3>
+<pre>
+mean(c_werte) &gt; median(c_werte)      <span class="cmt"># → TRUE: Der Mittelwert liegt rechts vom Median</span>
+<span class="cmt"># ✗ „Mittel größer als Median“ als linkssteil etikettieren
+# ✓ Der Schwanz zieht den Mittelwert nach rechts → rechtssteil</span>
+</pre>
+  <p>Die Richtung heißt wie der Schwanz, nicht wie der Mittelwert im
+  Vergleich. Bei <strong>Mittel &gt; Median</strong> hängt der lange Schwanz
+  rechts: <strong>rechtssteil</strong>. Bei <strong>Mittel &lt; Median</strong>
+  hängt er links: <strong>linkssteil</strong>.</p>
+
+  <h3>Fehler 3 — Ausreißer reflexhaft löschen</h3>
+<pre>
+c_geschönt &lt;- c_werte[c_werte &lt; 100]  <span class="cmt"># ✗ erst löschen, dann berichten</span>
+mean(c_geschönt)                       <span class="cmt"># → 49.5 — sieht harmlos aus, verschweigt 120</span>
+</pre>
+  <p>Der Mittelwert 49,5 wirkt beruhigend, aber die Daten sind beschnitten.
+  Erst die Ursache des Wertes 120 prüfen (Messfehler? Störung? echtes
+  Ereignis?), dann entscheiden — und den Ausreißer gegebenenfalls getrennt
+  nennen, statt ihn zu verschweigen.</p>
+
+  <h3>Fehler 4 — Streuungsmaße verwechseln</h3>
+<pre>
+diff(range(c_werte))   <span class="cmt"># → 75 — hängt nur an 45 und 120</span>
+IQR(c_werte)           <span class="cmt"># → 2.5 — die mittleren 50 %</span>
+<span class="cmt"># ✗ die Spannweite als robusten Ersatz für sd() bezeichnen</span>
+</pre>
+  <p>Die Spannweite ist genauso empfindlich wie <code>sd()</code>, denn sie
+  braucht nur zwei Extremwerte. Robust sind <strong>Median</strong> und
+  <strong>IQR</strong> — nicht jede Kennzahl, die „nur zwei Zahlen" verwendet.</p>
+
+  <div class="quiz" data-titel="Quiz: typische-fehler">
+    <fieldset class="frage">
+      <legend class="frage-text"><code>mode(c_werte)</code> liefert
+      <code>"numeric"</code>. Was bedeutet das?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q16" value="0" data-richtig data-grund="Richtig — mode() gibt den Datentyp aus; den häufigsten Wert liefert table() mit which.max() und names()."> <code>mode()</code> gibt den Datentyp aus; den häufigsten Wert liefert <code>table()</code></label>
+        <label><input type="checkbox" name="km5-04-q16" value="1" data-grund="Falsch — R hat einen Datentyp zurückgegeben, weil mode() genau das tut; es ist kein Fehler bei der Suche."> R hat keinen Modus gefunden und zeigt den Typ als Ersatz</label>
+        <label><input type="checkbox" name="km5-04-q16" value="2" data-grund="Falsch — mode() liefert immer den Typ des Objekts, auch bei Zahlen; der häufigste Wert ist nicht 50 gemeint."> <code>mode()</code> liefert bei Zahlen den häufigsten Wert, hier also 50</label>
+        <label><input type="checkbox" name="km5-04-q16" value="3" data-grund="Falsch — c_werte ist &lt;dbl&gt;, also Zahlen; &quot;numeric&quot; ist der Typ dieser Zahlenreihe, kein Text."> Die Spalte ist Text, deshalb erscheint <code>&quot;numeric&quot;</code></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen über Gruppe C stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q17" value="0" data-grund="Falsch — Mittel 54,2 &gt; Median 50 bedeutet rechtssteil, nicht linkssteil."> Gruppe C ist linkssteil, weil der Mittelwert über dem Median liegt</label>
+        <label><input type="checkbox" name="km5-04-q17" value="1" data-grund="Falsch — der Median bleibt bei 50; der Mittelwert (54,2) wird von 120 nach oben gezogen, nicht der Median."> Der Ausreißer 120 hebt den Median über den Mittelwert</label>
+        <label><input type="checkbox" name="km5-04-q17" value="2" data-grund="Falsch — sd steigt von 2,07 auf 18,31, der IQR bleibt bei 2,5; sie reagieren völlig verschieden."> IQR und sd von Gruppe C werden beide vom Ausreißer gleich stark aufgebläht</label>
+        <label><input type="checkbox" name="km5-04-q17" value="3" data-grund="Falsch — der Modus von C ist 50 (viermal), nicht der kleinste Wert 45."> Der Modus von Gruppe C liegt bei 45, dem kleinsten Wert</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Merksätze aus der Lektion stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-04-q18" value="0" data-richtig data-grund="Richtig — die Ausreißer-Demo zeigt: Mittelwert 49,5 → 54,2, Median bleibt 50."> Ein einzelner Ausreißer kann den Mittelwert stark verschieben, den Median kaum</label>
+        <label><input type="checkbox" name="km5-04-q18" value="1" data-richtig data-grund="Richtig — bei schiefen Verteilungen liegt der Mittelwert im Schwanz; der Median beschreibt die typische Mitte besser."> Bei schiefen Verteilungen ist der Median oft die ehrlichere Lagemaß-Angabe</label>
+        <label><input type="checkbox" name="km5-04-q18" value="2" data-richtig data-grund="Richtig — die Spannweite ist Max − Min und damit von zwei Extremwerten abhängig; ein Ausreißer reicht."> Die Spannweite hängt nur von Minimum und Maximum ab und ist deshalb empfindlich</label>
+        <label><input type="checkbox" name="km5-04-q18" value="3" data-richtig data-grund="Richtig — Median und IQR sind Positionsmaße; in der Demo blieben beide bei 120 bzw. ohne 120 unverändert."> Median und IQR bleiben bei einem einzelnen Ausreißer meist stabil</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Zusammenfassung</h2>
+  <table>
+    <tr><th>Begriff</th><th>R</th><th>Was es sagt</th><th>Robust?</th></tr>
+    <tr><td><strong>Mittelwert</strong></td><td><code>mean()</code></td>
+        <td>Schwerpunkt; Summe durch Anzahl</td><td>nein</td></tr>
+    <tr><td><strong>Median</strong></td><td><code>median()</code></td>
+        <td>mittlerer Wert der sortierten Liste</td><td><strong>ja</strong></td></tr>
+    <tr><td><strong>Modus</strong></td><td><code>table()</code> +
+        <code>which.max()</code></td>
+        <td>häufigster Wert; nur bei wiederholten Werten sinnvoll</td><td>—</td></tr>
+    <tr><td><strong>Schiefe</strong></td><td>Vergleich
+        <code>mean()</code> / <code>median()</code></td>
+        <td>Mittel ≈ Median symmetrisch · Mittel &gt; Median rechtssteil ·
+        Mittel &lt; Median linkssteil; der Schwanz zieht den Mittelwert</td>
+        <td>—</td></tr>
+    <tr><td><strong>Varianz</strong></td><td><code>var()</code></td>
+        <td>mittlere quadrierte Abweichung (Einheit²)</td><td>nein</td></tr>
+    <tr><td><strong>Standardabweichung</strong></td><td><code>sd()</code></td>
+        <td>Wurzel der Varianz, in der Originaleinheit</td><td>nein</td></tr>
+    <tr><td><strong>Spannweite</strong></td><td><code>diff(range())</code></td>
+        <td>Maximum − Minimum</td><td>nein</td></tr>
+    <tr><td><strong>IQR</strong></td><td><code>IQR()</code></td>
+        <td>Q3 − Q1, Spannweite der mittleren 50 %</td><td><strong>ja</strong></td></tr>
+  </table>
+  <p><strong>Ausblick:</strong> In <strong>KM5-05 — Parameter und
+  Schätzwerte</strong> klären wir, warum <code>sd()</code> und
+  <code>var()</code> durch <code>n − 1</code> teilen (Bessel-Korrektur) und
+  was der Unterschied zwischen einem Parameter der Grundgesamtheit und
+  seinem Schätzwert aus der Stichprobe ist. Die Boxplots und die Grafiken
+  dazu vertiefst du in <a href="../KM6-01-boxplot-und-grafikwahl/lesson.html">KM6-01 —
+  Boxplot &amp; Grafikwahl</a>; die Grundlagen stehen in
+  <a href="../SA-03-daten-einlesen-deskriptiv/lesson.html">SA-03</a>.</p>
+</section>
+
+<section>
+  <div class="baustein">Aufgabe</div>
+  <p>Vertiefe Lage- und Streumaße mit der
+  <a href="aufgabe.md">Aufgabe KM5-04 — Lage- &amp; Streumaße</a>:
+  Kennzahlen am Wartezeit-Datensatz berechnen, Modus und Schiefe deuten,
+  Robustheit am Ausreißer prüfen, einen Selbsttest im WÜ-Format lösen und
+  die Begriffe auf eine neue Gehaltsreihe übertragen. —
+  <strong>Abgabe:</strong> nach Vorgabe deiner Lehrperson.</p>
+</section>
+
+<details class="lehrplan">
+  <summary>Lehrplan &amp; Einordnung</summary>
+  <ul>
+    <li><strong>Lehrplan:</strong> KM5 „Statistische Grundlagen:
+      Verteilungen &amp; Schätzer" (3. Klasse, 5. Semester) — Lehrstoff:
+      Parameter statistischer Verteilungen und ihre Schätzwerte; hier die
+      deskriptiven Grundlagen (Lage- und Streumaße, Schiefe, Robustheit)</li>
+    <li><strong>KM-Bezug:</strong> KM5 — Festigung der Lage- und Streumaße
+      aus <a href="../SA-03-daten-einlesen-deskriptiv/lesson.html">SA-03</a>;
+      Vorgriff auf KM5-05 (Parameter vs. Schätzwerte, Bessel
+      <code>n − 1</code>) und Brücke zu
+      <a href="../KM6-01-boxplot-und-grafikwahl/lesson.html">KM6-01</a>
+      (Boxplot). Daten: synthetische Lehrbeispieldaten in
+      <code>daten/wartezeiten.csv</code> (siehe
+      <a href="daten/README.md">daten/README.md</a>)</li>
+    <li><strong>Runtime:</strong> R 4.5 / tidyverse —
+      <code>readr</code> (<code>read_csv()</code>), <code>dplyr</code>
+      (<code>count()</code>, <code>group_by()</code>,
+      <code>summarise()</code>), <code>ggplot2</code>
+      (<code>geom_boxplot()</code>); Base R (<code>mean()</code>,
+      <code>median()</code>, <code>table()</code>, <code>which.max()</code>,
+      <code>sd()</code>, <code>var()</code>, <code>IQR()</code>,
+      <code>range()</code>)</li>
+  </ul>
+</details>
+
+<footer class="navi">
+  <p><strong>Quelle zum Weiterlesen:</strong> NIST/SEMATECH e-Handbook of
+  Statistical Methods,
+  <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda35b.htm">Kap. 1.3.5.11
+  Measures of Skewness and Kurtosis</a> (Hauptlektüre) · Wiederholung:
+  <a href="../SA-03-daten-einlesen-deskriptiv/lesson.html">Lektion SA-03 —
+  Daten einlesen &amp; deskriptive Statistik</a>.</p>
+  <p>Fragen? Frag Georg im Unterricht oder per Mail/Teams — keine Frage ist
+  zu klein, solange du den Code dabei hast.</p>
+  <p>Zurück: <a href="../SA-03-daten-einlesen-deskriptiv/lesson.html">SA-03 —
+  Daten einlesen &amp; deskriptive Statistik</a> · Weiter:
+  <a href="../KM6-01-boxplot-und-grafikwahl/lesson.html">KM6-01 — Boxplot
+  &amp; Grafikwahl</a> · In KM5 folgt:
+  <a href="../KM5-05-parameter-vs-schaetzwert/lesson.html">Lektion KM5-05 —
+  Parameter vs. Schätzwerte</a>.</p>
+</footer>
+
+</body>
+</html>

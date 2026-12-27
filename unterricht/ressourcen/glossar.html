@@ -236,7 +236,7 @@
 <tr>
 <td>Bessel-Korrektur</td>
 <td>Bessel's correction</td>
-<td>Teilen durch n − 1 in <code>sd()</code>/<code>var()</code> macht die Stichprobenvarianz erwartungstreu; UE 4 (KM7, 4HWIT WS)</td>
+<td>Teilen durch n − 1 in <code>sd()</code>/<code>var()</code> macht die Stichprobenvarianz erwartungstreu; <code>KM5-05</code>, UE 4 (KM7, 4HWIT WS)</td>
 </tr>
 <tr>
 <td>Binomialkoeffizient</td>
@@ -284,6 +284,11 @@
 <td>Explorative Datenanalyse; R4DS Kap. 10, UE 3 (KM7, 4HWIT WS)</td>
 </tr>
 <tr>
+<td>Erwartungstreue</td>
+<td>unbiasedness</td>
+<td>Schätzer trifft den Parameter im Mittel über viele Stichproben mit festem n; eine einzelne Stichprobe darf abweichen; <code>KM5-05</code></td>
+</tr>
+<tr>
 <td>EWMA</td>
 <td>Exponentially Weighted Moving Average (Karte)</td>
 <td>Regelkarte mit „Gedächtnis"; KM8</td>
@@ -292,6 +297,11 @@
 <td>FWER</td>
 <td>Family-Wise Error Rate</td>
 <td>α-Inflation bei multiplen Tests; Korrektur: Bonferroni-Holm</td>
+</tr>
+<tr>
+<td>Gesetz der großen Zahlen (GGZ)</td>
+<td>law of large numbers</td>
+<td>Laufender Mittelwert einer wachsenden Stichprobe nähert sich μ — nicht monoton, nicht exakt; <code>KM5-05</code></td>
 </tr>
 <tr>
 <td>H0 / H1</td>
@@ -309,6 +319,11 @@
 <td>Regelkarte für Einzelmesswerte; KM8</td>
 </tr>
 <tr>
+<td>IQR</td>
+<td>Interquartile Range (Interquartilsabstand)</td>
+<td>Q3 − Q1, Spannweite der mittleren 50 %, <code>IQR(x)</code>; robust gegen Ausreißer; <code>KM5-04</code>, <code>KM6-01</code>, SA-03</td>
+</tr>
+<tr>
 <td>KPI</td>
 <td>Key Performance Indicator</td>
 <td>Kennzahl; KM4 (Kennzahlensysteme)</td>
@@ -316,12 +331,17 @@
 <tr>
 <td>Lagemaß / Streumaß</td>
 <td>measure of location / dispersion</td>
-<td>Lage: Mittelwert, Median · Streuung: Varianz, Standardabweichung, IQR; UE 4 (KM7, 4HWIT WS)</td>
+<td>Lage: Mittelwert, Median, Modus · Streuung: Varianz, Standardabweichung, IQR; <code>KM5-04</code>, UE 4 (KM7, 4HWIT WS)</td>
 </tr>
 <tr>
 <td>LTPD</td>
 <td>Lot Tolerance Percent Defective</td>
 <td>Schlechtes Qualitätsniveau, das fast immer zurückgewiesen werden soll; UE 9 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>Modus (Modalwert)</td>
+<td>mode</td>
+<td>Häufigster Wert einer Datenreihe; in R über <code>table()</code> + <code>which.max()</code> (nicht <code>mode()</code>, das liefert den Datentyp); nur bei wiederholten Werten aussagekräftig; <code>KM5-04</code></td>
 </tr>
 <tr>
 <td>MSA</td>
@@ -332,6 +352,11 @@
 <td>MTBF / MTTF / MTTR</td>
 <td>Mean Time Between Failures / To Failure / To Repair</td>
 <td>Zuverlässigkeits- und Instandhaltungskennzahlen; KM9b, UE 12 (KM9a, 5HWIT WS)</td>
+</tr>
+<tr>
+<td>Naive Varianz</td>
+<td>naive variance</td>
+<td><code>mean((x - mean(x))^2)</code> mit Division durch n; unterschätzt σ² im Mittel um den Faktor (n−1)/n; <code>KM5-05</code></td>
 </tr>
 <tr>
 <td>OC-Kurve</td>
@@ -359,6 +384,16 @@
 <td>Systemzuverlässigkeit: Serie/Parallel/k-aus-n; KM9b</td>
 </tr>
 <tr>
+<td>Robustheit (robust)</td>
+<td>robustness</td>
+<td>Eigenschaft einer Kennzahl, von einzelnen Extremwerten kaum verändert zu werden; Median/IQR robust, Mittelwert/sd/var/Spannweite empfindlich; <code>KM5-04</code></td>
+</tr>
+<tr>
+<td>Schiefe (skewness)</td>
+<td>skewness</td>
+<td>Form einer Verteilung: Mittel ≈ Median symmetrisch, Mittel &gt; Median rechtssteil, Mittel &lt; Median linkssteil; „der Schwanz zieht den Mittelwert“; <code>KM5-04</code></td>
+</tr>
+<tr>
 <td>Schranke (Boxplot)</td>
 <td>fence</td>
 <td>Grenze für Ausreißer: Q1 − 1,5·IQR bzw. Q3 + 1,5·IQR; nicht die Toleranzgrenze; <code>KM6-01</code></td>
@@ -366,7 +401,7 @@
 <tr>
 <td>Schätzwert / Parameter</td>
 <td>estimate / parameter</td>
-<td>x̄, s (aus der Stichprobe) schätzen μ, σ (Grundgesamtheit); p̂ = relative Häufigkeit schätzt p (Binomial); KM5-02, UE 4 (KM7, 4HWIT WS)</td>
+<td>x̄, s (aus der Stichprobe) schätzen μ, σ (Grundgesamtheit); p̂ = relative Häufigkeit schätzt p (Binomial); <code>KM5-02</code>, <code>KM5-05</code>, UE 4 (KM7, 4HWIT WS)</td>
 </tr>
 <tr>
 <td>Shewhart</td>
@@ -377,6 +412,11 @@
 <td>Sollwert</td>
 <td>Target value</td>
 <td>Zielwert eines Merkmals, auf den der Prozess mittig einstellt (z. B. 10,00 mm); Lektion 0003 (R-On-Ramp, 5AHWIT WS)</td>
+</tr>
+<tr>
+<td>Spannweite</td>
+<td>range</td>
+<td>Maximum − Minimum, <code>diff(range(x))</code>; empfindlich gegen Ausreißer; <code>KM5-04</code></td>
 </tr>
 <tr>
 <td>SPC</td>
@@ -392,6 +432,11 @@
 <td>T²-Karte</td>
 <td>Hotelling's T²</td>
 <td>Multivariate Regelkarte; KM8</td>
+</tr>
+<tr>
+<td>Varianz</td>
+<td>variance</td>
+<td>Mittlere quadrierte Abweichung vom Mittelwert, <code>var(x)</code> (Division durch n − 1); Einheit² (mm²), empfindlich; <code>KM5-04</code>, <code>KM5-05</code></td>
 </tr>
 <tr>
 <td>Weibull</td>
@@ -861,7 +906,7 @@
 <tr>
 <td>sd()</td>
 <td>Standard Deviation</td>
-<td>Standardabweichung: typische Abweichung vom Mittelwert (Wurzel der Varianz); ohne <code>na.rm</code> → NA; SA-02/03</td>
+<td>Standardabweichung: typische Abweichung vom Mittelwert (Wurzel der Varianz, teilt durch n − 1); ohne <code>na.rm</code> → NA; SA-02/03, <code>KM5-04</code>, <code>KM5-05</code></td>
 </tr>
 <tr>
 <td>Schwanz-Regel</td>

@@ -38,6 +38,28 @@ sources:
 Architectural and technical decisions made in this project.
 Each entry documents WHAT was decided and WHY.
 
+## 2026-12-27: KM5-Lektionen L07 + L08 gebaut — Lage- & Streumaße, Parameter vs. Schätzwerte (#70)
+
+- **Choice:** Zwei neue Prepared Lessons unter `unterricht/`:
+  `KM5-04-lage-und-streumasse` (L07) und `KM5-05-parameter-vs-schaetzwert`
+  (L08), Manifest-Einträge `group: "km5"`, verlinkt im
+  `jg3-semesterplan-ws.md`. L07 ist eine Festigungslektion zu SA-03 (Modus,
+  Schiefe, Robustheit, `var`/`sd`/`IQR`/Spannweite, Bessel n−1 als
+  Ausblick) mit eigenem synthetischem Datensatz `daten/wartezeiten.csv`
+  (3 Gruppen: gleicher Mittelwert/verschiedene Streuung, Ausreißer).
+  L08 knüpft an KM5-02 Schritt 6 (p vs. p̂) an und behandelt μ/σ vs. x̄/s,
+  Erwartungstreue, Bessel-Korrektur und GGZ mit zwei getrennten
+  R-Simulationen (`set.seed(2026)`/`(2027)`).
+- **Why:** Owner-Entscheidung ersetzt die geplante Reihenfolge „danach L05
+  bauen“ — L07/L08 schließen die Lücke bei deskriptiver Statistik und
+  Schätzwerten; L05/L06 bleiben offen. Beide Lessons sind per `Rscript`
+  zahlenverifiziert; Glossar um Modus, Schiefe, Robustheit, IQR,
+  Spannweite, Varianz, Erwartungstreue, GGZ, naive Varianz ergänzt.
+- **Tradeoff:** L07 wiederholt bewusst Inhalte aus SA-03 (Verweis statt
+  Neueinführung). Kein interaktiver Browser-/Beamer-Klicktest im Bau-Lauf;
+  statische Quiz-Prüfung grün (L07: 18 Fragen, L08: 16 Fragen, 0–4 richtig
+  variiert, kein `data-loesung`).
+
 ## 2026-12-27: `selbststudium/` aufgelöst — privater Bestand nach `~/svn/georg/Selbststudium-PMM/` (#69)
 
 - **Choice:** Der Selbststudium-Bestand (MISSION, RESOURCES, NOTES,

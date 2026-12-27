@@ -37,6 +37,8 @@ window.SITE.lessons = [
   { path: "unterricht/KM5-01-binomialkoeffizient-pascalsches-dreieck/lesson.html", title: "Binomialkoeffizient & Pascalsches Dreieck", blurb: "", group: "km5" },
   { path: "unterricht/KM5-02-binomialverteilung-und-annahmeschwelle/lesson.html", title: "Binomialverteilung & Annahmeschwelle", blurb: "", group: "km5" },
   { path: "unterricht/KM5-03-ziehen-ohne-zuruecklegen/lesson.html", title: "Ziehen ohne Zurücklegen", blurb: "", group: "km5" },
+  { path: "unterricht/KM5-04-lage-und-streumasse/lesson.html", title: "Lage- & Streumaße", blurb: "Modus, Schiefe, Robustheit und Streuungsmaße im Vergleich — Festigung zu SA-03", group: "km5" },
+  { path: "unterricht/KM5-05-parameter-vs-schaetzwert/lesson.html", title: "Parameter vs. Schätzwerte", blurb: "μ/σ vs. x̄/s, Erwartungstreue, Bessel n−1, Gesetz der großen Zahlen — mit R-Simulationen", group: "km5" },
   { path: "unterricht/KM6-01-boxplot-und-grafikwahl/lesson.html", title: "Boxplot & Grafikwahl", blurb: "", group: "km6" },
   { path: "unterricht/KM7-01-mittelwertsvergleich-t-test/lesson.html", title: "Mittelwertsvergleich (t-Test)", blurb: "", group: "km7" },
   { path: "unterricht/KM7-02-chi-quadrat-test/lesson.html", title: "Chi-Quadrat-Test", blurb: "", group: "km7" },

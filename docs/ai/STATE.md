@@ -41,6 +41,14 @@ sources:
 Current status as of 2026-12-22.
 
 ## Current Focus
+**KM5-Lektionen L07 + L08 gebaut (#70 — closing, 2026-12-27):**
+`unterricht/KM5-04-lage-und-streumasse/` (L07: Modus, Schiefe,
+Robustheit, Streuungsmaße, eigener Datensatz `daten/wartezeiten.csv`) und
+`unterricht/KM5-05-parameter-vs-schaetzwert/` (L08: μ/σ vs. x̄/s,
+Erwartungstreue, Bessel n−1, GGZ, zwei R-Simulationen) sind im Manifest
+(`group: "km5"`) gelistet und im `jg3-semesterplan-ws.md` verlinkt; Glossar
+ergänzt; `jg3-verlauf.html` in der SVN-Ablage auf ✅. Offen in KM5 bleiben
+L05 (Normalverteilung) und L06 (Exponentialverteilung).
 **`selbststudium/` aufgelöst — privater Bestand in SVN (#69 — closing, 2026-12-27):**
 Der private Selbststudium-Bestand (MISSION, RESOURCES, NOTES,
 `learning-records/`, `prepared-lessons/`, `reference/`) liegt jetzt in

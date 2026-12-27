@@ -42,7 +42,9 @@ Track-Zuordnung: **Track 1** (Verteilungen) liegt komplett im WS; **Track 2**
 |---|---------|
 | 03 | — (Selbststudium-Fassung privat in `~/svn/georg/Selbststudium-PMM/prepared-lessons/`) |
 | 04 | — (Selbststudium-Fassung privat in `~/svn/georg/Selbststudium-PMM/prepared-lessons/`) |
-| 05–08 | — (noch zu bauen) |
+| 05–06 | — (noch zu bauen) |
+| 07 | [Lektion](../../unterricht/KM5-04-lage-und-streumasse/lesson.html) |
+| 08 | [Lektion](../../unterricht/KM5-05-parameter-vs-schaetzwert/lesson.html) |
 
 Eine Lektion pro Session; nachgewiesenes Verständnis wird in einem Learning
 Record festgehalten. **Fortschritts-Status** liegt ausschließlich in Georgs

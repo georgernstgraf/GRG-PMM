@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion KM5-05 — Parameter vs. Schätzwerte</title>
+<script>(function(){var s=location.pathname.split("/");s.pop();(function t(){if(!s.length)return;var r=s.join("/")+"/",e=document.createElement("script");e.src=r+"assets/loader.js";e.setAttribute("data-css","lesson.css");e.setAttribute("data-js","quiz.js,theme.js");e.onerror=function(){s.pop();t()};e.onload=function(){if(!window.__SITE_ROOT__){s.pop();t()}};document.head.appendChild(e)})()})();</script>
+
+</head>
+<body>
+
+<header class="meta">
+  <button type="button" class="theme-toggle" id="theme-toggle"
+          aria-pressed="false">Dunkel</button>
+  <span class="kicker">Lektion KM5-05 · Parameter vs. Schätzwerte</span>
+  <h1>Was eine Stichprobe über die ganze Produktion sagt</h1>
+  <p class="subtitle">μ und σ kennt niemand. x̄ und s rechnest du aus zehn
+  Teilen — und lernst, wie weit du ihnen trauen darfst.</p>
+</header>
+
+<div class="callout tipp">
+  <span class="label">Lektüre</span>
+  <p>ModernDive (englisch, <a href="https://moderndive.com/7-sampling.html">Kap. 7
+  Sampling</a>) — lies das Kapitel vor der Aufgabe. Dort siehst du, wie
+  Stichproben streuen und warum man aus einer Stichprobe nie den wahren
+  Parameter abliest. Die <a href="aufgabe.md">Aufgabe KM5-05</a> bezieht
+  sich auf dieses Kapitel.</p>
+</div>
+
+<section>
+  <div class="baustein">Einstiegsfrage</div>
+  <p>Maschine M3 fertigt Hülsen mit Sollmaß 10,00 mm. Aus einer Charge
+  werden zehn Teile gemessen. Die Stichprobe ergibt
+  <strong>x̄ = 10,03 mm</strong> und <strong>s = 0,12 mm</strong>.</p>
+  <p>Die wahre Mitte μ und die wahre Streuung σ des Prozesses kennt
+  niemand — sie bleiben unbekannt, egal wie sorgfältig du misst.
+  <strong>Steht die Maschine schief? Und wie viel darfst du aus diesen zehn
+  Teilen ableiten?</strong></p>
+  <p>Die Antwort beginnt mit einer Unterscheidung, die du aus KM5-02
+  schon für Anteile kennst: p war der wahre Parameter, p̂ der Schätzwert
+  aus der Stichprobe.</p>
+</section>
+
+<section>
+  <div class="baustein">Ziel-Artefakt</div>
+  <p>Am Ende kannst du aus 5000 simulierten Stichproben eine Tabelle
+  wie diese lesen und erklären:</p>
+  <table>
+    <tr>
+      <th>Schätzwert</th>
+      <th>Mittel über 5000 Stichproben (n = 10)</th>
+      <th>wahrer Parameter</th>
+    </tr>
+    <tr><td><code>x̄</code></td><td>10,005</td><td>μ = 10</td></tr>
+    <tr><td><code>s</code></td><td>1,949</td><td>σ = 2</td></tr>
+    <tr><td><code>s²</code> (n − 1)</td><td>4,014</td><td>σ² = 4</td></tr>
+    <tr><td><code>s²</code> naiv (÷ n)</td><td>3,612</td><td>σ² = 4 — zu klein!</td></tr>
+  </table>
+  <p>Vier Zeilen, ein Satz: Die Schätzwerte <em>streuen</em> in jeder
+  einzelnen Stichprobe, aber <em>im Mittel</em> landen sie beim Parameter —
+  wenn man die Varianz richtig teilt.</p>
+</section>
+
+<section>
+  <h2>Schritt 1 — Parameter und Schätzwert</h2>
+  <p>Eine Verteilung wird durch <strong>Parameter</strong> beschrieben:
+  Zahlen, die zur Grundgesamtheit (oder zur theoretischen Verteilung)
+  gehören. In der Realität sind sie unbekannt.</p>
+  <p>Aus der Stichprobe berechnest du <strong>Schätzwerte</strong>. Die
+  Rechenregel heißt Schätzer, das Ergebnis Schätzwert. Ein Schätzer liefert
+  also aus Daten eine Zahl, die den unbekannten Parameter möglichst gut
+  treffen soll.</p>
+  <table>
+    <tr>
+      <th>Begriff</th><th>Symbol</th><th>Woher?</th><th>Im Hülsen-Beispiel</th>
+    </tr>
+    <tr>
+      <td>Parameter Mittelwert</td><td><code>μ</code></td>
+      <td>Grundgesamtheit / Verteilung</td><td>wahre Prozessmitte — unbekannt</td>
+    </tr>
+    <tr>
+      <td>Schätzwert Mittelwert</td><td><code>x̄</code></td>
+      <td>Stichprobe: <code>mean(x)</code></td><td>10,03 mm aus zehn Teilen</td>
+    </tr>
+    <tr>
+      <td>Parameter Streuung</td><td><code>σ</code></td>
+      <td>Grundgesamtheit / Verteilung</td><td>wahre Prozessstreuung — unbekannt</td>
+    </tr>
+    <tr>
+      <td>Schätzwert Streuung</td><td><code>s</code></td>
+      <td>Stichprobe: <code>sd(x)</code></td><td>0,12 mm aus zehn Teilen</td>
+    </tr>
+  </table>
+  <p>Die zehn Messwerte aus der Einstiegsfrage liefern genau diese beiden
+  Schätzwerte:</p>
+<pre>
+huelse &lt;- c(9.85, 9.89, 9.93, 9.98, 10.02,
+            10.04, 10.08, 10.13, 10.17, 10.21)
+round(mean(huelse), 2)   <span class="cmt"># → 10.03 — x̄</span>
+round(sd(huelse), 2)     <span class="cmt"># → 0.12 — s</span>
+</pre>
+  <p><code>mean()</code> und <code>sd()</code> kennst du schon aus
+  <a href="../SA-03-daten-einlesen-deskriptiv/lesson.html">SA-03</a>.
+  Damals hast du deine Messwerte damit beschrieben; jetzt liest du dieselben
+  Zahlen als Schätzwerte für einen unbekannten Parameter.</p>
+
+  <div class="callout tipp">
+    <span class="label">Anschluss an KM5-02</span>
+    <p>Denselben Unterschied hast du in
+    <a href="../KM5-02-binomialverteilung-und-annahmeschwelle/lesson.html">KM5-02,
+    Schritt 6</a> schon für Anteile gesehen: <code>p</code> war die wahre
+    Fehlerquote des Prozesses, <code>p̂ = 6/40 = 0,15</code> der Schätzwert
+    aus der Stichprobe. <code>μ, σ</code> sind jetzt die Parameter für
+    messbare Größen, <code>x̄, s</code> die passenden Schätzwerte.</p>
+  </div>
+
+  <p><em>Hinweis zu den Quizzes:</em> Bei jeder Frage können keine, eine,
+  mehrere oder alle vier Optionen stimmen.</p>
+
+  <div class="quiz" data-titel="Quiz: parameter-schaetzwert">
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen ordnen Parameter und
+      Schätzwert richtig zu?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-05-q1" value="0" data-richtig data-grund="Richtig — μ beschreibt die Verteilung bzw. Grundgesamtheit, x̄ wird aus der Stichprobe berechnet."> μ ist der Parameter, x̄ ist der Schätzwert für den Mittelwert</label>
+        <label><input type="checkbox" name="km5-05-q1" value="1" data-richtig data-grund="Richtig — σ ist die wahre Streuung der Verteilung, s wird mit sd(x) aus der Stichprobe geschätzt."> σ ist der Parameter, s ist der Schätzwert für die Streuung</label>
+        <label><input type="checkbox" name="km5-05-q1" value="2" data-grund="Falsch — die Rollen sind vertauscht: μ ist der wahre Parameter, x̄ der Schätzwert aus der Stichprobe."> x̄ ist der Parameter, μ ist der Schätzwert für den Mittelwert</label>
+        <label><input type="checkbox" name="km5-05-q1" value="3" data-grund="Falsch — s kommt aus der Stichprobe und ist damit der Schätzwert; σ ist der unbekannte Parameter der Verteilung."> s ist der Parameter, σ ist der Schätzwert für die Streuung</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zu p und p̂ aus KM5-02
+      passen zur Unterscheidung Parameter/Schätzwert?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-05-q2" value="0" data-richtig data-grund="Richtig — p ist der Parameter der Binomialverteilung; niemand kennt ihn aus der Produktion direkt."> p ist die wahre, unbekannte Fehlerquote des Prozesses</label>
+        <label><input type="checkbox" name="km5-05-q2" value="1" data-richtig data-grund="Richtig — p̂ wird aus den 6 defekten Teilen unter 40 berechnet und ist der Schätzwert für p."> p̂ = 6/40 = 0,15 ist die relative Häufigkeit der Stichprobe</label>
+        <label><input type="checkbox" name="km5-05-q2" value="2" data-grund="Falsch — genau umgekehrt: p ist unbekannt, p̂ liest du aus der Stichprobe ab."> p ist aus der Stichprobe direkt ablesbar, p̂ bleibt unbekannt</label>
+        <label><input type="checkbox" name="km5-05-q2" value="3" data-grund="Falsch — p ist der Parameter, p̂ der Schätzwert; die Aussage vertauscht beide Begriffe."> p̂ ist der Parameter der Binomialverteilung, p der Schätzwert</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Die zehn Werte aus Schritt 1:
+      <code>round(sd(huelse), 2)</code> liefert welchen Wert?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-05-q3" value="0" data-richtig data-grund="Richtig — sd(huelse) liefert s = 0,12; das ist der Schätzwert für σ."> 0.12 — s, der Schätzwert für σ</label>
+        <label><input type="checkbox" name="km5-05-q3" value="1" data-grund="Falsch — 10,03 ist mean(huelse), der Schätzwert x̄ für μ, nicht sd(huelse)."> 10.03 — x̄, der Schätzwert für μ</label>
+        <label><input type="checkbox" name="km5-05-q3" value="2" data-grund="Falsch — 9,85 ist der kleinste der zehn Messwerte, nicht die Standardabweichung."> 9.85 — der kleinste Messwert</label>
+        <label><input type="checkbox" name="km5-05-q3" value="3" data-grund="Falsch — 10,21 ist der größte der zehn Messwerte, nicht die Standardabweichung."> 10.21 — der größte Messwert</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Warum ist μ ein Parameter und x̄ ein
+      Schätzwert?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-05-q4" value="0" data-richtig data-grund="Richtig — μ gehört zur Verteilung bzw. Grundgesamtheit; x̄ wird aus den konkreten Daten der Stichprobe berechnet."> Weil μ zur Verteilung gehört und x̄ aus der Stichprobe stammt</label>
+        <label><input type="checkbox" name="km5-05-q4" value="1" data-grund="Falsch — x̄ ist nicht für alle Stichproben gleich; gerade weil x̄ von Stichprobe zu Stichprobe streut, ist es ein Schätzwert."> Weil x̄ für alle Stichproben gleich ist und μ streut</label>
+        <label><input type="checkbox" name="km5-05-q4" value="2" data-grund="Falsch — μ wird nicht aus den zehn Messwerten berechnet; aus den Messwerten kommt x̄ = 10,03."> Weil μ aus den zehn Messwerten direkt berechnet wurde</label>
+        <label><input type="checkbox" name="km5-05-q4" value="3" data-grund="Falsch — die Verteilung beschreibt μ als Parameter; x̄ braucht gerade die Daten der Stichprobe."> Weil x̄ die Verteilung beschreibt, ohne dass man Daten braucht</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 2 — Erwartungstreue: viele Stichproben mit festem n</h2>
+  <p>Eine einzelne Stichprobe liefert genau einen Schätzwert. Die Frage
+  ist: Liegt der Schätzer <em>systematisch</em> daneben, oder nur zufällig?</p>
+  <p>Stell dir vor, wir ziehen <strong>5000-mal</strong> zehn Teile aus
+  demselben Prozess. Für jede Stichprobe berechnen wir x̄ und s. So
+  entsteht eine Verteilung von Schätzwerten — nicht mehr die Verteilung
+  einzelner Teile.</p>
+<pre>
+set.seed(2026)
+mu &lt;- 10
+sigma &lt;- 2
+n &lt;- 10
+R &lt;- 5000
+stichproben &lt;- replicate(R, rnorm(n, mean = mu, sd = sigma))
+xbar &lt;- colMeans(stichproben)
+s &lt;- apply(stichproben, 2, sd)
+
+round(mean(xbar), 3)   <span class="cmt"># → 10.005  (μ = 10)</span>
+round(mean(s), 3)      <span class="cmt"># → 1.949   (σ = 2)</span>
+round(sd(xbar), 3)     <span class="cmt"># → 0.642</span>
+round(quantile(xbar, c(0.05, 0.95), names = FALSE), 3)
+<span class="cmt"># → 8.940 11.071  — die mittleren 90 % der x̄</span>
+round(quantile(s, c(0.05, 0.95), names = FALSE), 3)
+<span class="cmt"># → 1.225 2.762   — die mittleren 90 % der s</span>
+round(range(xbar), 3)  <span class="cmt"># → 7.925 12.547</span>
+</pre>
+  <p>Das Mittel der 5000 Stichprobenmittel liegt bei <strong>10,005</strong>
+  — fast genau bei μ = 10. Genau das heißt
+  <strong>erwartungstreu</strong>: Ein Schätzer trifft den Parameter im
+  Mittel über viele Stichproben mit festem n.</p>
+  <p>Die einzelne Stichprobe trifft trotzdem nicht zwangsläufig. Die
+  mittleren 90 % der x̄ reichen von 8,940 bis 11,071; die extremsten Werte
+  im Lauf liegen bei 7,925 und 12,547. Auch die Schätzwerte für die
+  Streuung streuen: Die mittleren 90 % der s reichen von 1,225 bis 2,762,
+  ihr Mittel ist 1,949.</p>
+  <p>Dass 1,949 minimal unter σ = 2 liegt, hat einen technischen Grund:
+  Die Wurzel eines erwartungstreuen Varianzschätzers ist nicht exakt
+  erwartungstreu. Für größere n schrumpft dieser Unterschied. Der
+  Varianzschätzer s² trifft σ² dagegen im Mittel exakt — das prüfen wir
+  gleich in Schritt 3.</p>
+  <p><code>sd(xbar) = 0.642</code> ist übrigens nicht σ. Diese Zahl
+  beschreibt, wie stark die 5000 <em>Stichprobenmittel</em> streuen —
+  nicht die Streuung der einzelnen Teile.</p>
+
+  <div class="callout tipp">
+    <span class="label">Merke</span>
+    <p>Erwartungstreue ist eine Aussage über das Mittel vieler Stichproben
+    mit festem n — keine Garantie für eine einzelne Stichprobe.</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: erwartungstreue">
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen beschreiben
+      Erwartungstreue richtig?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-05-q5" value="0" data-richtig data-grund="Richtig — erwartungstreu heißt: Im Mittel über viele Stichproben mit festem n trifft der Schätzer den Parameter."> Im Mittel vieler Stichproben mit festem n trifft er den Parameter</label>
+        <label><input type="checkbox" name="km5-05-q5" value="1" data-richtig data-grund="Richtig — die Erwartungstreue schließt die Streuung einer einzelnen Stichprobe nicht aus; x̄ kann danebenliegen."> Ein einzelner Schätzwert darf trotzdem vom Parameter abweichen</label>
+        <label><input type="checkbox" name="km5-05-q5" value="2" data-grund="Falsch — genau das garantiert Erwartungstreue nicht: Die einzelne Stichprobe kann deutlich vom Parameter abweichen."> Jede einzelne Stichprobe liefert exakt den Parameter</label>
+        <label><input type="checkbox" name="km5-05-q5" value="3" data-grund="Falsch — das beschreibt die GGZ (eine wachsende Stichprobe), nicht die Erwartungstreue bei festem n."> Mit wachsendem n liegt jede neue Beobachtung näher am Parameter</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">In Simulation (a) ist
+      <code>mean(xbar) = 10.005</code> bei μ = 10. Welche Aussagen
+      stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-05-q6" value="0" data-richtig data-grund="Richtig — 10,005 liegt sehr nahe bei μ = 10; über 5000 Wiederholungen mittelt sich die Streuung heraus."> Im Mittel der 5000 Stichproben liegt x̄ fast bei μ</label>
+        <label><input type="checkbox" name="km5-05-q6" value="1" data-richtig data-grund="Richtig — die 5-%- und 95-%-Quantile von x̄ liegen bei 8,940 und 11,071; der Parameter 10 ist nicht in jeder Stichprobe zu treffen."> Einzelne Stichprobenmittel weichen deutlich von μ ab</label>
+        <label><input type="checkbox" name="km5-05-q6" value="2" data-grund="Falsch — 10,005 ist der Mittelwert über alle 5000 Stichprobenmittel, keine Vorschrift für jede einzelne Stichprobe."> Jede einzelne Stichprobe muss x̄ = 10.005 liefern</label>
+        <label><input type="checkbox" name="km5-05-q6" value="3" data-richtig data-grund="Richtig — die Nähe von mean(xbar) zu μ ist genau das Kennzeichen der Erwartungstreue von x̄."> Der Schätzer x̄ verhält sich hier erwartungstreu für μ</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Eine Stichprobe mit n = 10 liefert
+      x̄ = 9,4, obwohl μ = 10 ist. Welche Reaktionen sind fachlich
+      richtig?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-05-q7" value="0" data-richtig data-grund="Richtig — die Simulation zeigt einzelne x̄ zwischen 8,94 und 11,07 (mittlere 90 %); 9,4 ist eine plausible Streuung."> Der Schätzer ist nicht automatisch falsch; einzelne Mittel streuen</label>
+        <label><input type="checkbox" name="km5-05-q7" value="1" data-richtig data-grund="Richtig — Erwartungstreue betrifft das Mittel über viele Stichproben, nicht die eine vorliegende Stichprobe."> Die Erwartungstreue bezieht sich auf das Mittel vieler Stichproben</label>
+        <label><input type="checkbox" name="km5-05-q7" value="2" data-grund="Falsch — ein einzelnes x̄ = 9,4 beweist noch keinen systematischen Fehler; dafür bräuchte es einen Test."> Die Maschine ist damit bewiesen falsch eingestellt</label>
+        <label><input type="checkbox" name="km5-05-q7" value="3" data-grund="Falsch — x̄ muss nicht exakt μ sein; die Streuung der Schätzwerte ist normal und in Simulation (a) sichtbar."> x̄ müsste exakt 10 sein, sonst ist die Formel falsch</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zur Streuung der
+      Schätzwerte in Simulation (a) stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-05-q8" value="0" data-grund="Falsch — 1,225 und 2,762 sind die Quantile von s, nicht von x̄; bei x̄ lauten sie 8,940 und 11,071."> Die 5-%- und 95-%-Quantile von x̄ liegen bei 1,225 und 2,762</label>
+        <label><input type="checkbox" name="km5-05-q8" value="1" data-grund="Falsch — mean(s) = 1,949 liegt nahe bei σ = 2, aber nicht exakt; die Wurzel drückt s im Mittel leicht nach unten."> mean(s) = 1.949 beweist, dass s den Parameter σ exakt trifft</label>
+        <label><input type="checkbox" name="km5-05-q8" value="2" data-grund="Falsch — sd(xbar) = 0,642 beschreibt die Streuung der Stichprobenmittel, nicht den Parameter σ = 2 der Teile."> sd(xbar) = 0.642 ist der wahre Parameter σ der Teile</label>
+        <label><input type="checkbox" name="km5-05-q8" value="3" data-grund="Falsch — 8,94 und 11,07 sind die 5-%- und 95-%-Quantile; die extremsten x̄ liegen bei 7,925 und 12,547."> Die 5000 Stichprobenmittel liegen alle zwischen 8,94 und 11,07</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 3 — Bessel-Korrektur: warum n − 1?</h2>
+  <p>R teilt bei <code>var()</code> und <code>sd()</code> durch n − 1,
+  nicht durch n. Warum? Rechnen wir an vier Zahlen nach.</p>
+<pre>
+x &lt;- c(1, 2, 3, 4)
+mean(x)                          <span class="cmt"># → 2.5</span>
+x - mean(x)                      <span class="cmt"># → -1.5 -0.5  0.5  1.5</span>
+sum((x - mean(x))^2)             <span class="cmt"># → 5</span>
+round(mean((x - mean(x))^2), 3)  <span class="cmt"># → 1.25  (durch n = 4)</span>
+round(var(x), 3)                 <span class="cmt"># → 1.667 (durch n - 1 = 3)</span>
+round(sd(x), 3)                  <span class="cmt"># → 1.291</span>
+</pre>
+  <p>Der Mittelwert von 1, 2, 3, 4 ist 2,5. Die Abweichungen davon sind
+  −1,5, −0,5, 0,5 und 1,5; ihre Summe ist immer 0. Die quadrierten
+  Abweichungen summieren sich zu 5. Teilst du 5 durch n = 4, erhältst du
+  1,25. Teilst du durch n − 1 = 3, erhältst du 1,667. <code>var(x)</code>
+  und <code>sd(x)</code> liefern die zweite Variante: 1,667 und 1,291.</p>
+  <p><strong>Warum ist n − 1 richtig?</strong> Für die Varianz der
+  Grundgesamtheit müsstest du die Abweichungen von μ quadrieren. μ kennst
+  du nicht — du ersetzt es durch x̄. Die Abweichungen von x̄ summieren sich
+  aber immer zu 0. Dadurch sind nur n − 1 Abweichungen frei, und die
+  mittlere quadrierte Abweichung von x̄ fällt systematisch zu klein aus.</p>
+  <p>Division durch n ist also kein neutraler Schätzer für σ²; sie
+  unterschätzt die Populationsvarianz im Mittel um den Faktor
+  (n − 1)/n. Die <strong>Bessel-Korrektur</strong> — Division durch n − 1 —
+  macht daraus einen Schätzer für die Populationsvarianz statt für die
+  Stichprobenvarianz.</p>
+
+  <div class="callout achtung">
+    <span class="label">Achtung</span>
+    <p>Division durch n liefert die mittlere quadrierte Abweichung der
+    Stichprobe — nicht den Schätzer der Populationsvarianz. R teilt in
+    <code>var()</code> und <code>sd()</code> deshalb durch n − 1.</p>
+  </div>
+
+  <p>Der Unterschied lässt sich in derselben Simulation aus Schritt 2
+  messen:</p>
+<pre>
+s2 &lt;- apply(stichproben, 2, var)       <span class="cmt"># teilt durch n - 1</span>
+s2_naiv &lt;- apply(stichproben, 2,
+                 function(x) mean((x - mean(x))^2))
+round(mean(s2), 3)                <span class="cmt"># → 4.014  (≈ σ² = 4)</span>
+round(mean(s2_naiv), 3)           <span class="cmt"># → 3.612  (zu klein!)</span>
+round(mean(sqrt(s2_naiv)), 3)     <span class="cmt"># → 1.849  (vs. 1.949)</span>
+</pre>
+  <p><code>mean(s2) = 4.014</code> liegt fast genau bei σ² = 4. Die naive
+  Variante liegt mit <code>3.612</code> deutlich darunter — fast genau
+  0,9 · 4 = 3,6. Das ist kein Zufall, sondern der Faktor
+  (n − 1)/n = 9/10. Bei n = 10 unterschätzt die naive Varianz σ² also im
+  Mittel um 10 %, bei n = 100 nur noch um 1 %. Auch die daraus gezogene
+  Standardabweichung liegt mit 1,849 unter dem Schätzwert 1,949 aus
+  <code>sd()</code>.</p>
+
+  <div class="quiz" data-titel="Quiz: bessel-korrektur">
+    <fieldset class="frage">
+      <legend class="frage-text"><code>x &lt;- c(1, 2, 3, 4)</code> —
+      was gibt <code>round(var(x), 3)</code> aus?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-05-q9" value="0" data-richtig data-grund="Richtig — var(x) teilt die Summe der Quadrate (5) durch n − 1 = 3, also 1,667."> 1.667 — Division durch n − 1 = 3</label>
+        <label><input type="checkbox" name="km5-05-q9" value="1" data-grund="Falsch — 1,25 ist die naive Variante mit Division durch n = 4."> 1.25 — Division durch n = 4</label>
+        <label><input type="checkbox" name="km5-05-q9" value="2" data-grund="Falsch — 1,291 ist sd(x), die Wurzel aus der Varianz 1,667."> 1.291 — die Standardabweichung s</label>
+        <label><input type="checkbox" name="km5-05-q9" value="3" data-grund="Falsch — 5 ist die Summe der quadrierten Abweichungen, noch nicht durch n − 1 geteilt."> 5.0 — die Summe der Quadrate</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zur Division durch
+      n − 1 stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-05-q10" value="0" data-richtig data-grund="Richtig — die Abweichungen von x̄ summieren sich zu 0; durch diese Bedingung ist eine der n Abweichungen festgelegt."> Die Abweichungen von x̄ summieren sich zu 0; nur n − 1 davon sind frei</label>
+        <label><input type="checkbox" name="km5-05-q10" value="1" data-richtig data-grund="Richtig — im Mittel ist die naive Varianz ((n − 1)/n) · σ²; Division durch n − 1 korrigiert das."> Division durch n unterschätzt die Varianz im Mittel um den Faktor (n − 1)/n</label>
+        <label><input type="checkbox" name="km5-05-q10" value="2" data-grund="Falsch — x̄ ist unabhängig von der Varianzformel erwartungstreu für μ; n − 1 korrigiert die Varianz, nicht den Mittelwert."> Division durch n − 1 macht den Mittelwert x̄ erwartungstreu</label>
+        <label><input type="checkbox" name="km5-05-q10" value="3" data-grund="Falsch — die Korrektur behebt eine systematische Unterschätzung, aber keine Zufallsstreuung zwischen Stichproben."> Division durch n − 1 verhindert jede Streuung der Schätzwerte</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">In Simulation (a) mit n = 10 ist
+      <code>mean(s2_naiv) = 3.612</code> bei σ² = 4. Welche Erwartungen
+      passen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-05-q11" value="0" data-richtig data-grund="Richtig — der systematische Faktor (n − 1)/n = 0,9 drückt die naive Varianz im Mittel auf 0,9 · 4 = 3,6."> Die Division durch n drückt die Varianz im Mittel auf 90 % von σ²</label>
+        <label><input type="checkbox" name="km5-05-q11" value="1" data-richtig data-grund="Richtig — 0,9 · 4 = 3,6; der simulierte Wert 3,612 passt genau zu diesem systematischen Faktor."> Der erwartete Wert ist (n − 1)/n · 4 = 0,9 · 4 = 3,6</label>
+        <label><input type="checkbox" name="km5-05-q11" value="2" data-grund="Falsch — die Abweichung ist systematisch; mit mehr Wiederholungen nähert sich mean(s2_naiv) dem Wert 3,6, nicht 4."> Die Abweichung ist reiner Zufall und verschwindet mit mehr Wiederholungen</label>
+        <label><input type="checkbox" name="km5-05-q11" value="3" data-grund="Falsch — var() teilt durch n − 1; in Simulation (a) liegt mean(s2) bei 4,014, also nahe bei 4."> var() würde hier im Mittel ebenfalls 3.6 liefern</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zur Bessel-Korrektur
+      stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-05-q12" value="0" data-richtig data-grund="Richtig — R teilt in var() und sd() standardmäßig durch n − 1, nicht durch n."> <code>var(x)</code> und <code>sd(x)</code> teilen die Quadratsumme durch n − 1</label>
+        <label><input type="checkbox" name="km5-05-q12" value="1" data-richtig data-grund="Richtig — mean((x - mean(x))^2) teilt durch n und unterschätzt σ² im Mittel um den Faktor (n − 1)/n."> <code>mean((x - mean(x))^2)</code> teilt durch n und unterschätzt σ²</label>
+        <label><input type="checkbox" name="km5-05-q12" value="2" data-richtig data-grund="Richtig — bei n = 100 ist der Faktor 99/100 = 0,99; die Unterschätzung beträgt nur noch 1 %."> Bei n = 100 ist die Unterschätzung durch n nur noch 1 %</label>
+        <label><input type="checkbox" name="km5-05-q12" value="3" data-grund="Falsch — x̄ wird als Mittelwert aus der Stichprobe berechnet und ist erwartungstreu für μ; die Bessel-Korrektur betrifft die Varianz."> Ohne Bessel-Korrektur wären auch die Mittelwerte x̄ zu klein</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 4 — Gesetz der großen Zahlen: eine wachsende Stichprobe</h2>
+  <p>Bisher hielten wir n fest und wiederholten die Stichprobe 5000-mal.
+  Jetzt drehen wir die Perspektive um: Wir ziehen <strong>eine einzige</strong>
+  Stichprobe, die immer größer wird, und berechnen nach jedem neuen Wert
+  den laufenden Mittelwert.</p>
+<pre>
+set.seed(2027)
+gross &lt;- rnorm(5000, mean = 10, sd = 2)
+laufend &lt;- cumsum(gross) / seq_len(5000)
+round(laufend[c(10, 50, 100, 500, 1000, 5000)], 3)
+<span class="cmt"># → 9.430 10.521 10.014 9.988 10.021 10.014</span>
+</pre>
+  <p>Lies die Werte der Reihe nach: Nach 10 Werten liegt der laufende
+  Mittelwert bei 9,430, nach 50 bei 10,521, nach 100 bei 10,014. Er
+  springt also um das Ziel herum. Mit wachsendem n wird er aber ruhiger
+  und bleibt nahe bei μ = 10: nach 1000 bei 10,021, nach 5000 bei 10,014.</p>
+  <p>Diese Annäherung heißt <strong>Gesetz der großen Zahlen (GGZ)</strong>:
+  Der laufende Mittelwert einer wachsenden Stichprobe nähert sich dem
+  Parameter μ an. Wichtig: Er steuert nicht monoton auf μ zu. Nach n = 10
+  stand er bei 9,430, nach n = 50 bei 10,521 — er kann sich zwischendurch
+  auch vom Ziel wegbewegen. Und die GGZ sagt nicht, dass eine einzelne
+  kleine Stichprobe exakt μ liefert.</p>
+
+  <table>
+    <tr>
+      <th>Frage</th><th>Was du variierst</th><th>Was gilt?</th>
+    </tr>
+    <tr>
+      <td>Erwartungstreue</td>
+      <td>viele Stichproben, n fest</td>
+      <td>Mittel der Schätzwerte = Parameter</td>
+    </tr>
+    <tr>
+      <td>Gesetz der großen Zahlen</td>
+      <td>eine Stichprobe, n wächst</td>
+      <td>laufender Mittelwert → μ</td>
+    </tr>
+  </table>
+  <p>Erwartungstreue und GGZ beantworten also zwei verschiedene Fragen.
+  Die erste betrifft das Mittel über viele gleich große Stichproben, die
+  zweite den Verlauf einer einzigen wachsenden Stichprobe.</p>
+
+  <div class="quiz" data-titel="Quiz: gesetz-der-grossen-zahlen">
+    <fieldset class="frage">
+      <legend class="frage-text">Was zeigt Simulation (b)?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-05-q13" value="0" data-richtig data-grund="Richtig — der laufende Mittelwert einer einzigen wachsenden Stichprobe pendelt sich bei μ = 10 ein."> Der laufende Mittelwert einer wachsenden Stichprobe nähert sich 10</label>
+        <label><input type="checkbox" name="km5-05-q13" value="1" data-grund="Falsch — der Verlauf ist nicht monoton: 9,430 bei n = 10, dann 10,521 bei n = 50."> Der laufende Mittelwert fällt monoton gegen 10</label>
+        <label><input type="checkbox" name="km5-05-q13" value="2" data-richtig data-grund="Richtig — anfangs schwanken die Werte stark (9,430; 10,521), später nur noch wenig um 10."> Die Werte schwanken anfangs stark und werden dann ruhiger</label>
+        <label><input type="checkbox" name="km5-05-q13" value="3" data-grund="Falsch — bei n = 5000 steht der laufende Mittelwert bei 10,014, nicht exakt bei 10; die GGZ garantiert keine Gleichheit."> Mit n = 5000 ist x̄ exakt 10, weil die GGZ das garantiert</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen trennen Erwartungstreue
+      und GGZ richtig?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-05-q14" value="0" data-richtig data-grund="Richtig — Erwartungstreue vergleicht das Mittel vieler Stichproben bei festem n mit dem Parameter."> Erwartungstreue betrachtet viele Stichproben mit festem n</label>
+        <label><input type="checkbox" name="km5-05-q14" value="1" data-richtig data-grund="Richtig — die GGZ beschreibt den laufenden Mittelwert einer einzigen wachsenden Stichprobe."> Die GGZ betrachtet eine einzige wachsende Stichprobe</label>
+        <label><input type="checkbox" name="km5-05-q14" value="2" data-grund="Falsch — die beiden Begriffe beantworten verschiedene Fragen: Mittel über viele Stichproben vs. Verlauf einer wachsenden Stichprobe."> Beide Begriffe beschreiben genau dasselbe Experiment</label>
+        <label><input type="checkbox" name="km5-05-q14" value="3" data-grund="Falsch — die GGZ garantiert keine monotone Annäherung jeder neuen Beobachtung; der laufende Mittelwert kann schwanken."> Die GGZ garantiert, dass jede neue Beobachtung näher am Mittel liegt</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Der laufende Mittelwert liegt bei
+      n = 10 bei 9.430, bei n = 50 bei 10.521 und bei n = 5000 bei 10.014.
+      Wie passt das zur GGZ?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-05-q15" value="0" data-richtig data-grund="Richtig — der laufende Mittelwert darf anfangs um das Ziel schwanken; mit großem n wird er ruhiger und liegt nahe bei μ = 10."> Der Mittelwert darf schwanken und nähert sich erst mit großem n</label>
+        <label><input type="checkbox" name="km5-05-q15" value="1" data-grund="Falsch — eine GGZ, die nur für monotone Folgen gilt, wäre für Zufallsstichproben nutzlos; die Schwankung ist normal."> Das widerspricht der GGZ, weil 10.521 über 10 liegt</label>
+        <label><input type="checkbox" name="km5-05-q15" value="2" data-grund="Falsch — dass der Wert bei n = 5000 nahe bei 10 liegt, ist genau das erwartete Verhalten der GGZ."> Das bestätigt die GGZ nicht, weil 10.014 nicht exakt 10 ist</label>
+        <label><input type="checkbox" name="km5-05-q15" value="3" data-grund="Falsch — die Werte stammen aus einer einzigen wachsenden Stichprobe, nicht aus 5000 verschiedenen Stichproben."> Der Wert bei n = 10 zeigt, dass 5000 getrennte Stichproben nötig wären</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen sind richtig?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-05-q16" value="0" data-richtig data-grund="Richtig — set.seed(2027) legt den Zufall fest; gross enthält 5000 Werte aus einer Normalverteilung mit μ = 10 und σ = 2."> Simulation (b) nutzt <code>set.seed(2027)</code> und eine einzige Stichprobe von 5000 Werten</label>
+        <label><input type="checkbox" name="km5-05-q16" value="1" data-richtig data-grund="Richtig — cumsum(gross) summiert auf; geteilt durch seq_len(5000) ergibt das den laufenden Mittelwert nach jedem Schritt."> <code>cumsum(gross) / seq_len(5000)</code> berechnet die laufenden Mittelwerte</label>
+        <label><input type="checkbox" name="km5-05-q16" value="2" data-richtig data-grund="Richtig — der letzte laufende Mittelwert ist 10,014 und liegt damit nahe beim Parameter μ = 10."> Bei n = 5000 liegt der laufende Mittelwert mit 10.014 nahe bei μ = 10</label>
+        <label><input type="checkbox" name="km5-05-q16" value="3" data-richtig data-grund="Richtig — eine einzelne kleine Stichprobe kann deutlich von μ abweichen; die Erwartungstreue gleicht das erst über viele Stichproben aus."> Ein einzelner Schätzwert aus n = 10 kann trotzdem deutlich von μ abweichen</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <div class="callout tipp">
+    <span class="label">Antwort auf die Einstiegsfrage</span>
+    <p>Die zehn Hülsen liefern x̄ = 10,03 mm und s = 0,12 mm. Beides sind
+    Schätzwerte: x̄ schätzt das unbekannte μ, s schätzt das unbekannte σ.
+    Eine einzelne Stichprobe darf danebenliegen — Erwartungstreue
+    garantiert nur, dass die Methode im Mittel über viele Stichproben
+    richtig liegt. Ob die Maschine tatsächlich aus der Mitte läuft,
+    entscheidet nicht diese eine Zahl, sondern erst ein Test, der die
+    Streuung des Schätzwerts mitdenkt (KM7-01).</p>
+  </div>
+</section>
+
+<section>
+  <div class="baustein">Jetzt du!</div>
+  <p><strong>1. Vorhersage zuerst: n von 10 auf 40 erhöhen.</strong> Was
+  passiert in Simulation (a), wenn jede Stichprobe 40 statt 10 Teile hat?
+  Schreibe deine Vermutung für <code>mean(xbar)</code>,
+  <code>sd(xbar)</code> und <code>mean(s2_naiv)</code> auf — und prüfe
+  dann:</p>
+<pre>
+set.seed(2026)
+mu &lt;- 10
+sigma &lt;- 2
+n &lt;- 40
+R &lt;- 5000
+stichproben40 &lt;- replicate(R, rnorm(n, mean = mu, sd = sigma))
+xbar40 &lt;- colMeans(stichproben40)
+s2_naiv40 &lt;- apply(stichproben40, 2,
+                   function(x) mean((x - mean(x))^2))
+round(c(mean_xbar = mean(xbar40),
+        sd_xbar = sd(xbar40),
+        mean_s2_naiv = mean(s2_naiv40)), 3)
+</pre>
+  <p>Bleibt <code>mean(xbar)</code> bei μ = 10? Wird <code>sd(xbar)</code>
+  kleiner? Und rückt <code>mean(s2_naiv)</code> näher an 4? Erkläre mit
+  dem Faktor (n − 1)/n.</p>
+  <p><strong>2. Bessel selbst rechnen.</strong> Nimm die fünf Messwerte
+  <code>x &lt;- c(10.1, 9.8, 10.3, 10.0, 9.9)</code>. Berechne zuerst die
+  Summe der quadrierten Abweichungen. Teile sie dann durch 5 und durch 4.
+  Welche Zahl gibt <code>var(x)</code> aus?</p>
+<pre>
+x &lt;- c(10.1, 9.8, 10.3, 10.0, 9.9)
+sum((x - mean(x))^2)
+sum((x - mean(x))^2) / 5
+sum((x - mean(x))^2) / 4
+var(x)
+</pre>
+  <p><strong>3. GGZ mit neuen Zahlen.</strong> Eine andere Maschine hat
+  μ = 50 und σ = 5. Ziehe eine wachsende Stichprobe bis n = 2000 und lies
+  die laufenden Mittelwerte ab. Bei welchem Wert pendelt sich der Mittelwert
+  ein — und was sagt das über die einzelne Stichprobe?</p>
+<pre>
+set.seed(42)
+gross2 &lt;- rnorm(2000, mean = 50, sd = 5)
+laufend2 &lt;- cumsum(gross2) / seq_len(2000)
+round(laufend2[c(10, 100, 500, 2000)], 2)
+</pre>
+</section>
+
+<section>
+  <h2>Typische Fehler</h2>
+
+  <h3>Fehler 1 — Durch n statt n − 1 teilen</h3>
+<pre>
+x &lt;- c(1, 2, 3, 4)
+round(mean((x - mean(x))^2), 3)  <span class="cmt"># → 1.25  — Anti-Beispiel</span>
+round(var(x), 3)                 <span class="cmt"># → 1.667 — R teilt durch n - 1</span>
+</pre>
+  <p>Die mittlere quadrierte Abweichung mit Division durch n ist nicht
+  die Populationsvarianz, sondern unterschätzt sie im Mittel um
+  (n − 1)/n. Bei n = 10 ist das ein Fehler von 10 %. Wenn du die Varianz
+  brauchst, nimm <code>var()</code>; die Korrektur mit n − 1 steckt schon
+  darin.</p>
+
+  <h3>Fehler 2 — Einen Schätzwert für den Parameter halten</h3>
+<pre>
+set.seed(2026)
+x &lt;- rnorm(10, mean = 10, sd = 2)
+round(mean(x), 2)   <span class="cmt"># → 8.84  — das ist x̄, nicht μ</span>
+round(sd(x), 2)     <span class="cmt"># → 1.72  — das ist s, nicht σ</span>
+</pre>
+  <p>Die Simulation startet mit μ = 10 und σ = 2. Eine einzelne Stichprobe
+  kann trotzdem x̄ = 8,84 und s = 1,72 liefern. Das ist kein Rechenfehler,
+  sondern die Streuung des Schätzwerts. x̄ ist nicht μ, s ist nicht σ — nur
+  unter vielen Stichproben trifft die Methode den Parameter im Mittel.</p>
+
+  <h3>Fehler 3 — Erwartungstreue mit der GGZ verwechseln</h3>
+<pre>
+set.seed(2026)
+round(replicate(5, mean(rnorm(10, 10, 2))), 2)
+<span class="cmt"># → 8.84 9.59 11.14 10.10 10.17</span>
+</pre>
+  <p>Erwartungstreue heißt: Im Mittel über viele Stichproben mit festem n
+  stimmt der Schätzer. Sie heißt nicht, dass jede Stichprobe 10 liefert,
+  und nicht, dass der laufende Mittelwert monoton steigt. Die GGZ
+  betrachtet eine einzige wachsende Stichprobe; ihr Mittelwert darf
+  zwischendurch von μ weglaufen.</p>
+</section>
+
+<section>
+  <h2>Zusammenfassung</h2>
+  <table>
+    <tr><th>Baustein</th><th>Das Wichtigste</th></tr>
+    <tr>
+      <td>Parameter</td>
+      <td>μ, σ beschreiben die Verteilung bzw. Grundgesamtheit — unbekannt</td>
+    </tr>
+    <tr>
+      <td>Schätzwert</td>
+      <td>x̄, s kommen aus der Stichprobe; <code>mean(x)</code>, <code>sd(x)</code></td>
+    </tr>
+    <tr>
+      <td>p vs. p̂</td>
+      <td>derselbe Unterschied für Anteile (KM5-02, Schritt 6)</td>
+    </tr>
+    <tr>
+      <td>Erwartungstreue</td>
+      <td>Mittel vieler Stichproben mit festem n trifft den Parameter;
+        eine einzelne Stichprobe nicht</td>
+    </tr>
+    <tr>
+      <td>Bessel-Korrektur</td>
+      <td><code>var()</code>/<code>sd()</code> teilen durch n − 1;
+        Division durch n unterschätzt σ² im Mittel um (n − 1)/n
+        (bei n = 10: 10 %)</td>
+    </tr>
+    <tr>
+      <td>GGZ</td>
+      <td>eine wachsende Stichprobe: laufender Mittelwert → μ;
+        nicht monoton, nicht exakt</td>
+    </tr>
+  </table>
+  <p><strong>Ausblick:</strong> Im
+  <a href="../KM7-01-mittelwertsvergleich-t-test/lesson.html">t-Test (KM7-01)</a>
+  steckt genau dieser Schätzwert: Du kennst σ nicht und ersetzt es durch s.
+  Auch die Vertrauensbereiche später rechnen mit der Streuung von x̄. Die
+  Leitfrage bleibt dieselbe: Wie sicher ist ein Schätzwert aus einer
+  Stichprobe?</p>
+</section>
+
+<section>
+  <div class="baustein">Aufgabe</div>
+  <p>Vertiefe Parameter und Schätzwerte mit der
+  <a href="aufgabe.md">Aufgabe KM5-05 — Parameter vs. Schätzwerte</a>:
+  Erwartungstreue simulieren, die Bessel-Korrektur von Hand rechnen und
+  einen Schätzwert in eine neue Produktionssituation übertragen.
+  — <strong>Abgabe:</strong> nach Vorgabe deiner Lehrperson.</p>
+</section>
+
+<details class="lehrplan">
+  <summary>Lehrplan &amp; Einordnung</summary>
+  <ul>
+    <li><strong>Lehrplan:</strong> KM5 „Statistische Grundlagen:
+      Verteilungen &amp; Schätzer" — Lehrstoff „Parameter statistischer
+      Verteilungen und ihre Schätzwerte".</li>
+    <li><strong>KM-Bezug:</strong> Parameter μ, σ vs. Schätzwerte x̄, s;
+      Erwartungstreue; Bessel-Korrektur (n − 1); Gesetz der großen Zahlen.
+      Knüpft an <a href="../KM5-02-binomialverteilung-und-annahmeschwelle/lesson.html">KM5-02</a>,
+      Schritt 6 (p vs. p̂), und an <a href="../KM5-04-lage-und-streumasse/lesson.html">KM5-04</a>
+      (Lage- und Streumaße) an; grundlegend für den t-Test in KM7-01.</li>
+    <li><strong>Runtime:</strong> R 4.5, Base-R <code>rnorm()</code>,
+      <code>replicate()</code>, <code>colMeans()</code>,
+      <code>apply()</code>, <code>var()</code>, <code>sd()</code>,
+      <code>cumsum()</code>, <code>quantile()</code> — keine Zusatzpakete.</li>
+  </ul>
+</details>
+
+<footer class="navi">
+  <p><strong>Quelle zum Weiterlesen:</strong> ModernDive,
+  <a href="https://moderndive.com/7-sampling.html">Kap. 7 Sampling</a>
+  (Hauptlektüre) · Grundlage war
+  <a href="../KM5-02-binomialverteilung-und-annahmeschwelle/lesson.html">Lektion
+  KM5-02 — Binomialverteilung und Annahmeschwelle</a>, Schritt 6.</p>
+  <p>Fragen? Frag Georg im Unterricht oder per Mail/Teams — keine Frage
+  ist zu klein, solange du den Code dabei hast.</p>
+  <p>Zurück: <a href="../KM5-04-lage-und-streumasse/lesson.html">Lektion
+  KM5-04 — Lage- &amp; Streumaße</a> · Weiter:
+  <a href="../KM7-01-mittelwertsvergleich-t-test/lesson.html">Lektion
+  KM7-01 — Mittelwertsvergleich: z-Test und t-Test</a></p>
+</footer>
+
+</body>
+</html>

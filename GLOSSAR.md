@@ -68,7 +68,7 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | Ausschuss | Scrap (rejects) | Teile außerhalb der Toleranzgrenzen, als Anteil gemessen; Lektion 0003 (R-On-Ramp, 5AHWIT WS) |
 | Ausreißer | outlier | Punkt jenseits der 1,5-IQR-Schranke; **statistische** Kategorie, nicht spezifikationsbezogen — nicht mit Ausschuss verwechseln; `KM6-01` |
 | Badewannenkurve | Bathtub curve | Ausfallrate über der Lebensdauer: Früh-/Zufalls-/Verschleißphase; KM9b |
-| Bessel-Korrektur | Bessel's correction | Teilen durch n − 1 in `sd()`/`var()` macht die Stichprobenvarianz erwartungstreu; UE 4 (KM7, 4HWIT WS) |
+| Bessel-Korrektur | Bessel's correction | Teilen durch n − 1 in `sd()`/`var()` macht die Stichprobenvarianz erwartungstreu; `KM5-05`, UE 4 (KM7, 4HWIT WS) |
 | Binomialkoeffizient | n choose k | `(n über k)`: Anzahl der Wege mit genau k Erfolgen unter n; `choose(n, k)`; UE 4 (KM5-Wiederholung, `KM5-01`) |
 | Binomialverteilung | binomial distribution | P(X = k) = `(n über k)` · pᵏ · (1−p)ⁿ⁻ᵏ; `dbinom`/`pbinom`; UE 4 (KM5-Wiederholung, `KM5-01`) |
 | Binomial-Voraussetzungen | binomial conditions | Genau zwei Ausgänge je Teil, konstantes p, unabhängige Versuche; beim Ziehen ohne Zurücklegen aus endlichem Los stattdessen hypergeometrisch (`dhyper`); KM5-02 (Wiederholung aus KM5) |
@@ -78,28 +78,37 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | Cp / Cpk | Process Capability (Prozessfähigkeitsindizes) | Toleranzbreite vs. Streuung (Cpk zusätzlich lagebezogen); KM8 |
 | CUSUM | Cumulative Sum (Regelkarte) | Sensitiv für kleine, anhaltende Shifts; KM8 |
 | EDA | Exploratory Data Analysis | Explorative Datenanalyse; R4DS Kap. 10, UE 3 (KM7, 4HWIT WS) |
+| Erwartungstreue | unbiasedness | Schätzer trifft den Parameter im Mittel über viele Stichproben mit festem n; eine einzelne Stichprobe darf abweichen; `KM5-05` |
 | EWMA | Exponentially Weighted Moving Average (Karte) | Regelkarte mit „Gedächtnis"; KM8 |
 | FWER | Family-Wise Error Rate | α-Inflation bei multiplen Tests; Korrektur: Bonferroni-Holm |
+| Gesetz der großen Zahlen (GGZ) | law of large numbers | Laufender Mittelwert einer wachsenden Stichprobe nähert sich μ — nicht monoton, nicht exakt; `KM5-05` |
 | H0 / H1 | Null- / Alternativhypothese | Grundgerüst jedes Tests; UE 6 (KM7, 4HWIT WS) |
 | Histogramm | Histogram | Diagramm für **stetige** Merkmale (Klassen/Bins); kategorial → Balkendiagramm (`geom_bar`); UE 4 (KM7, 4HWIT WS) |
 | I-MR | Individuals & Moving Range (Karte) | Regelkarte für Einzelmesswerte; KM8 |
+| IQR | Interquartile Range (Interquartilsabstand) | Q3 − Q1, Spannweite der mittleren 50 %, `IQR(x)`; robust gegen Ausreißer; `KM5-04`, `KM6-01`, SA-03 |
 | KPI | Key Performance Indicator | Kennzahl; KM4 (Kennzahlensysteme) |
-| Lagemaß / Streumaß | measure of location / dispersion | Lage: Mittelwert, Median · Streuung: Varianz, Standardabweichung, IQR; UE 4 (KM7, 4HWIT WS) |
+| Lagemaß / Streumaß | measure of location / dispersion | Lage: Mittelwert, Median, Modus · Streuung: Varianz, Standardabweichung, IQR; `KM5-04`, UE 4 (KM7, 4HWIT WS) |
 | LTPD | Lot Tolerance Percent Defective | Schlechtes Qualitätsniveau, das fast immer zurückgewiesen werden soll; UE 9 (KM7, 4HWIT WS) |
+| Modus (Modalwert) | mode | Häufigster Wert einer Datenreihe; in R über `table()` + `which.max()` (nicht `mode()`, das liefert den Datentyp); nur bei wiederholten Werten aussagekräftig; `KM5-04` |
 | MSA | Measurement System Analysis (Messsystemanalyse) | Prüfmittelfähigkeit, Gage R&R; KM8, NIST Kap. 2 |
 | MTBF / MTTF / MTTR | Mean Time Between Failures / To Failure / To Repair | Zuverlässigkeits- und Instandhaltungskennzahlen; KM9b, UE 12 (KM9a, 5HWIT WS) |
+| Naive Varianz | naive variance | `mean((x - mean(x))^2)` mit Division durch n; unterschätzt σ² im Mittel um den Faktor (n−1)/n; `KM5-05` |
 | OC-Kurve | Operating Characteristic | Annahmewahrscheinlichkeit in Abhängigkeit vom Qualitätsniveau; UE 9 (KM7, 4HWIT WS) |
 | p-Wert | — | Wahrscheinlichkeit für Daten, die unter H0 mindestens so extrem sind — **nicht** die Wahrscheinlichkeit, dass H0 gilt!; UE 6 (KM7, 4HWIT WS) |
 | Pascalsches Dreieck | Pascal's triangle | Zahlenmuster: Zeile n = die `(n über k)`; „zwei darüber addieren"; R: `choose(n, 0:n)`; UE 4 (KM5-Wiederholung, `KM5-01`) |
 | QS | Qualitätssicherung | Anwendungsdomäne des Fachs |
 | RBD | Reliability Block Diagram | Systemzuverlässigkeit: Serie/Parallel/k-aus-n; KM9b |
+| Robustheit (robust) | robustness | Eigenschaft einer Kennzahl, von einzelnen Extremwerten kaum verändert zu werden; Median/IQR robust, Mittelwert/sd/var/Spannweite empfindlich; `KM5-04` |
+| Schiefe (skewness) | skewness | Form einer Verteilung: Mittel ≈ Median symmetrisch, Mittel > Median rechtssteil, Mittel < Median linkssteil; „der Schwanz zieht den Mittelwert“; `KM5-04` |
 | Schranke (Boxplot) | fence | Grenze für Ausreißer: Q1 − 1,5·IQR bzw. Q3 + 1,5·IQR; nicht die Toleranzgrenze; `KM6-01` |
-| Schätzwert / Parameter | estimate / parameter | x̄, s (aus der Stichprobe) schätzen μ, σ (Grundgesamtheit); p̂ = relative Häufigkeit schätzt p (Binomial); KM5-02, UE 4 (KM7, 4HWIT WS) |
+| Schätzwert / Parameter | estimate / parameter | x̄, s (aus der Stichprobe) schätzen μ, σ (Grundgesamtheit); p̂ = relative Häufigkeit schätzt p (Binomial); `KM5-02`, `KM5-05`, UE 4 (KM7, 4HWIT WS) |
 | Shewhart | Walter A. Shewhart | Erfinder der Regelkarte (1930er); KM8 |
 | Sollwert | Target value | Zielwert eines Merkmals, auf den der Prozess mittig einstellt (z. B. 10,00 mm); Lektion 0003 (R-On-Ramp, 5AHWIT WS) |
+| Spannweite | range | Maximum − Minimum, `diff(range(x))`; empfindlich gegen Ausreißer; `KM5-04` |
 | SPC | Statistical Process Control (Statistische Prozesslenkung) | Prozessüberwachung mit Regelkarten; KM8-Kern |
 | Toleranz | Tolerance | Erlaubte Abweichung vom Sollwert (z. B. ±0,15 mm); Lektion 0003 (R-On-Ramp, 5AHWIT WS) |
 | T²-Karte | Hotelling's T² | Multivariate Regelkarte; KM8 |
+| Varianz | variance | Mittlere quadrierte Abweichung vom Mittelwert, `var(x)` (Division durch n − 1); Einheit² (mm²), empfindlich; `KM5-04`, `KM5-05` |
 | Weibull | Weibull-Verteilung | Zentrale Lebensdauerverteilung; KM9b, NIST Kap. 8 |
 
 ## 3. Versuchsplanung (DoE/RSM)
@@ -201,7 +210,7 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | REPL | Read-Eval-Print-Loop | Interaktive R-Konsole (Prompt `>`): Ausdruck eingeben, Enter, R wertet aus und druckt; KM7-05 |
 | Rscript | — | Batch-Läufer von R: liest eine `.R`-Datei komplett aus (frische Session, kein Prompt) und beendet sich; Exit-Code signalisiert Erfolg/Fehler; KM7-05 |
 | RStudio | — | IDE für R (Posit); Oberfläche zu R — „erst R, dann RStudio"; KM7-04 |
-| sd() | Standard Deviation | Standardabweichung: typische Abweichung vom Mittelwert (Wurzel der Varianz); ohne `na.rm` → NA; SA-02/03 |
+| sd() | Standard Deviation | Standardabweichung: typische Abweichung vom Mittelwert (Wurzel der Varianz, teilt durch n − 1); ohne `na.rm` → NA; SA-02/03, `KM5-04`, `KM5-05` |
 | Schwanz-Regel | Eselsbrücke | Der Schwanz der Verteilung zieht den Mittelwert: Mittel ≈ Median = symmetrisch, Mittel > Median = rechtssteil (Ausreißer), Mittel < Median = linkssteil; SA-03 |
 | Shebang | `#!` | Erste Skript-Zeile (`#!/usr/bin/env Rscript`); sagt Linux/macOS, womit die Datei auszuführen ist (nach `chmod +x`); KM7-05 |
 | Simpson-Paradoxon | — | Trend kippt auf aggregierter Ebene: hier r = −0.24 gesamt trotz positiver Trends in jeder Art, weil die (in der Aggregation unsichtbare) Art die Höhenlage bestimmt; SA-01 |
