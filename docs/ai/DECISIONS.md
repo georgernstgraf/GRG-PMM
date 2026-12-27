@@ -3,8 +3,8 @@ type: Decisions
 title: DECISIONS — GRG-PMM
 description: Chronologische Entscheidungen — Ablage, Assets, Pages, Lehrplan-Layout, Quiz-Format
 tags: [pmm, entscheidungen, pages, lessons]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-27T09:08:43Z}
-verified: { by: opencode/knowledge-persistence, at: 2026-12-27T09:08:43Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-27T12:00:00Z}
+verified: { by: opencode/knowledge-persistence, at: 2026-12-27T12:00:00Z }
 status: stable
 sources:
   - id: issue-68
@@ -37,6 +37,30 @@ sources:
 
 Architectural and technical decisions made in this project.
 Each entry documents WHAT was decided and WHY.
+
+## 2026-12-27: `selbststudium/` aufgelöst — privater Bestand nach `~/svn/georg/Selbststudium-PMM/` (#69)
+
+- **Choice:** Der Selbststudium-Bestand (MISSION, RESOURCES, NOTES,
+  `learning-records/`, `prepared-lessons/`, `reference/`) wird aus dem
+  öffentlichen GRG-PMM-Repo entfernt und 1:1 nach
+  `~/svn/georg/Selbststudium-PMM/` verschoben (SVN r8103). Die Ablage
+  enthält eine eingefrorene Kopie des GRG-PMM-`assets/`-Ordners (inkl.
+  `style.css`) und einen eigenen `serve.sh`, damit die Bootstrap-Seiten per
+  HTTP weiterlaufen. `assets/style.css` wird aus GRG-PMM gelöscht (dort
+  ohne Nutzer; Lektionen laden `lesson.css`). Der teach-Arbeitsort ist in
+  `~/svn/georg/AGENTS.md` eingetragen.
+- **Why:** Das Lerntagebuch der Lehrperson („Georg ist Statistik-Anfänger",
+  Lernfortschritt) gehört nicht in ein öffentliches Unterrichts-Repo.
+  Alle Verweise im Repo (AGENTS, README, lehrplan, Kohorten-README,
+  workflows, `.gitignore`, `GLOSSAR.md` → regenerierte
+  `unterricht/ressourcen/glossar.html`, `docs/ai`) sind bereinigt.
+- **Tradeoff:** Die Git-Historie bleibt öffentlich lesbar (die Dateien
+  bleiben in alten Commits); bewusst akzeptiert — kein History-Rewrite
+  (Owner-Entscheidung 2026-12-27). Historische Einträge (#25
+  zweistellige Nummerierung, JG3-Rückpflege) bleiben unangetastet. Die im
+  HANDOFF geplante Fortsetzung „danach L05 bauen" wird durch die
+  Owner-Entscheidung ersetzt: zuerst L07 + L08 als öffentliche Lessons
+  unter `unterricht/KM5-04…`/`KM5-05…`.
 
 ## 2026-12-16: YouTube-Kanäle zentral katalogisiert, nicht in der Matrix (#63)
 

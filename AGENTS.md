@@ -18,7 +18,6 @@ This repository contains coursework for **Prozessmanagement (PMM)** at HTL Speng
 - `unterricht/` — Teaching layer (repo root). Prepared units lie **flat** as `<PREFIX>-<NN>-<slug>/` (`KM<#>` = Kompetenzmodul, `SA` = schulautonom; `<NN>` runs per KM) with `lesson.html` (also the presentation — no separate slide deck), `aufgabe.md` and day-README template `<PREFIX>-<NN>-<slug>.md`; an optional `daten/` subfolder holds raw student-download data (#37). **No Zweig-Fach folder** — semester plans live in `lehrplan/pmm-hwit/`
 - `assets/` — **Single shared asset folder** (repo root): CSS, JS (`loader.js`, `quiz.js`, `theme.js`, `github-pages-link.js`, `site.js`, `tables.js`, `lessons.js` (Lesson-Manifest, #65), `nav.js` (Docs-Sidebars, #65)), data (`betriebsdaten.csv`). All pages load these via the generic inline bootstrap (no repo name baked in).
 - Cohort folders (`4ahwit-x/`, `4ahwit-y/`, `5ahwit/`) hold **dated** lessons `YYYY-MM-DD__thema/lesson.html` (e.g. `4ahwit-y/2026-09-25__r-kennzahlen-und-verteilungen/`); undated lessons are canonical under `unterricht/` (cohort `prepared-lessons/` dissolved 2026-09-28, #20)
-- `selbststudium/` — Self-study workspace for learning R and statistics (Teach skill), incl. `prepared-lessons/`
 - `index.html`, `serve.sh`, `.nojekyll` — GitHub Pages entry, local live server, Jekyll bypass
 - `Unterlagen/` — Reference materials and scripts
 - `docs/` — Central documents (project specifications, AI knowledge files)
@@ -32,9 +31,8 @@ This repository contains coursework for **Prozessmanagement (PMM)** at HTL Speng
 - Class lesson folders: `<klasse>/YYYY-MM-DD__thema/` (e.g., `4ahwit-y/2026-09-25__r-kennzahlen-und-verteilungen/`)
   - During curriculum preparation (before teaching dates are known):
     `unterricht/<PREFIX>-<NN>-<slug>/` (`KM<#>` = Kompetenzmodul, `SA` =
-    schulautonom; `<NN>` runs per KM) with `lesson.html`; selbststudium keeps
-    its two-digit `prepared-lessons/`. Dated lessons live in the date folder
-    as `lesson.html`.
+    schulautonom; `<NN>` runs per KM) with `lesson.html`. Dated lessons live
+    in the date folder as `lesson.html`.
 - Lowercase with hyphens for multi-word names
 - ISO 8601 date prefix for all dated documents
 
@@ -133,16 +131,15 @@ with `okf-check` from the `knowledge-persistence` skill
 
 ## 9. Self-Study (Teach Skill)
 
-The `selbststudium/` directory is a teaching workspace powered by the
-global `teach` skill. Use it when the
-user wants to learn R, statistics, or any PMM-relevant topic.
+The self-study workspace is **private and outside this public repo**: it lives
+in `~/svn/georg/Selbststudium-PMM/` (formerly `selbststudium/`, dissolved
+2026-12-27, #69). Run the global `teach` skill from that directory.
 
-- Invoke `/teach` from anywhere in the project to start a learning session
-- The skill is hardwired to `selbststudium/` as the workspace root — no `cd` needed
-- `selbststudium/MISSION.md` defines the learning goal (R + statistics for teaching PMM)
-- `selbststudium/RESOURCES.md` lists curated courses, books, and communities
-- `selbststudium/learning-records/` tracks progress across sessions
-- `selbststudium/prepared-lessons/` contains generated interactive HTML lessons (two-digit numbering)
+- `MISSION.md` defines the learning goal (R + statistics for teaching PMM)
+- `RESOURCES.md` lists curated courses, books, and communities
+- `learning-records/` tracks progress across sessions
+- `prepared-lessons/` contains generated interactive HTML lessons (two-digit numbering)
+- It carries a frozen copy of this repo's `assets/` and its own `serve.sh`
 
 ## 10. Klassen-Lektionen (Create-Lesson-Skill)
 
@@ -167,9 +164,6 @@ user wants to learn R, statistics, or any PMM-relevant topic.
   so viele wie nötig (nicht mehr 1–5 gedeckelt); Richtige-Positionen rotieren.
 - Jede Lektion nutzt die **gemeinsamen Assets** unter `assets/` (Bootstrap +
   Badge), keine eigenen `assets/`-Ordner.
-- Selbststudium-Bestand (`selbststudium/prepared-lessons/`, `learning-records/`)
-  ist **zweistellig** nummeriert (`01`–`99`) — eigene fortlaufende Zählung mit
-  Querverweisen; bei Erreichen der Grenze (100) erneuter Umbau.
 - **Nachträge zu einer fertigen Lesson** liegen in dem einen Slot
   `unterricht/<LESSON>/beispiele/<slug>/` (self-contained, eigene
   `README.md` + `daten/`; bei R `.here` + `runbook.R`). Es gilt die

@@ -3,8 +3,8 @@ type: Conventions
 title: CONVENTIONS — GRG-PMM
 description: Fortlaufende Regeln — Naming, Language, Git, Repo-Struktur, Quizzes, Lernplattform, Assets, Tabellen, Datenquellen
 tags: [pmm, konventionen, pages, lessons]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-27T09:08:43Z}
-verified: { by: opencode/knowledge-persistence, at: 2026-12-27T09:08:43Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-27T12:00:00Z}
+verified: { by: opencode/knowledge-persistence, at: 2026-12-27T12:00:00Z }
 status: stable
 sources:
   - id: issue-68
@@ -72,7 +72,7 @@ pattern a student could exploit. Specifically:
   A/B/C/D and the correct-count varies — before committing.
 
 Applies to: `knowledge-exam` outputs (Multiple-Correct, `*_solutions.md`) AND
-teach-skill lesson quizzes (`quiz.js`, single-correct) in `selbststudium/`.
+teach-skill lesson quizzes (`quiz.js`, single-correct) in the private self-study workspace (`~/svn/georg/Selbststudium-PMM/`).
 
 ## Glossar & UE-Verweise (#6)
 
@@ -170,7 +170,7 @@ teach-skill lesson quizzes (`quiz.js`, single-correct) in `selbststudium/`.
 - Lektionen sind self-contained HTML ohne CDN-Abhängigkeiten (Offline-fähig
   auf Schul-Laptops); Quiz-Antworten mit gleicher Wortzahl.
 - Quiz-Richtige-Position rotiert (CONVENTIONS Answer-Shuffling gilt auch
-  für Kohorten-Lektionen, nicht nur selbststudium/).
+  für Kohorten-Lektionen und alle Prepared Lessons).
 - Hell/Dunkel-Umschalter über das gemeinsame `assets/theme.js` (alle
   Klassen-Lektionen). Kohorten-spezifische Aufhol-/Recap-Lektionen dürfen
   direkt in der Zielkohorte entstehen (im README kennzeichnen).
@@ -179,12 +179,12 @@ teach-skill lesson quizzes (`quiz.js`, single-correct) in `selbststudium/`.
 - **Deployter Pfad-Bestand ist die einzige referenzierbare Welt (#46, 2026-11-08):** Lesson-Seiten
   (`index.html` + `unterricht/`) dürfen nur auf Pfade zeigen, die im Pages-Artefakt liegen
   (aktuell 45 Dateien: `index.html`, `assets/`, `unterricht/`). Pfade zu `lehrplan/`,
-  `Projekte/`, `docs/`, `selbststudium/`, `Unterlagen/` lösen auf Pages nie auf (404).
-  Prüfung vor dem Commit: `grep -rE 'lehrplan/|Projekte/|docs/|selbststudium/|Unterlagen/' unterricht --include='*.html' | grep -vE 'https?://'` → 0 Treffer (nur relative Pfade zählen; Zeilen mit externen URLs sind legitime Fremdverweise — Baseline waren 3 Treffer, 2026-12-16, #65); nach dem Deploy Link-Sweep gegen Pages (0 × 404).
+  `Projekte/`, `docs/`, `Unterlagen/` lösen auf Pages nie auf (404).
+  Prüfung vor dem Commit: `grep -rE 'lehrplan/|Projekte/|docs/|Unterlagen/' unterricht --include='*.html' | grep -vE 'https?://'` → 0 Treffer (nur relative Pfade zählen; Zeilen mit externen URLs sind legitime Fremdverweise — Baseline waren 3 Treffer, 2026-12-16, #65); nach dem Deploy Link-Sweep gegen Pages (0 × 404).
 - GitHub Pages ist die **Lernplattform**: veröffentlicht wird **nur `unterricht/`**
   (+ zentrales `assets/` + Navigator `index.html`) über
   `.github/workflows/pages.yml` (rsync). Kohorten-Ordner (`4ahwit-*`, `5ahwit`),
-  `selbststudium/`, `lehrplan/`, `Unterlagen/` usw. werden **nicht** deployt.
+  `lehrplan/`, `Unterlagen/` usw. werden **nicht** deployt.
 - **Lesson-Manifest als Single Source of Truth (#65, 2026-12-16):** Die Root-`index.html`
   listet nichts mehr von Hand — sie ist die Landing Page; `assets/nav.js` rendert
   ihre Liste aus dem Manifest `assets/lessons.js` (je Lesson `path`/`title`/
@@ -273,8 +273,9 @@ teach-skill lesson quizzes (`quiz.js`, single-correct) in `selbststudium/`.
 - **Druck:** `@media print` setzt `display: table`, `width: 100%`,
   `overflow: visible` und dunklere Linien (`#8a8a8a`) — sonst schneidet der
   Querscroll die rechten Spalten ab.
-- `assets/style.css` (Selbststudium/Referenzseiten) bleibt bewusst bei
-  seinen einfachen Trennlinien; das Gitter gilt nur für die Lernplattform.
+- Die Selbststudium-/Referenzseiten (privat in `~/svn/georg/Selbststudium-PMM/`)
+  nutzen ihren eingefrorenen `assets/style.css`-Abzug mit einfachen
+  Trennlinien; das Gitter gilt nur für die Lernplattform.
 
 ## Abgedruckter Code-Output (#53, 2026-11-20)
 

@@ -26,7 +26,7 @@ jobs:
 
       - name: Site zusammenstellen
         # Lernplattform: nur index.html, assets/ und unterricht/ veröffentlichen.
-        # Kohorten-Ordner (4ahwit-x/y, 5ahwit), selbststudium/, lehrplan/ und
+        # Kohorten-Ordner (4ahwit-x/y, 5ahwit), lehrplan/ und
         # sonstige Ablagen sind nicht Teil der Lernplattform und bleiben außen vor.
         run: |
           mkdir -p _site

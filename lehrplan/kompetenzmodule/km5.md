@@ -5,8 +5,8 @@
 
 > **Status: Gerüst.** Wird ausgebaut, sobald relevant. **Wichtig:** KM5 ist
 > das Vorwissen, das der 4HWIT-Einstiegstest prüft — bei Lücken muss KM7
-> kompensieren. Für Georgs Selbststudium: JG3-Track 1 in
-> `selbststudium/reference/jg3-verlauf.html`.
+> kompensieren. Georgs privater Selbststudium-Lernpfad (JG3-Track) liegt
+> außerhalb des Repos in `~/svn/georg/Selbststudium-PMM/`.
 
 ## Lehrplan-Lehrstoff (Anlage 1.28, Abschnitt 5)
 

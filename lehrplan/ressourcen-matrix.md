@@ -147,8 +147,8 @@ aber von Kolleg:innen unterrichtet — **kein Material-Backlog für Georg**
   `lehrplan/r4ds-abdeckung.md`
 - **Lehrplan-Volltext (PMM-Auszug):**
   `lehrplan/pmm-hwit/LEHRPLAN.md`
-- **Ressourcen für Georgs Selbststudium:**
-  `selbststudium/RESOURCES.md`
+- **Ressourcen für Georgs Selbststudium (privat, außerhalb des Repos):**
+  `~/svn/georg/Selbststudium-PMM/RESOURCES.md`
 - **Fragestellungen + kuratiertes Datenmaterial für KM7/KM9a
   (Statistik Austria OGD, Eurostat, Rdatasets):**
   `Projekte/fragestellungen-statistik/` (#36)

@@ -13,8 +13,7 @@
      - Root-Landing und alle Seiten unter `unterricht/` bekommen Toggles +
        Navigation; die aktuelle-Lesson-Markierung und das TOC gibt es nur
        bei exaktem Manifest-Treffer (dekodierter Pfadvergleich gegen
-       __SITE_ROOT__). Kohorten-, Selbststudium- und Referenzseiten bleiben
-       unangetastet. beispiele/<slug>-Seiten (z. B. methodik.html) bekommen
+       __SITE_ROOT__). Kohorten- und Referenzseiten bleiben unangetastet. beispiele/<slug>-Seiten (z. B. methodik.html) bekommen
        die Navigation als Rückweg (keine Sackgasse), aber kein TOC.
 
    Fokus/ARIA: die Panels sind benannte Dialoge im Top-Layer (auch über

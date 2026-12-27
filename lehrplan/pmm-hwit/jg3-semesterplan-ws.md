@@ -5,9 +5,9 @@ Kompetenzmodul 5 (5. Semester) — RIS BGBl. II Nr. 262/2015, Anlage 1.28, Absch
 
 > **Kein Unterrichtsplan.** Georg unterrichtet den III. Jahrgang **nicht**.
 > Dieser Plan dokumentiert die **Vorwissen-/Selbststudiums-Planung** (KM5),
-> auf der die 4HWIT mit dem Einstiegstest aufsetzt. Lernpfad:
-> `selbststudium/reference/jg3-verlauf.html`; Lern-Lektionen unter
-> `selbststudium/prepared-lessons/` (zweistellige Nummerierung).
+> auf der die 4HWIT mit dem Einstiegstest aufsetzt. Lern-Lektionen liegen
+> unter `unterricht/`; Georgs privater Lernpfad (Verlaufsmap, Learning
+> Records) liegt außerhalb des Repos in `~/svn/georg/Selbststudium-PMM/`.
 
 **Bezug:** `../kompetenzmodule/km5.md` · **Extrakt:** `LEHRPLAN.md` (Abschnitt III)
 **Ressourcen-Anker:** `../ressourcen-matrix.md` (Keys `KM5-verteilungen`, `KM5-schaetzer`)
@@ -40,10 +40,11 @@ Track-Zuordnung: **Track 1** (Verteilungen) liegt komplett im WS; **Track 2**
 
 | L | Lektion |
 |---|---------|
-| 03 | [Lektion](../../selbststudium/prepared-lessons/03-zufallsvariablen-wahrscheinlichkeit.html) |
-| 04 | [Lektion](../../selbststudium/prepared-lessons/04-diskrete-verteilungen.html) |
+| 03 | — (Selbststudium-Fassung privat in `~/svn/georg/Selbststudium-PMM/prepared-lessons/`) |
+| 04 | — (Selbststudium-Fassung privat in `~/svn/georg/Selbststudium-PMM/prepared-lessons/`) |
 | 05–08 | — (noch zu bauen) |
 
 Eine Lektion pro Session; nachgewiesenes Verständnis wird in einem Learning
-Record festgehalten. **Fortschritts-Status** liegt ausschließlich in
-`selbststudium/` — dieser Semesterplan trägt bewusst keinen.
+Record festgehalten. **Fortschritts-Status** liegt ausschließlich in Georgs
+privater Ablage `~/svn/georg/Selbststudium-PMM/` — dieser Semesterplan trägt
+bewusst keinen.

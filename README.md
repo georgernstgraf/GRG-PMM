@@ -56,7 +56,6 @@ Der Lehrplan folgt **BGBl. II Nr. 262/2015, Anlage 1.28, Abschnitt 5** —
 | `unterricht/` | Vorbereitete Einheiten (flach): `<PREFIX>-<NN>-<slug>/` mit `lesson.html` (zugleich Präsentation), `aufgabe.md` + Tages-README-Vorlage, optionaler `daten/`-Unterordner für Schüler-Downloads (`KM<#>` = Kompetenzmodul, `SA` = schulautonom); `ressourcen/` mit den generierten Nachschlage-Seiten (Glossar, Video-Kanäle, #68) |
 | `assets/` | **Ein zentraler Ordner** für CSS/JS/Daten, die alle Seiten referenzieren (Loader, Theme, Quiz, `betriebsdaten.csv`) |
 | `4ahwit-x/`, `4ahwit-y/`, `5ahwit/` | Kohorten-Ablagen (klein, Repo-Root): Klassen-Hub, Datums-Ordner (`YYYY-MM-DD__thema/`), Teach-Workspace |
-| `selbststudium/` | Lern-Workspace der Lehrperson (R/Statistik): `prepared-lessons/`, `reference/`, `learning-records/` |
 | `index.html` | Einstiegsseite für GitHub Pages / lokalen Server |
 | `serve.sh` | Startet den lokalen Live-Server (Repo-Root) |
 | `GLOSSAR.md` | Abkürzungen & Fachbegriffe (AQL, DoE, R4DS, KM, …) |

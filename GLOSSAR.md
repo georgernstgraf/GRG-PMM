@@ -24,7 +24,7 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | **KM** | Kompetenzmodul (Lehrplan-Einheit, KM3–KM9b) | Kaplan-Meier (Schätzer, Überlebenszeitanalyse) | Kaplan-Meier nur im Zuverlässigkeits-Kontext (KM9b); sonst immer Kompetenzmodul |
 | **R** | Programmiersprache R | Zuverlässigkeitsfunktion R(t) | R(t) nur im Zuverlässigkeits-Kontext (KM9b) |
 | **CI** | Confidence Interval (Konfidenzintervall) | Continuous Integration (Software) | In diesem Repo **immer** Konfidenzintervall |
-| **LR** | Learning Record (Lernprotokoll, `selbststudium/learning-records/`) | Likelihood Ratio (Statistik) | In diesem Repo **immer** Learning Record |
+| **LR** | Learning Record (Lernprotokoll der Lehrperson, privat in `~/svn/georg/Selbststudium-PMM/learning-records/`) | Likelihood Ratio (Statistik) | In diesem Repo **immer** Learning Record |
 | **SS** | Sommersemester | — | Gegenstück: WS = Wintersemester |
 | **DS** | Doppelstunde (2 Schulstunden) | Data Science | In Semesterplänen **immer** Doppelstunde |
 
@@ -182,7 +182,7 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | locale | Ländereinstellung | Legt Dezimal-/Gruppierungszeichen fest: `read_csv2()` nimmt Komma als Dezimal, `locale(decimal_mark = ".")` stellt um; SA-04 |
 | LSR | Learning Statistics with R (Navarro) | Freie Statistik-Lektüre; Anker für Verteilungen/Tests (Kap. 9–16) |
 | Mapping (vs. Einstellung) | — | `color = species` in `aes()` ordnet eine Spalte zu (Info aus den Daten) ≠ `color = "red"` im Geom (feste Deko, unverändert); SA-00/01 |
-| ML | Machine Learning | Bewusst **out of scope** (siehe `selbststudium/MISSION.md`) |
+| ML | Machine Learning | Bewusst **out of scope** (siehe `~/svn/georg/Selbststudium-PMM/MISSION.md`) |
 | n() | — | dplyr-Helper: zählt die Zeilen je Gruppe in `summarise()` — zählt alle Zeilen, auch die mit NA; SA-02 |
 | NA | Not Available | Fehlender Wert in R; sobald einer im Vektor liegt, liefern `mean()` & Co. NA, bis `na.rm = TRUE` die Lücken für die Rechnung weglässt; SA-00 |
 | NA-Marker | — | Zeichen für fehlende Werte in Dateien (NASA: `***`, Werkstatt: „n. gemessen") — per `na =` beim Einlesen deklarieren, sonst wird die ganze Spalte Text; SA-04 |
@@ -232,8 +232,8 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | Einstiegstest | — | Test zu Schuljahresbeginn (Repo GRG-PMM-T, 2026-09-07); prüft KM5/KM6-Vorwissen; reservierte DS R1 (KM7, 4HWIT WS) |
 | GRG-PMM | — | Dieses Repository (Unterrichtsmaterial, öffentlich) |
 | GRG-PMM-T | — | Test-Repository (privat) mit Prüfungsangaben |
-| JG3-Track | — | Georgs Selbststudium-Pfad durch KM5/KM6; `selbststudium/reference/jg3-verlauf.html` |
-| L03 … | — | Lektions-Nummern im Selbststudium (`selbststudium/prepared-lessons/`) |
+| JG3-Track | — | Georgs Selbststudium-Pfad durch KM5/KM6; Verlaufsmap privat in `~/svn/georg/Selbststudium-PMM/reference/jg3-verlauf.html` |
+| L03 … | — | Lektions-Nummern im Selbststudium (privat in `~/svn/georg/Selbststudium-PMM/prepared-lessons/`) |
 | Lern-Lektion | — | Interaktive HTML-Lektion für Georg (teach skill), Artefakt 1 von 3 pro UE |
 | LR | Learning Record | Lernprotokoll nach jeder Selbststudium-Einheit — ⚠ Kollision, s.o. |
 | Matrix-Key | — | Slug je Lehrplan-Thema in `lehrplan/ressourcen-matrix.md` (z.B. `KM7-tests`) |

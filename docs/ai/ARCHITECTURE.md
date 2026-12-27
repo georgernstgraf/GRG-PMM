@@ -3,7 +3,7 @@ type: Architecture
 title: ARCHITECTURE — GRG-PMM
 description: Lebende Strukturkarte — Verzeichnislayout, HTML-Seitenaufbau, Wissensdateien, wichtigste Flüsse
 tags: [pmm, architecture, structure]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-27T09:08:43Z}
+generated: { by: opencode/knowledge-persistence, at: 2026-12-27T12:00:00Z}
 status: stable
 sources:
   - id: issue-68
@@ -30,7 +30,7 @@ Overwritten when structural changes occur during a session.
 
 ## Overview
 
-GRG-PMM is a teaching repository for the subject Prozessmanagement (PMM, Maturafach) at HTL Spengergasse, Abteilung Wirtschaftsingenieure (Technisches Management & Umwelt). Its `lehrplan/` follows the skill convention with a **Fach-Ebene** at the root (METADATA, RIS, KM-Steckbriefe, KM-keyed resources) and a **Zweig-Ebene** `pmm-hwit/` (extract, class extracts, semester plans); `unterricht/` holds only flat prepared units. A single shared asset folder (`assets/`) and a self-study workspace (`selbststudium/`) for Georg's R/statistics learning path round it out. All HTML pages load assets through a generic inline bootstrap (repo-name-agnostic) and run via a local **live server** or GitHub Pages (no `file://`).
+GRG-PMM is a teaching repository for the subject Prozessmanagement (PMM, Maturafach) at HTL Spengergasse, Abteilung Wirtschaftsingenieure (Technisches Management & Umwelt). Its `lehrplan/` follows the skill convention with a **Fach-Ebene** at the root (METADATA, RIS, KM-Steckbriefe, KM-keyed resources) and a **Zweig-Ebene** `pmm-hwit/` (extract, class extracts, semester plans); `unterricht/` holds only flat prepared units. A single shared asset folder (`assets/`) rounds it out; Georg's self-study workspace for R/statistics lives privately outside the repo in `~/svn/georg/Selbststudium-PMM/`. All HTML pages load assets through a generic inline bootstrap (repo-name-agnostic) and run via a local **live server** or GitHub Pages (no `file://`).
 
 ## Directory Layout
 
@@ -39,10 +39,9 @@ GRG-PMM is a teaching repository for the subject Prozessmanagement (PMM, Maturaf
 | `lehrplan/` | Curriculum layer — **Fach-Ebene** (root): `METADATA.md` (legal basis, RIS refs, amendment history, class mapping), `RIS/` (RIS law-text PDFs only, ISO-date prefix), `kompetenzmodule/` (didactic KM-Steckbriefe km3–km9b), `ressourcen-matrix.md`, `ressourcen-youtube.md` (video-channel catalog, #63), `r4ds-abdeckung.md` (KM-keyed resources) |
 | `lehrplan/pmm-hwit/` | Curriculum layer — **Zweig-Ebene**: `LEHRPLAN.md` (full extract JG1–JG5), `RIS.md` (legal status/amendments), `4HWIT/`+`5HWIT/` (class extracts), semester plans `jg{3,4,5}-semesterplan-{ws,ss}.md` (`jg3` = Vorwissen-/Selbststudiums-Planung) |
 | `unterricht/` | Teaching layer: prepared units **flat at root** as `<PREFIX>-<NN>-<slug>/` (`KM<#>` = Kompetenzmodul, `SA` = schulautonom; `<NN>` runs per KM) each with `lesson.html` (= presentation, no separate deck), `aufgabe.md` (Beispiel 1–3), optional `daten/` subfolder for student downloads (#37); no day-README template since #40. Plus `ressourcen/` with the generated reference pages `glossar.html` (from `GLOSSAR.md`) and `videos.html` (from `lehrplan/ressourcen-youtube.md`) — not in the lesson manifest (#68). **No Zweig-Fach folder** — plans live in `lehrplan/pmm-hwit/` |
-| `assets/` | **Single shared asset folder** (repo root): `lesson.css`, `style.css`, `theme.js`, `quiz.js` (Lernquiz Format 2.1 + Radio-Altmodus), `tables.js` (Tabellen-Querscroll, hüllt jede Tabelle in `.tabelle-scroll`), `lessons.js` (Lesson-Manifest — Single Source of Truth für Landing-Liste + Sidebars, #65), `nav.js` (Docs-Sidebars: ☰ Navigation + ≡ In-Page-TOC, native `<dialog>`-Panels, #65; fester „Nachschlagen“-Block für Glossar + Video-Kanäle, #68), `loader.js` (root resolver + injector), `site.js` (per-repo config: Pages base + badge label), `github-pages-link.js` (badge), `betriebsdaten.csv` |
+| `assets/` | **Single shared asset folder** (repo root): `lesson.css`, `theme.js`, `quiz.js` (Lernquiz Format 2.1 + Radio-Altmodus), `tables.js` (Tabellen-Querscroll, hüllt jede Tabelle in `.tabelle-scroll`), `lessons.js` (Lesson-Manifest — Single Source of Truth für Landing-Liste + Sidebars, #65), `nav.js` (Docs-Sidebars: ☰ Navigation + ≡ In-Page-TOC, native `<dialog>`-Panels, #65; fester „Nachschlagen“-Block für Glossar + Video-Kanäle, #68), `loader.js` (root resolver + injector), `site.js` (per-repo config: Pages base + badge label), `github-pages-link.js` (badge), `betriebsdaten.csv` |
 | `4ahwit-x/`, `4ahwit-y/` | Root cohort folders (lowercase = cohort storage). Hub `README.md` + `MISSION/RESOURCES/NOTES.md`, `YYYY-MM-DD__thema/lesson.html` (dated lessons). Undated lessons are canonical under `unterricht/`; cohort `prepared-lessons/` dissolved 2026-09-28 (#20) |
 | `5ahwit/` | Root cohort folder in SWP pattern: hub-README + `teach/` (`MISSION/NOTES/RESOURCES`, `reference/`, `learning-records/`), `hausaufgaben/`, date folders; R-On-Ramp lessons referenced from `unterricht/SA-01…SA-03` |
-| `selbststudium/` | Self-study workspace (teach skill): `MISSION.md`, `RESOURCES.md`, `NOTES.md`, `prepared-lessons/` (two-digit), `reference/` (glossar, jg3-/km7-verlaufsmap, r-setup), `learning-records/` |
 | `index.html` | Landing page for GitHub Pages / local server; the lesson list renders from the manifest `assets/lessons.js` via `assets/nav.js` (#65); static block „Nachschlagen & Ressourcen“ links Glossar and video catalog (#68) |
 | `serve.sh` | Local live server (repo root) |
 | `.nojekyll` | Bypass Jekyll on GitHub Pages |
@@ -99,7 +98,7 @@ test.
 ## Key Flows
 
 - Lehrplan (`lehrplan/`) → KM-Steckbriefe (`lehrplan/kompetenzmodule/`) → Semesterpläne (`lehrplan/pmm-hwit/jg<N>-semesterplan-*.md`) → prepared units (`unterricht/<PREFIX>-<NN>-<slug>/lesson.html`)
-- Semesterpläne → Selbststudium-Lektionen (`selbststudium/prepared-lessons/`) → Learning Records (`learning-records/`)
+- Semesterpläne → prepared lessons (`unterricht/<PREFIX>-<NN>-<slug>/lesson.html`); Georgs privater Lernfortschritt (Learning Records, Verlaufsmap) liegt in `~/svn/georg/Selbststudium-PMM/`
 - Semesterplan JG4-WS → prepared units (`unterricht/SA-…`, `unterricht/KM5-…`) ↔ dated cohort lessons (`<klasse>/YYYY-MM-DD__thema/lesson.html`)
 - **Master/Kopien (#14):** Master units under `unterricht/` → cohort-specific copies/adaptions in the cohort folder (e.g. `5ahwit/hausaufgaben/`); cohort `prepared-lessons/` dissolved 2026-09-28 (#20)
 - All HTML → shared `assets/` via inline bootstrap; badge via `assets/site.js`

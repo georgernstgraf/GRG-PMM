@@ -3,8 +3,8 @@ type: State
 title: STATE — GRG-PMM
 description: Aktueller Projektstatus — Fokus, abgeschlossene Zyklen, offene Punkte
 tags: [pmm, status]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-27T09:08:43Z}
-verified: { by: opencode/knowledge-persistence, at: 2026-12-27T09:08:43Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-27T12:00:00Z}
+verified: { by: opencode/knowledge-persistence, at: 2026-12-27T12:00:00Z }
 status: stable
 sources:
   - id: issue-68
@@ -41,6 +41,16 @@ sources:
 Current status as of 2026-12-22.
 
 ## Current Focus
+**`selbststudium/` aufgelöst — privater Bestand in SVN (#69 — closing, 2026-12-27):**
+Der private Selbststudium-Bestand (MISSION, RESOURCES, NOTES,
+`learning-records/`, `prepared-lessons/`, `reference/`) liegt jetzt in
+`~/svn/georg/Selbststudium-PMM/` (SVN r8103, inkl. eingefrorener
+`assets/`-Kopie und eigenem `serve.sh`). Aus GRG-PMM entfernt: der Ordner
+`selbststudium/` und `assets/style.css`; alle Verweise bereinigt
+(AGENTS, README, lehrplan, Kohorten-README, workflows, `.gitignore`,
+`GLOSSAR.md` → regenerierte `unterricht/ressourcen/glossar.html`,
+`docs/ai`). Git-Historie bleibt öffentlich (bewusst). Nächster Schritt
+laut Owner: L07 + L08 als öffentliche Lessons (`unterricht/KM5-04…`/`KM5-05…`).
 **Nachschlage-Seiten + Video-Tipps auf der Lernplattform (#68 — closing, 2026-12-27):**
 `Unterlagen/build-ressourcen.py` erzeugt aus `GLOSSAR.md` und
 `lehrplan/ressourcen-youtube.md` die deployten Seiten
@@ -184,9 +194,9 @@ Kohorten-Archiv (`4ahwit-x/`, `4ahwit-y/`, `5ahwit/`). Neu:
 `Unterlagen/check-links.sh` (getrackte `href`/`](…)`-Ziele, `--all`,
 `--strict`; 403/429/5xx = WARN, 404/410/000 = FAIL, Exit 1) — Standardlauf
 24 URLs grün, `--all` deckt zusätzlich zwei Altlasten in
-`selbststudium/RESOURCES.md` auf (Kaggle-R-Kurs weg, `adv-r`-DSL-Kapitel
+`~/svn/georg/Selbststudium-PMM/RESOURCES.md` auf (Kaggle-R-Kurs weg, `adv-r`-DSL-Kapitel
 verschoben), beide ersetzt. Offen: erfundener YouTube-Playlist-Link in
-`selbststudium/prepared-lessons/02-daten-einlesen-deskriptiv.html`.
+`~/svn/georg/Selbststudium-PMM/prepared-lessons/02-daten-einlesen-deskriptiv.html`.
 
 **Lernplattform-Navigator gerettet (#45) und Pages-Inhalte gesäubert (#46), 2026-11-08:**
 Die Startseite war auf jedem Aufrufweg (`/`, `/index.html`, Pages) unformatiert — die
@@ -296,7 +306,7 @@ alle per `Rscript` geprüft, Commit `5587a60`.
 
 **Lernplattform (#27):** GitHub Pages liefert nur noch `index.html`, `assets/`
 und `unterricht/` (`.github/workflows/pages.yml`, umgestellt von legacy
-Branch-Deploy); Kohorten (`4ahwit-*`, `5ahwit`), `selbststudium/` und
+Branch-Deploy); Kohorten (`4ahwit-*`, `5ahwit`), das Selbststudium und
 `lehrplan/` sind raus. Der Navigator `index.html` listet jetzt alle
 `unterricht/`-Lessons (SA + KM5–KM7) und keine Kohorten-/Lehrplan-Links mehr.
 

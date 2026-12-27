@@ -5,9 +5,9 @@ Kompetenzmodul 6 (6. Semester) — RIS BGBl. II Nr. 262/2015, Anlage 1.28, Absch
 
 > **Kein Unterrichtsplan.** Georg unterrichtet den III. Jahrgang **nicht**.
 > Dieser Plan dokumentiert die **Vorwissen-/Selbststudiums-Planung** (KM6),
-> auf der die 4HWIT mit dem Einstiegstest aufsetzt. Lernpfad:
-> `selbststudium/reference/jg3-verlauf.html`; Lern-Lektionen unter
-> `selbststudium/prepared-lessons/` (zweistellige Nummerierung).
+> auf der die 4HWIT mit dem Einstiegstest aufsetzt. Lern-Lektionen liegen
+> unter `unterricht/`; Georgs privater Lernpfad (Verlaufsmap, Learning
+> Records) liegt außerhalb des Repos in `~/svn/georg/Selbststudium-PMM/`.
 
 **Bezug:** `../kompetenzmodule/km6.md` · **Extrakt:** `LEHRPLAN.md` (Abschnitt III)
 **Ressourcen-Anker:** `../ressourcen-matrix.md` (Keys `KM6-konfidenz`,
@@ -43,5 +43,6 @@ komplett im SS.
 | 09–15 | — (noch zu bauen) |
 
 Eine Lektion pro Session; nachgewiesenes Verständnis wird in einem Learning
-Record festgehalten. **Fortschritts-Status** liegt ausschließlich in
-`selbststudium/` — dieser Semesterplan trägt bewusst keinen.
+Record festgehalten. **Fortschritts-Status** liegt ausschließlich in Georgs
+privater Ablage `~/svn/georg/Selbststudium-PMM/` — dieser Semesterplan trägt
+bewusst keinen.

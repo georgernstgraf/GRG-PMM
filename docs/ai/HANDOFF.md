@@ -3,7 +3,7 @@ type: Handoff
 title: HANDOFF — GRG-PMM
 description: Offene Aufgaben — was die nächste Sitzung zuerst erledigen muss
 tags: [pmm, handoff]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-16T14:35:08Z}
+generated: { by: opencode/knowledge-persistence, at: 2026-12-27T12:00:00Z}
 status: stable
 sources:
   - id: issue-66
@@ -191,14 +191,30 @@ KM6-Lücken Bonus-UE aktivieren.
 
 ### JG3-Lern-Tracks (Phase 0) fortsetzen
 **Priority:** high
-**Context:** Georg lernt JG3-Vorwissen (KM5+KM6) selbst. Track 1 L03 ✅,
-L04 Binomial ✅ + Hypergeometrisch ✅ (LR 08/09); Poisson offen.
+**Context:** Georg lernt JG3-Vorwissen (KM5+KM6) selbst. Seit 2026-12-27
+(#69) liegt der komplette Selbststudium-Bestand privat in
+`~/svn/georg/Selbststudium-PMM/` (MISSION, RESOURCES, NOTES,
+`learning-records/`, `prepared-lessons/`, `reference/jg3-verlauf.html`,
+`km7-verlauf.html`, eingefrorene `assets/`-Kopie, eigener `serve.sh`);
+nicht mehr im öffentlichen GRG-PMM-Repo. Track 1 L03 ✅, L04 Binomial ✅ +
+Hypergeometrisch ✅ (LR 08/09); Poisson offen.
 Didaktik-Präferenzen: kleine Häppchen, komplette Angabe bei jeder
 Wiederholung, keine neuen Begriffe ungeklärt in Aufgaben, kein LaTeX im
 Chat (teach-Skill).
-**Action:** L04 Abschnitt 3 (Poisson) teachen — Einstieg über „Ereignisse
-pro Einheit statt Stücke pro Los"; LR schreiben, `jg3-verlauf.html`
-auf ✅; danach L05 bauen.
+**Action:** Owner-Entscheidung 2026-12-27: Statt L05 zunächst **L07 + L08**
+als öffentliche Prepared Lessons unter `unterricht/` bauen (KM5-04
+Lage- & Streumaße, KM5-05 Parameter vs. Schätzwerte; eigene Issues);
+L05/L06 bleiben vorerst „noch zu bauen“. L04 Abschnitt 3 (Poisson)
+weiterhin teachen — LR und `jg3-verlauf.html` in der SVN-Ablage pflegen.
+
+### Kommentar in `opencode-helpers/skills/lernplattform/SKILL.md` nachziehen (Observed Drift, #69)
+**Priority:** low
+**Context:** Der Gating-Absatz (Z. ~91–92) nennt noch
+„Selbststudium- und Referenzseiten"; die Selbststudium-Seiten sind seit
+#69 nicht mehr im Repo. `assets/nav.js` (Kommentar) und `assets/style.css`
+(entfernt) sind bereits bereinigt.
+**Action:** In `opencode-helpers` den Kommentar auf „Kohorten- und
+Referenzseiten" kürzen, Commit + Push mit Issue-Referenz.
 
 
 ## Erledigt (dieser Zyklus)

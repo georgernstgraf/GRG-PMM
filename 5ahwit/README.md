@@ -65,7 +65,7 @@ Auswertung aller 18 abgegebenen Repos:
 ausdrücklich „nicht verstanden"), Boxplot/Grafikwahl 2×, Z-Test, Binomial-
 verteilung und Teststärke je 1×. Kein Wunsch betrifft DoE/RSM — also genau
 den Stoff, der UE 1 eröffnet. Das deckt sich mit der in
-[LR 0001](../selbststudium/learning-records/01-vorwissen.md) offenen Lücke:
+LR 0001 (privates Lerntagebuch, `~/svn/georg/Selbststudium-PMM/learning-records/`) offenen Lücke:
 KM7 (Tests, ANOVA) und `lm()`-Lesekompetenz sind Voraussetzung für UE 1.
 
 **Daraus:** Fünf Prepared Lessons in `unterricht/` (siehe Tabelle oben),
@@ -85,7 +85,7 @@ Cheatsheet). In der DS: Lektion 01 (ggplot) live, Lektion 02 (dplyr) als
 Nachbereitung; Lektion 03 (Daten einlesen & deskriptiv, Betriebsdaten)
 als Vorbereitung auf die nächste DS. HÜ: Lektion 01 durcharbeiten +
 Hausaufgabe UE 1. Abweichung vom Semesterplan dokumentiert
-([learning-record 0001](../selbststudium/learning-records/01-vorwissen.md)).
+(learning-record 0001, privates Lerntagebuch in `~/svn/georg/Selbststudium-PMM/learning-records/`).
 
 ### 2026-09-09
 
