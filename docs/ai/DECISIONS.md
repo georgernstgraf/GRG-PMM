@@ -38,6 +38,26 @@ sources:
 Architectural and technical decisions made in this project.
 Each entry documents WHAT was decided and WHY.
 
+## 2026-12-27: KM5-Lektionen L05 + L06 gebaut — Normalverteilung, Exponentialverteilung (#71)
+
+- **Choice:** `unterricht/KM5-06-normalverteilung-und-standardisierung/`
+  (L05: Dichte vs. Wahrscheinlichkeit, 68-95-99,7, z-Transformation,
+  `pnorm`/`qnorm`/`rnorm`, Verteilungsgrafik, normal vs. binomial; 9 Quizze,
+  25 Fragen) und `unterricht/KM5-07-exponentialverteilung/` (L06: Rate λ,
+  E(X) = σ = 1/λ, `dexp`/`pexp`/`qexp`/`rexp`, Gedächtnislosigkeit,
+  Poisson-Bezug, Ausfall-/Weibull-Ausblick; 6 Quizze, 16 Fragen).
+  Manifest `group: "km5"`, Semesterplan L05/L06 verlinkt, Querverweise
+  KM5-05 → KM5-06 → KM5-07 → KM5-04, Glossar um Dichte, Ereignisrate λ,
+  Exponentialverteilung, Gedächtnislosigkeit, Normalverteilung,
+  Standardisierung, Standardnormalverteilung ergänzt (68-95-Regel auf
+  68-95-99,7 erweitert).
+- **Why:** Schließt die letzten beiden Lücken des JG3-KM5-Plans; alle
+  R-Zahlen per `Rscript` verifiziert (Seeds 2026–2029, 42, 7 in den
+  Simulationsbeispielen). Lektüre: Navarro Kap. 9–10, ergänzend NIST.
+- **Tradeoff:** Kein interaktiver Browser-/Beamer-Klicktest im Bau-Lauf;
+  statische Quiz-Vertragsprüfung grün. Kein `daten/`-Ordner — beide Lessons
+  rechnen mit Simulationen/konkreten Beispielzahlen.
+
 ## 2026-12-27: KM5-Lektionen L07 + L08 gebaut — Lage- & Streumaße, Parameter vs. Schätzwerte (#70)
 
 - **Choice:** Zwei neue Prepared Lessons unter `unterricht/`:

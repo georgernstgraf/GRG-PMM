@@ -279,9 +279,19 @@
 <td>Sensitiv für kleine, anhaltende Shifts; KM8</td>
 </tr>
 <tr>
+<td>Dichte (Wahrscheinlichkeitsdichte)</td>
+<td>probability density</td>
+<td>Höhe f(x) der Verteilungskurve — keine Wahrscheinlichkeit, darf &gt; 1 sein; Wahrscheinlichkeit = Fläche unter der Kurve; <code>KM5-06</code></td>
+</tr>
+<tr>
 <td>EDA</td>
 <td>Exploratory Data Analysis</td>
 <td>Explorative Datenanalyse; R4DS Kap. 10, UE 3 (KM7, 4HWIT WS)</td>
+</tr>
+<tr>
+<td>Ereignisrate λ</td>
+<td>rate (lambda)</td>
+<td>Mittlere Anzahl Ereignisse pro Zeiteinheit; Kehrwert der mittleren Wartezeit (1/λ); <code>KM5-07</code></td>
 </tr>
 <tr>
 <td>Erwartungstreue</td>
@@ -294,9 +304,20 @@
 <td>Regelkarte mit „Gedächtnis"; KM8</td>
 </tr>
 <tr>
+<td>Exponentialverteilung</td>
+<td>exponential distribution</td>
+<td>Stetige Verteilung der Wartezeit bis zum nächsten Ereignis bei konstanter Rate λ: f(x) = λe^(−λx), F(x) = 1 − e^(−λx), E(X) = σ = 1/λ; R: <code>dexp</code>/<code>pexp</code>/<code>qexp</code>/<code>rexp</code>; <code>KM5-07</code></td>
+</tr>
+<tr>
 <td>FWER</td>
 <td>Family-Wise Error Rate</td>
 <td>α-Inflation bei multiplen Tests; Korrektur: Bonferroni-Holm</td>
+</tr>
+<tr>
+<td>Gedächtnislosigkeit</td>
+<td>memorylessness</td>
+<td>Eigenschaft der Exponentialverteilung: P(X &gt; s + t</td>
+<td>X &gt; s) = P(X &gt; t) — die Restwartezeit hängt nicht von der bereits gewarteten Zeit ab; <code>KM5-07</code></td>
 </tr>
 <tr>
 <td>Gesetz der großen Zahlen (GGZ)</td>
@@ -357,6 +378,11 @@
 <td>Naive Varianz</td>
 <td>naive variance</td>
 <td><code>mean((x - mean(x))^2)</code> mit Division durch n; unterschätzt σ² im Mittel um den Faktor (n−1)/n; <code>KM5-05</code></td>
+</tr>
+<tr>
+<td>Normalverteilung</td>
+<td>normal distribution</td>
+<td>Stetige, glockenförmige Verteilung mit Parametern μ (Lage) und σ (Streuung), N(μ, σ²); R: <code>dnorm</code>/<code>pnorm</code>/<code>qnorm</code>/<code>rnorm</code>; Wahrscheinlichkeiten sind Flächen; <code>KM5-06</code></td>
 </tr>
 <tr>
 <td>OC-Kurve</td>
@@ -422,6 +448,16 @@
 <td>SPC</td>
 <td>Statistical Process Control (Statistische Prozesslenkung)</td>
 <td>Prozessüberwachung mit Regelkarten; KM8-Kern</td>
+</tr>
+<tr>
+<td>Standardisierung (z-Transformation)</td>
+<td>standardisation / z-score</td>
+<td>z = (x − μ)/σ misst den Abstand in Standardabweichungen, ist einheitenlos und führt zu N(0, 1); mit σ, nicht s; <code>KM5-06</code>, KM7-01</td>
+</tr>
+<tr>
+<td>Standardnormalverteilung</td>
+<td>standard normal distribution</td>
+<td>Normalverteilung mit μ = 0 und σ = 1, Ziel der Standardisierung; <code>qnorm(0.975) = 1,96</code>; <code>KM5-06</code></td>
 </tr>
 <tr>
 <td>Toleranz</td>
@@ -658,9 +694,9 @@
 </tr></thead>
 <tbody>
 <tr>
-<td>68-95-Regel</td>
-<td>„68–95“-Daumenregel</td>
-<td>Bei glockenförmiger Verteilung liegen ~68 % der Werte im Bereich ±1 sd und ~95 % im Bereich ±2 sd um den Mittelwert — Faustregel, keine Formel-Garantie; Grundlage der Regelkarten (Brücke zu KM 8); SA-03</td>
+<td>68-95-99,7-Regel</td>
+<td>empirical rule</td>
+<td>Bei Normalverteilung liegen ~68,3 % / 95,4 % / 99,7 % der Werte innerhalb μ ± 1/2/3σ — Näherung, gilt nur für Normalverteilung; Grundlage der Regelkarten (Brücke zu KM 8); <code>KM5-06</code>, SA-03</td>
 </tr>
 <tr>
 <td>0-basiert</td>
@@ -690,7 +726,7 @@
 <tr>
 <td>d/p/q/r</td>
 <td>density / probability / quantile / random</td>
-<td>R-Funktionsfamilien für Verteilungen (<code>dnorm</code>, <code>pnorm</code>, <code>qnorm</code>, <code>rnorm</code>, …); UE 4 (KM7, 4HWIT WS)</td>
+<td>R-Funktionsfamilien für Verteilungen (<code>dnorm</code>, <code>pnorm</code>, <code>qnorm</code>, <code>rnorm</code>, …; <code>dexp</code>/<code>pexp</code>/<code>qexp</code>/<code>rexp</code>); UE 4 (KM7, 4HWIT WS), <code>KM5-06</code>, <code>KM5-07</code></td>
 </tr>
 <tr>
 <td>choose / dbinom / pbinom</td>

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion KM5-07 — Exponentialverteilung</title>
+<script>(function(){var s=location.pathname.split("/");s.pop();(function t(){if(!s.length)return;var r=s.join("/")+"/",e=document.createElement("script");e.src=r+"assets/loader.js";e.setAttribute("data-css","lesson.css");e.setAttribute("data-js","quiz.js,theme.js");e.onerror=function(){s.pop();t()};e.onload=function(){if(!window.__SITE_ROOT__){s.pop();t()}};document.head.appendChild(e)})()})();</script>
+
+</head>
+<body>
+
+<header class="meta">
+  <button type="button" class="theme-toggle" id="theme-toggle"
+          aria-pressed="false">Dunkel</button>
+  <span class="kicker">Lektion KM5-07 · Exponentialverteilung</span>
+  <h1>Warten, bis etwas passiert: die Exponentialverteilung</h1>
+  <p class="subtitle">Rate λ, mittlere Wartezeit 1/λ — und warum die letzte
+  Stunde ohne Anruf nichts an der nächsten Wartezeit ändert.</p>
+</header>
+
+<div class="callout tipp">
+  <span class="label">Lektüre</span>
+  <p>Navarro, <a href="https://learningstatisticswithr.com/09-probability.html">Learning
+     Statistics with R</a> (englisch) — lies <strong>Kap. 9 (Probability)</strong>
+     vor der Aufgabe: Wahrscheinlichkeitsverteilungen, Dichte und Fläche unter
+     der Kurve. Ergänzend das
+     <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3667.htm">NIST
+     e-Handbook, Exponential Distribution</a> (englisch). Die Dichte-Idee
+     kennst du schon aus
+     <a href="../KM5-06-normalverteilung-und-standardisierung/lesson.html">Lektion
+     KM5-06 — Normalverteilung und Standardisierung</a>.</p>
+</div>
+
+<section>
+  <div class="baustein">Einstiegsfrage</div>
+  <p>Die Hotline hat in den letzten acht Stunden <strong>120 Anrufe</strong>
+  protokolliert. Das sind im Schnitt 15 Anrufe pro Stunde — oder
+  <strong>0,25 Anrufe pro Minute</strong>.</p>
+  <p>Gerade war <strong>vier Minuten lang kein Anruf</strong>. Glaubst du,
+  der nächste kommt jetzt schneller? Und wie wahrscheinlich ist es, dass du
+  insgesamt länger als <strong>10 Minuten</strong> auf den nächsten Anruf
+  wartest?</p>
+  <p>Die Antwort braucht kein Bauchgefühl, sondern ein Modell für
+  Wartezeiten: die <strong>Exponentialverteilung</strong>. Sie beschreibt die
+  Zeit bis zum nächsten Ereignis, wenn Ereignisse mit konstanter Rate
+  eintreffen — und sie hat eine Eigenschaft, die im Alltag ständig
+  schiefgeht.</p>
+</section>
+
+<section>
+  <div class="baustein">Ziel-Artefakt</div>
+  <p>Am Ende liest du aus vier Aufrufen eine ganze Wartezeit-Tabelle:</p>
+<pre>
+rate &lt;- 120 / (8 * 60)        <span class="cmt"># 0.25 Anrufe pro Minute</span>
+round(pexp(c(2, 4, 8, 10), rate = 0.25), 4)
+<span class="cmt"># → 0.3935 0.6321 0.8647 0.9179
+#     ↑ 2 min  ↑ 4 min  ↑ 8 min  ↑ 10 min
+#     P(Wartezeit höchstens ...)</span>
+</pre>
+  <p>Mit <code>pexp()</code> beantwortest du „höchstens so lange“, mit
+  <code>dexp()</code> die Dichte, mit <code>qexp()</code> die umgekehrte
+  Frage nach der Wartezeit und mit <code>rexp()</code> simulierte
+  Wartezeiten. Ein Modell, vier Blickwinkel — und ein Parameter λ.</p>
+  <p><em>Hinweis zu den Quizzes:</em> Bei jeder Frage können keine, eine,
+  mehrere oder alle vier Optionen stimmen.</p>
+</section>
+
+<section>
+  <h2>Schritt 1 — Rate λ und die Brücke zur Poisson-Verteilung</h2>
+  <p>Die Hotline liefert die Rate direkt aus den Daten: 120 Anrufe in
+  8 Stunden sind 480 Minuten. Also gilt</p>
+<pre>
+λ = 120 / 480 = 0,25 Anrufe pro Minute = 15 Anrufe pro Stunde
+</pre>
+  <p>λ ist eine <strong>Rate</strong>: Ereignisse pro Zeiteinheit. Sie ist
+  <em>nicht</em> die Wartezeit. Wenn im Mittel 0,25 Anrufe pro Minute
+  eintreffen, liegt zwischen zwei Anrufen im Mittel 1 / 0,25 = 4 Minuten.</p>
+  <p>Woher kommt die Verteilung? Stell dir vor, wir zählen in einem
+  Zeitintervall der Länge t, wie viele Anrufe eintreffen. Bei konstanter Rate
+  und unabhängigen Ereignissen ist diese Anzahl <strong>Poisson-verteilt</strong>
+  mit Parameter λ · t. Die Poissonverteilung ist das Zählstück: „wie viele
+  Ereignisse in t Minuten?“. Die Exponentialverteilung ist das Wartezeitstück:
+  „wie viele Minuten bis zum nächsten Ereignis?“. Das ist die Brücke zu den
+  diskreten Verteilungen aus
+  <a href="../KM5-02-binomialverteilung-und-annahmeschwelle/lesson.html">KM5-02</a>
+  und <a href="../KM5-03-ziehen-ohne-zuruecklegen/lesson.html">KM5-03</a>:
+  Dort zählst du Treffer, hier misst du die Zeit bis zum nächsten Ereignis.
+  Von der Poissonverteilung brauchst du heute nur die Wahrscheinlichkeit für
+  null Ereignisse.</p>
+  <p>Der Zusammenhang ist kurz und direkt: Die Wartezeit ist länger als t,
+  wenn in den ersten t Minuten <strong>kein einziges</strong> Ereignis
+  eintrifft. Bei der Poissonverteilung ist</p>
+<pre>
+P(0 Ereignisse in t) = e<sup>−λ·t</sup>
+</pre>
+  <p>Also gilt für die Wartezeit X:</p>
+<pre>
+P(X &gt; t) = e<sup>−λ·t</sup>        und damit        F(t) = P(X ≤ t) = 1 − e<sup>−λ·t</sup>
+</pre>
+  <p>Für die Hotline mit λ = 0,25 pro Minute heißt das: Die
+  Wahrscheinlichkeit, in 4 Minuten keinen Anruf zu sehen, ist
+  e<sup>−0,25·4</sup> = e<sup>−1</sup> ≈ 0,3679. Genau denselben Wert liefert
+  die Exponentialverteilung als rechte Fläche:</p>
+<pre>
+rate_min &lt;- 120 / (8 * 60)
+rate_min                          <span class="cmt"># → 0.25</span>
+1 / rate_min                      <span class="cmt"># → 4 — mittlere Wartezeit in Minuten</span>
+round(dpois(0, rate_min * 4), 4)  <span class="cmt"># → 0.3679 — 0 Anrufe in 4 Minuten</span>
+round(pexp(4, rate = rate_min,
+           lower.tail = FALSE), 4) <span class="cmt"># → 0.3679 — Wartezeit &gt; 4 Minuten</span>
+</pre>
+
+  <div class="quiz" data-titel="Quiz: rate-und-poisson">
+    <fieldset class="frage">
+      <legend class="frage-text">Die Hotline hat 120 Anrufe in 8 Stunden.
+      Welche zwei Aussagen zur Rate λ = 0,25 pro Minute stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km5-07-q1" value="0" data-grund="Richtig — λ = 0,25 Anrufe pro Minute ist eine Rate pro Zeiteinheit; 1 / 0,25 = 4 Minuten ist die mittlere Wartezeit, nicht λ selbst."> λ ist die Ereignisrate pro Minute; die mittlere Wartezeit beträgt 1 / 0,25 = 4 Minuten</label>
+        <label><input type="checkbox" name="km5-07-q1" value="1" data-grund="Falsch — hier sind Rate und Wartezeit vertauscht: λ = 0,25 ist die Rate pro Minute, die mittlere Wartezeit liegt bei 4 Minuten."> λ = 0,25 Minuten ist die mittlere Wartezeit; die Rate beträgt 4 Anrufe pro Minute</label>
+        <label><input type="checkbox" data-richtig name="km5-07-q1" value="2" data-grund="Richtig — die Wartezeit ist länger als t, wenn in den ersten t Minuten kein Anruf eintrifft; das verbindet Poisson-Zählung und Exponential-Wartezeit."> Kein Anruf in den ersten t Minuten heißt: Die Wartezeit bis zum nächsten Anruf ist größer als t</label>
+        <label><input type="checkbox" name="km5-07-q1" value="3" data-grund="Falsch — die Rollen sind genau umgekehrt: Die Poissonverteilung zählt Ereignisse pro Zeiteinheit, die Exponentialverteilung beschreibt die Wartezeit dazwischen."> Die Exponentialverteilung zählt Anrufe pro Minute; die Poissonverteilung misst die Wartezeit dazwischen</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Wie wahrscheinlich ist es, in den nächsten
+      4 Minuten keinen Anruf zu bekommen (λ = 0,25 pro Minute)?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km5-07-q2" value="0" data-grund="Richtig — kein Anruf in 4 Minuten heißt Wartezeit länger als 4 Minuten: e^(−0,25·4) = e^(−1) ≈ 0,3679."> e<sup>−0,25·4</sup> = e<sup>−1</sup> ≈ 0,3679 — kein Anruf heißt Wartezeit länger als 4 Minuten</label>
+        <label><input type="checkbox" name="km5-07-q2" value="1" data-grund="Falsch — 0,25 · 4 = 1 ist weder eine Wahrscheinlichkeit noch die Wartezeit; die Rate mal die Zeit ist der Poisson-Parameter λ·t."> 0,25 · 4 = 1 — die Rate mal die Zeit ist die gesuchte Wahrscheinlichkeit</label>
+        <label><input type="checkbox" name="km5-07-q2" value="2" data-grund="Falsch — 1 − e^(−1) ≈ 0,6321 ist die Gegenwahrscheinlichkeit: mindestens ein Anruf in 4 Minuten."> 1 − e<sup>−1</sup> ≈ 0,6321 — das ist die Wahrscheinlichkeit für mindestens einen Anruf</label>
+        <label><input type="checkbox" name="km5-07-q2" value="3" data-grund="Falsch — die Rate wird nicht durch die Zeit geteilt; die Wahrscheinlichkeit für null Ereignisse ist e^(−λ·t), also e^(−1)."> 0,25 / 4 ≈ 0,0625 — die Rate geteilt durch die Zeit</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 2 — Dichte f(x) und Verteilungsfunktion F(x)</h2>
+  <p>Die Wartezeit X ist eine <strong>stetige</strong> Zufallsvariable: Sie
+  kann jeden Wert x ≥ 0 annehmen, nicht nur ganze Minuten. Ihre
+  Wahrscheinlichkeitsdichte ist</p>
+<pre>
+f(x) = λ · e<sup>−λ·x</sup>     für x ≥ 0       (sonst 0)
+</pre>
+  <p>In R heißt die Dichte <code>dexp(x, rate = λ)</code>. Wichtig: Die
+  Dichte ist eine <strong>Höhe</strong>, keine Wahrscheinlichkeit. Bei einer
+  stetigen Variable ist die Fläche unter der Dichte über einem Intervall die
+  Wahrscheinlichkeit; die Fläche an einem einzigen Punkt ist null. Deshalb
+  gilt für jeden Wert x: <strong>P(X = x) = 0</strong>. Eine Dichte darf
+  sogar größer als 1 sein — bei λ = 2 ist <code>dexp(0, rate = 2)</code>
+  gleich 2.</p>
+  <p>Die <strong>Verteilungsfunktion</strong> ist die aufsummierte Fläche
+  von links bis x:</p>
+<pre>
+F(x) = P(X ≤ x) = 1 − e<sup>−λ·x</sup>     für x ≥ 0
+</pre>
+  <p>In R liefert <code>pexp(x, rate = λ)</code> genau dieses F(x) —
+  „höchstens x“. Die rechte Fläche, also P(X &gt; x), ist
+  1 − F(x) = e<sup>−λ·x</sup> und wird mit
+  <code>pexp(x, rate = λ, lower.tail = FALSE)</code> berechnet.</p>
+<pre>
+round(dexp(c(0, 2, 4, 8), rate = 0.25), 4)
+<span class="cmt"># → 0.2500 0.1516 0.0920 0.0338 — Dichte-Höhen</span>
+round(pexp(c(0, 2, 4, 8), rate = 0.25), 4)
+<span class="cmt"># → 0.0000 0.3935 0.6321 0.8647 — Fläche bis x</span>
+round(dexp(0, rate = 2), 2)
+<span class="cmt"># → 2 — Dichten dürfen größer als 1 sein</span>
+</pre>
+  <p>Lies die zweite Zeile: <code>pexp(4, rate = 0.25)</code> = 0,6321
+  bedeutet, dass 63,21 % aller Wartezeiten höchstens 4 Minuten betragen.
+  Die restlichen 36,79 % sind länger als 4 Minuten. Genau diese Fläche ist
+  <code>1 - 0.6321</code> = 0,3679.</p>
+  <p>Dieselbe Aufteilung in Dichte und Fläche kennst du von der
+  <a href="../KM5-06-normalverteilung-und-standardisierung/lesson.html">Normalverteilung
+  aus KM5-06</a>: Auch dort ist die Glockenkurve eine Dichte und die
+  Wahrscheinlichkeit kommt aus der Fläche darunter. Der Unterschied ist die
+  Form: Die Exponentialverteilung beginnt bei 0 mit ihrem höchsten Wert
+  λ und fällt dann ab.</p>
+
+  <div class="quiz" data-titel="Quiz: dichte-und-verteilungsfunktion">
+    <fieldset class="frage">
+      <legend class="frage-text">Welcher Aufruf berechnet für X ~ Exp(λ = 0,25)
+      die Wahrscheinlichkeit P(X &gt; 4)?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-07-q3" value="0" data-grund="Falsch — pexp(4, 0.25) liefert P(X ≤ 4) = 0,6321, also die linke Fläche (höchstens 4 Minuten)."> <code>pexp(4, rate = 0.25)</code></label>
+        <label><input type="checkbox" data-richtig name="km5-07-q3" value="1" data-grund="Richtig — lower.tail = FALSE liefert die rechte Fläche P(X &gt; 4) = e^(−1) ≈ 0,3679."> <code>pexp(4, rate = 0.25, lower.tail = FALSE)</code></label>
+        <label><input type="checkbox" name="km5-07-q3" value="2" data-grund="Falsch — dexp(4, 0.25) = 0,092 ist die Dichtehöhe an der Stelle 4, keine Fläche und damit keine Wahrscheinlichkeit."> <code>dexp(4, rate = 0.25)</code></label>
+        <label><input type="checkbox" name="km5-07-q3" value="3" data-grund="Falsch — qexp liefert eine Wartezeit zu einer Wahrscheinlichkeit, hier also das 10-%-Quantil 0,421 Minuten, keine Wahrscheinlichkeit."> <code>qexp(0.10, rate = 0.25)</code></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zur Dichte f(x) und zu
+      P(X = 4) sind bei λ = 0,25 richtig? <em>Prüfe jede Option einzeln.</em></legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-07-q4" value="0" data-grund="Falsch — dexp(4, 0.25) = 0,092 ist eine Dichtehöhe; P(X = 4) ist bei einer stetigen Variable null."> <code>dexp(4, 0.25)</code> = 0,092 ist die Wahrscheinlichkeit für genau 4 Minuten</label>
+        <label><input type="checkbox" name="km5-07-q4" value="1" data-grund="Falsch — an einem einzelnen Punkt ist die Fläche unter der Dichte null; die Dichtehöhe ist nicht die Fläche und P(X = 4) = 0."> P(X = 4) = 0,092, weil die Fläche an einem Punkt der Dichtehöhe entspricht</label>
+        <label><input type="checkbox" name="km5-07-q4" value="2" data-grund="Falsch — eine Dichte darf größer als 1 sein (bei λ = 2 ist dexp(0, rate = 2) = 2); die Grenze von 1 gilt für Wahrscheinlichkeiten, nicht für Dichtehöhen."> Die Dichte darf höchstens 1 sein, weil Wahrscheinlichkeiten höchstens 1 sind</label>
+        <label><input type="checkbox" name="km5-07-q4" value="3" data-grund="Falsch — dexp ist die Dichte, nicht die kumulierte Fläche; P(3 ≤ X ≤ 4) berechnet man als pexp(4, 0.25) − pexp(3, 0.25)."> P(3 ≤ X ≤ 4) berechnet man direkt mit <code>dexp(4, 0.25)</code></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Bei λ = 0,25 gilt
+      <code>pexp(4, rate = 0.25)</code> = 0,6321. Welche zwei Aussagen
+      stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km5-07-q5" value="0" data-grund="Richtig — pexp liefert F(4) = P(X ≤ 4) = 0,6321: 63,21 % der Wartezeiten sind höchstens 4 Minuten lang."> 63,21 % der Wartezeiten sind höchstens 4 Minuten lang</label>
+        <label><input type="checkbox" data-richtig name="km5-07-q5" value="1" data-grund="Richtig — die Gegenwahrscheinlichkeit ist P(X &gt; 4) = 1 − 0,6321 = e^(−1) ≈ 0,3679."> P(X &gt; 4) = 1 − F(4) = e<sup>−1</sup> ≈ 0,3679</label>
+        <label><input type="checkbox" name="km5-07-q5" value="2" data-grund="Falsch — das ist die rechte Fläche P(X ≥ 4) = 0,3679; pexp zählt von links, also höchstens 4 Minuten."> 63,21 % der Wartezeiten sind mindestens 4 Minuten lang</label>
+        <label><input type="checkbox" name="km5-07-q5" value="3" data-grund="Falsch — F(x) ist die kumulierte Fläche (Verteilungsfunktion), nicht die Höhe der Dichte an der Stelle x; die Höhe ist dexp(4, 0.25) = 0,092."> F(4) = 0,6321 ist die Höhe der Dichte an der Stelle 4</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 3 — Erwartungswert und Standardabweichung: 1/λ</h2>
+  <p>Für die Exponentialverteilung mit Rate λ gilt:</p>
+<pre>
+E(X) = 1 / λ            σ = 1 / λ
+</pre>
+  <p>Bei λ = 0,25 pro Minute sind also <strong>E(X) = 4 Minuten</strong>
+  und <strong>σ = 4 Minuten</strong>. Mittelwert und Streuung sind hier
+  gleich groß: Die Verteilung ist rechtsschief. Viele Wartezeiten sind kurz,
+  einige wenige sehr lang — und die langen ziehen den Mittelwert nach
+  rechts. Verdoppelt sich λ, halbiert sich die mittlere Wartezeit 1/λ.</p>
+  <p>Den Median (die 50-%-Quantile) findest du mit <code>qexp()</code>.
+  Weil F(x) = 1 − e<sup>−λx</sup> = 0,5 gesetzt wird, gilt
+  x = ln(2) / λ. Für λ = 0,25 sind das rund 2,773 Minuten — deutlich weniger
+  als der Mittelwert 4 Minuten. Die Hälfte der Anrufer:innen wartet also
+  höchstens 2,773 Minuten, aber der Durchschnitt ist größer, weil einzelne
+  lange Lücken ihn hochziehen.</p>
+<pre>
+round(qexp(c(0.1, 0.5, 0.9), rate = 0.25), 3)
+<span class="cmt"># → 0.421 2.773 9.210
+#     10 %  50 %  90 % der Wartezeiten sind kürzer</span>
+</pre>
+  <p>Eine Simulation mit 10.000 gezogenen Wartezeiten bestätigt die
+  Formeln. <code>rexp(N, rate = λ)</code> erzeugt N Zufallswartezeiten:</p>
+<pre>
+set.seed(42)
+warte &lt;- rexp(10000, rate = 0.25)
+round(mean(warte), 3)    <span class="cmt"># → 4.026</span>
+round(sd(warte), 3)      <span class="cmt"># → 4.019</span>
+round(median(warte), 3)  <span class="cmt"># → 2.755</span>
+</pre>
+  <p>Die Simulation trifft den Erwartungswert 4 und die
+  Standardabweichung 4 fast genau. Der Median liegt mit 2,755 wie erwartet
+  klar darunter. Für die <strong>90-%-Quantile</strong> gilt
+  x = ln(10) / λ ≈ 9,2103 Minuten: Nur 10 % der Wartezeiten sind länger
+  als 9,2103 Minuten. Der Erwartungswert ist ein Durchschnitt über viele
+  Lücken — keine Frist, innerhalb der ein Anruf „fällig“ wäre.</p>
+
+  <div class="quiz" data-titel="Quiz: mittelwert-und-streuung">
+    <fieldset class="frage">
+      <legend class="frage-text">Für die Hotline mit λ = 0,25 pro Minute:
+      Wie groß sind Erwartungswert und Standardabweichung der Wartezeit?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-07-q6" value="0" data-grund="Falsch — hier ist λ mit 1/λ vertauscht: E(X) = 1/0,25 = 4 Minuten und σ = 4 Minuten."> E(X) = 0,25 Minuten und σ = 0,25 Minuten</label>
+        <label><input type="checkbox" data-richtig name="km5-07-q6" value="1" data-grund="Richtig — bei der Exponentialverteilung sind E(X) = 1/λ und σ = 1/λ; mit λ = 0,25 ergibt beides 4 Minuten."> E(X) = 4 Minuten und σ = 4 Minuten</label>
+        <label><input type="checkbox" name="km5-07-q6" value="2" data-grund="Falsch — σ ist nicht die Wurzel aus 1/λ, sondern wie E(X) gleich 1/λ, also 4 Minuten; √4 = 2 wäre die Wurzel aus dem Mittelwert."> E(X) = 4 Minuten und σ = 2 Minuten</label>
+        <label><input type="checkbox" name="km5-07-q6" value="3" data-grund="Falsch — 1/λ = 4 Minuten ist der Mittelwert, nicht 2 Minuten; und σ ist ebenfalls 4 Minuten."> E(X) = 2 Minuten und σ = 0,25 Minuten</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche drei Aussagen zur Exponentialverteilung
+      mit Rate λ stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km5-07-q7" value="0" data-grund="Richtig — E(X) = 1/λ; verdoppelt sich λ, wird 1/λ halbiert, die mittlere Wartezeit halbiert sich also."> Verdoppelt sich λ, halbiert sich die mittlere Wartezeit 1/λ</label>
+        <label><input type="checkbox" data-richtig name="km5-07-q7" value="1" data-grund="Richtig — für die Exponentialverteilung gilt E(X) = 1/λ und σ = 1/λ; Streuung und Mittelwert sind gleich groß."> Bei der Exponentialverteilung ist σ genauso groß wie E(X), also 1/λ</label>
+        <label><input type="checkbox" data-richtig name="km5-07-q7" value="2" data-grund="Richtig — der Median liegt bei ln(2)/λ; da ln(2) ≈ 0,693 kleiner als 1 ist, liegt er unter dem Erwartungswert 1/λ."> Der Median liegt bei ln(2)/λ und damit unter dem Erwartungswert 1/λ</label>
+        <label><input type="checkbox" name="km5-07-q7" value="3" data-grund="Falsch — Median und Erwartungswert fallen hier gerade nicht zusammen: Der Median ist ln(2)/λ ≈ 0,693/λ, der Erwartungswert 1/λ; die Verteilung ist rechtsschief."> Der Median liegt ebenfalls bei 1/λ, weil Mittelwert und Median gleich sind</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Die Simulation
+      <code>set.seed(42); warte &lt;- rexp(10000, rate = 0.25)</code> liefert
+      mean = 4.026, sd = 4.019, median = 2.755. Welche Aussage passt?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-07-q8" value="0" data-grund="Falsch — mean = 4,026 ist der Mittelwert der simulierten Wartezeiten, nicht die Rate λ = 0,25; die Rate war im Aufruf als rate = 0.25 vorgegeben."> mean = 4,026 ist die Rate λ, nicht die mittlere Wartezeit</label>
+        <label><input type="checkbox" data-richtig name="km5-07-q8" value="1" data-grund="Richtig — die Simulation bestätigt E(X) = 4 und σ = 4; der Median 2,755 liegt darunter, weil die Exponentialverteilung rechtsschief ist."> Die Simulation bestätigt E(X) = 4 und σ = 4; der Median liegt rechtsschief darunter</label>
+        <label><input type="checkbox" name="km5-07-q8" value="2" data-grund="Falsch — der Median liegt bei ln(2)/λ ≈ 2,773 und darf deutlich unter 4 liegen; die Verteilung ist rechtsschief, kein Rechenfehler."> Der Median müsste bei 4 liegen; 2,755 ist ein Rechenfehler</label>
+        <label><input type="checkbox" name="km5-07-q8" value="3" data-grund="Falsch — mean, sd und median sind hier nicht gleich; insbesondere ist sd = 4,019 eine Streuungsgröße, und der Median 2,755 liegt klar unter dem Mittel 4,026."> mean, sd und median sind ungefähr gleich — die Verteilung ist symmetrisch</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 4 — Rechnen mit <code>dexp</code>, <code>pexp</code>, <code>qexp</code>, <code>rexp</code></h2>
+  <p>Die Exponentialverteilung folgt demselben <code>d/p/q/r</code>-Muster
+  wie die Binomial- und die Normalverteilung:</p>
+  <table>
+    <tr><th>Funktion</th><th>Fragt</th><th>Bei λ = 0,25</th></tr>
+    <tr><td><code>dexp(x, rate = λ)</code></td><td>Höhe der Dichte an der Stelle x</td><td><code>dexp(4, rate = 0.25)</code> = 0,092</td></tr>
+    <tr><td><code>pexp(x, rate = λ)</code></td><td>Wie wahrscheinlich ist <em>höchstens x</em>?</td><td><code>pexp(4, rate = 0.25)</code> = 0,6321</td></tr>
+    <tr><td><code>qexp(p, rate = λ)</code></td><td>Welche Wartezeit gehört zur Quantile p?</td><td><code>qexp(0.5, rate = 0.25)</code> = 2,7726</td></tr>
+    <tr><td><code>rexp(N, rate = λ)</code></td><td>Erzeuge N Zufallswartezeiten</td><td><code>rexp(5, rate = 0.25)</code> → fünf Werte</td></tr>
+  </table>
+  <p>Der Parameter heißt in R <code>rate</code> und meint λ — nicht den
+  Mittelwert. Wenn du nur die mittlere Wartezeit 4 Minuten kennst, musst du
+  erst umrechnen: λ = 1 / 4 = 0,25. Und <code>pexp</code> zählt standardmäßig
+  <strong>von unten</strong>:</p>
+<pre>
+round(pexp(10, rate = 0.25), 4)                    <span class="cmt"># → 0.9179 höchstens 10 Minuten</span>
+round(pexp(10, rate = 0.25, lower.tail = FALSE), 4) <span class="cmt"># → 0.0821 mehr als 10 Minuten</span>
+round(1 - pexp(10, rate = 0.25), 4)                <span class="cmt"># → 0.0821 dasselbe</span>
+round(pexp(6, 0.25) - pexp(2, 0.25), 4)            <span class="cmt"># → 0.3834 zwischen 2 und 6 Minuten</span>
+</pre>
+  <p>Bei einer stetigen Verteilung ist P(X = 10) = 0. Deshalb bedeutet
+  „mindestens 10 Minuten“ (X ≥ 10) dasselbe wie „mehr als 10 Minuten“
+  (X &gt; 10): 0,0821. „Höchstens 10 Minuten“ ist die andere Seite:
+  0,9179. Die Grenze selbst zählt bei stetigen Verteilungen nicht mit.</p>
+<pre>
+round(qexp(0.5, rate = 0.25), 4)   <span class="cmt"># → 2.7726 — Median</span>
+round(qexp(0.9, rate = 0.25), 4)   <span class="cmt"># → 9.2103 — 90 % sind kürzer</span>
+set.seed(2027)
+round(rexp(5, rate = 0.25), 2)     <span class="cmt"># → 7.14 5.16 6.35 2.23 4.87</span>
+</pre>
+  <p><code>qexp(0.9, rate = 0.25)</code> = 9,2103 heißt: 90 % der
+  Wartezeiten sind höchstens 9,2103 Minuten lang, 10 % länger.
+  <code>rexp()</code> liefert konkrete simulierte Wartezeiten — mit
+  <code>set.seed()</code> sind sie reproduzierbar, ohne Seed ändern sie sich
+  bei jedem Lauf.</p>
+
+  <div class="quiz" data-titel="Quiz: pexp-und-qexp">
+    <fieldset class="frage">
+      <legend class="frage-text">Wie berechnet man mit R die
+      Wahrscheinlichkeit, dass die Wartezeit bei λ = 0,25 pro Minute
+      <strong>mehr als 10 Minuten</strong> beträgt?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-07-q9" value="0" data-grund="Falsch — pexp(10, rate = 0.25) = 0,9179 ist P(X ≤ 10), also höchstens 10 Minuten; gesucht ist die rechte Fläche."> <code>pexp(10, rate = 0.25)</code> → 0,9179</label>
+        <label><input type="checkbox" data-richtig name="km5-07-q9" value="1" data-grund="Richtig — lower.tail = FALSE liefert die rechte Fläche P(X &gt; 10) = 0,0821."> <code>pexp(10, rate = 0.25, lower.tail = FALSE)</code> → 0,0821</label>
+        <label><input type="checkbox" name="km5-07-q9" value="2" data-grund="Falsch — dexp(10, rate = 0.25) liefert die Dichtehöhe an der Stelle 10, keine Wahrscheinlichkeit."> <code>dexp(10, rate = 0.25)</code> → Dichtehöhe</label>
+        <label><input type="checkbox" name="km5-07-q9" value="3" data-grund="Falsch — qexp liefert eine Wartezeit zu einer Wahrscheinlichkeit (hier das 10-%-Quantil 0,421 Minuten), keine Wahrscheinlichkeit."> <code>qexp(0.10, rate = 0.25)</code> → 0,421</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche zwei Ausdrücke berechnen
+      P(2 ≤ X ≤ 6) bei λ = 0,25?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km5-07-q10" value="0" data-grund="Richtig — die Fläche zwischen 2 und 6 ist F(6) − F(2) = pexp(6) − pexp(2) = 0,7769 − 0,3935 = 0,3834."> <code>pexp(6, 0.25) - pexp(2, 0.25)</code> → 0,3834</label>
+        <label><input type="checkbox" data-richtig name="km5-07-q10" value="1" data-grund="Richtig — 1 − F(2) ist P(X &gt; 2) = 0,6065; davon zieht man P(X &gt; 6) = 0,2231 ab: 0,3834."> <code>1 - pexp(2, 0.25) - pexp(6, 0.25, lower.tail = FALSE)</code> → 0,3834</label>
+        <label><input type="checkbox" name="km5-07-q10" value="2" data-grund="Falsch — die Wahrscheinlichkeiten werden addiert und können sogar größer als 1 werden (hier 1,1703); für ein Intervall braucht man die Differenz."> <code>pexp(6, 0.25) + pexp(2, 0.25)</code> → 1,1703</label>
+        <label><input type="checkbox" name="km5-07-q10" value="3" data-grund="Falsch — dexp liefert Dichtehöhen, keine Flächen; die Differenz zweier Dichtehöhen ist keine Wahrscheinlichkeit."> <code>dexp(6, 0.25) - dexp(2, 0.25)</code> → Dichtedifferenz</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Was bedeutet
+      <code>qexp(0.9, rate = 0.25)</code> = 9,2103?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-07-q11" value="0" data-grund="Falsch — qexp gibt eine Wartezeit in Minuten aus, keine Wahrscheinlichkeit; die 0,9 ist die vorgegebene Quantile."> 90 % der Wartezeiten sind mindestens 9,2103 Minuten lang</label>
+        <label><input type="checkbox" data-richtig name="km5-07-q11" value="1" data-grund="Richtig — die 90-%-Quantile ist die Wartezeit, unter der 90 % der Werte liegen; nur 10 % der Wartezeiten sind länger als 9,2103 Minuten."> 90 % der Wartezeiten sind höchstens 9,2103 Minuten lang; 10 % sind länger</label>
+        <label><input type="checkbox" name="km5-07-q11" value="2" data-grund="Falsch — 9,2103 Minuten ist eine Wartezeit, keine Wahrscheinlichkeit; die Wahrscheinlichkeit, in dieser Zeit einen Anruf zu bekommen, wäre pexp(9.2103, 0.25) = 0,9."> Die 90-%-Quantile ist die Wahrscheinlichkeit, in 9,2103 Minuten einen Anruf zu bekommen</label>
+        <label><input type="checkbox" name="km5-07-q11" value="3" data-grund="Falsch — qexp liefert eine Quantile der Wartezeit, nicht den Erwartungswert; der Erwartungswert ist 1/λ = 4 Minuten und ist wegen der Rechtsschiefe kleiner als die 90-%-Quantile."> Der Erwartungswert liegt bei 9,2103 Minuten, weil qexp den Mittelwert liefert</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 5 — Gedächtnislosigkeit: die letzte Stunde ohne Anruf zählt nicht</h2>
+  <p>Jetzt kommt die Eigenschaft, die die Exponentialverteilung von fast
+  allen anderen Verteilungen unterscheidet. Angenommen, du hast bereits
+  s Minuten auf einen Anruf gewartet und noch keinen bekommen. Wie
+  wahrscheinlich ist es, dass du insgesamt länger als s + t Minuten wartest?</p>
+<pre>
+P(X &gt; s + t | X &gt; s) = P(X &gt; s + t) / P(X &gt; s)
+                    = e<sup>−λ(s+t)</sup> / e<sup>−λs</sup>
+                    = e<sup>−λt</sup>
+                    = P(X &gt; t)
+</pre>
+  <p>Das ist die <strong>Gedächtnislosigkeit</strong> (englisch
+  <em>memoryless property</em>): Die bedingte Wahrscheinlichkeit, noch
+  mindestens t Minuten zu warten, ist genauso groß wie die
+  Wahrscheinlichkeit, von Anfang an mindestens t Minuten zu warten. Die
+  Anschauung: <strong>Die letzte Stunde ohne Anruf ändert nichts an der
+  Wartezeit.</strong> Die Restzeit hat wieder dieselbe Exponentialverteilung
+  mit derselben Rate λ und derselben mittleren Wartezeit 1/λ. Die Wartezeit
+  hat kein Gedächtnis — das Modell geht davon aus, dass Ereignisse
+  unabhängig und mit konstanter Rate eintreffen.</p>
+  <p>Zahlenprobe für die Hotline (λ = 0,25 pro Minute): Du hast schon
+  4 Minuten gewartet. Wie wahrscheinlich ist es, dass du insgesamt mehr als
+  8 Minuten wartest — also noch mindestens 4 weitere Minuten?</p>
+<pre>
+round(pexp(8, 0.25, lower.tail = FALSE) /
+      pexp(4, 0.25, lower.tail = FALSE), 4)   <span class="cmt"># → 0.3679</span>
+round(pexp(4, 0.25, lower.tail = FALSE), 4)   <span class="cmt"># → 0.3679 — genauso groß</span>
+</pre>
+  <p>0,3679 ist genau der Wert von P(X &gt; 4) aus Schritt 2. Die vier
+  Minuten ohne Anruf verändern die Restwahrscheinlichkeit nicht.</p>
+  <p><strong>Nicht verwechseln:</strong> Das gilt nur für die
+  Exponentialverteilung (unter den stetigen Verteilungen). Für die
+  Normalverteilung aus KM5-06 gilt es nicht:</p>
+<pre>
+# Normalverteilung N(0, 1): KEINE Gedächtnislosigkeit
+round(pnorm(4, lower.tail = FALSE) /
+      pnorm(2, lower.tail = FALSE), 4)   <span class="cmt"># → 0.0014</span>
+round(pnorm(2, lower.tail = FALSE), 4)   <span class="cmt"># → 0.0228</span>
+</pre>
+  <p>Bei der Normalverteilung ist P(Z &gt; 4 | Z &gt; 2) = 0,0014 eben
+  <em>nicht</em> gleich P(Z &gt; 2) = 0,0228. Auch die hypergeometrische
+  Verteilung aus KM5-03 ist nicht gedächtnislos: Ohne Zurücklegen merkt
+  sich das Los die Vorgeschichte. Wer die Gedächtnislosigkeit auf eine
+  andere Verteilung überträgt, macht einen der typischen Fehler weiter
+  unten.</p>
+
+  <div class="quiz" data-titel="Quiz: gedaechtnislosigkeit">
+    <fieldset class="frage">
+      <legend class="frage-text">Was bedeutet
+      P(X &gt; s + t | X &gt; s) = P(X &gt; t) im Hotline-Beispiel
+      (λ = 0,25 pro Minute)? Welche zwei Aussagen stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km5-07-q12" value="0" data-grund="Richtig — die Restzeit ist wieder exponentialverteilt mit derselben Rate λ; ihr Mittelwert ist weiterhin 1/λ = 4 Minuten."> Wer schon 4 Minuten ohne Anruf gewartet hat, wartet im Mittel trotzdem noch 4 Minuten</label>
+        <label><input type="checkbox" data-richtig name="km5-07-q12" value="1" data-grund="Richtig — P(X &gt; 8 | X &gt; 4) = P(X &gt; 4) = e^(−0,25·4) = e^(−1) ≈ 0,3679; die vier Minuten davor ändern nichts."> P(X &gt; 8 | X &gt; 4) = 0,3679 — genauso groß wie P(X &gt; 4)</label>
+        <label><input type="checkbox" name="km5-07-q12" value="2" data-grund="Falsch — der Mittelwert 4 Minuten ist kein Termin, an dem ein Anruf fällig wäre; die Restwahrscheinlichkeit bleibt auch nach 8 Minuten ohne Anruf gleich."> Nach 8 Minuten ohne Anruf muss der nächste Anruf in den nächsten 4 Minuten kommen</label>
+        <label><input type="checkbox" name="km5-07-q12" value="3" data-grund="Falsch — die Rate λ bleibt konstant; die Gedächtnislosigkeit sagt gerade, dass die Wartezeit nicht an Vergangenheit oder Alter „erinnert“."> Je länger ein Anruf ausbleibt, desto kleiner wird die Anrufrate pro Minute</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Für welche Verteilung gilt die
+      Gedächtnislosigkeit P(X &gt; s + t | X &gt; s) = P(X &gt; t)?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-07-q13" value="0" data-grund="Falsch — die Normalverteilung ist symmetrisch, aber nicht gedächtnislos; in Schritt 5 gilt P(Z &gt; 4 | Z &gt; 2) = 0,0014 und P(Z &gt; 2) = 0,0228."> Die Normalverteilung, weil ihre Glockenform symmetrisch ist</label>
+        <label><input type="checkbox" name="km5-07-q13" value="1" data-grund="Falsch — P(X = x) = 0 gilt für jede stetige Verteilung; das hat nichts mit Gedächtnislosigkeit zu tun."> Jede stetige Verteilung, weil P(X = x) = 0 gilt</label>
+        <label><input type="checkbox" data-richtig name="km5-07-q13" value="2" data-grund="Richtig — unter den stetigen Verteilungen ist die Exponentialverteilung mit konstanter Rate die einzige, die diese Eigenschaft hat."> Die Exponentialverteilung mit konstanter Rate — unter den stetigen Verteilungen die einzige</label>
+        <label><input type="checkbox" name="km5-07-q13" value="3" data-grund="Falsch — beim Ziehen ohne Zurücklegen schrumpft das Los und die Quote ändert sich mit jedem Zug; die Hypergeometrische ist gerade nicht gedächtnislos."> Die hypergeometrische Verteilung, weil sie das Ziehen ohne Zurücklegen beschreibt</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Ein Kollege sagt: „Wenn ein Teil 100 Stunden
+      ohne Ausfall gelaufen ist, ist es jetzt alt und ausfallgefährdet.“
+      Welche drei Aussagen treffen für eine Exponentialverteilung mit
+      konstanter Ausfallrate zu?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km5-07-q14" value="0" data-grund="Richtig — die Gedächtnislosigkeit bedeutet: Die Restlebensdauer hängt nicht vom bereits erreichten Alter ab; sie ist wieder exponential mit derselben Rate."> Die Restlebensdauer hängt nicht vom bereits erreichten Alter ab</label>
+        <label><input type="checkbox" data-richtig name="km5-07-q14" value="1" data-grund="Richtig — P(X &gt; 150 | X &gt; 100) = P(X &gt; 50) = e^(−λ·50), weil die Exponentialverteilung gedächtnislos ist."> P(X &gt; 150 | X &gt; 100) = P(X &gt; 50) = e<sup>−λ·50</sup></label>
+        <label><input type="checkbox" data-richtig name="km5-07-q14" value="2" data-grund="Richtig — die Exponentialverteilung unterstellt eine konstante Ausfallrate (keine Alterung); bei zunehmendem Verschleiß braucht man ein Modell mit steigender Rate (Ausblick Weibull)."> Die Exponentialverteilung passt zu Ausfällen ohne Alterung mit konstanter Rate</label>
+        <label><input type="checkbox" name="km5-07-q14" value="3" data-grund="Falsch — das wäre eine steigende Ausfallrate mit dem Alter; die Exponentialverteilung hat eine konstante Rate, die Überlebenswahrscheinlichkeit für die nächsten 50 Stunden bleibt gleich."> Die Wahrscheinlichkeit, die nächsten 50 Stunden zu überleben, sinkt mit jedem Betriebsalter</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 6 — Einheiten umrechnen und Ausfälle modellieren</h2>
+  <p>Die Rate passt zur Zeiteinheit von x. R rechnet <strong>nicht</strong>
+  automatisch um: Wenn x in Minuten gemessen ist, muss <code>rate</code> eine
+  Rate pro Minute sein. 15 Anrufe pro Stunde sind 15 / 60 = 0,25 pro Minute.
+  Genauso kannst du die Wartezeit in Stunden ausdrücken und die Rate pro
+  Stunde verwenden — beide Wege müssen dasselbe Ergebnis liefern:</p>
+<pre>
+round(pexp(4, rate = 15 / 60), 4)     <span class="cmt"># → 0.6321 — 4 min, Rate pro Minute</span>
+round(pexp(4 / 60, rate = 15), 4)     <span class="cmt"># → 0.6321 — 4 min in Stunden, Rate pro Stunde</span>
+</pre>
+  <p>Dasselbe Prinzip gilt bei Ausfällen. Eine Maschine mit konstanter
+  Ausfallrate λ = 0,01 pro Stunde hat eine mittlere Lebensdauer von
+  1 / 0,01 = 100 Stunden und σ = 100 Stunden. Die Wahrscheinlichkeit, in den
+  ersten 50 Stunden auszufallen, ist F(50) = 1 − e<sup>−0,5</sup> ≈ 0,6065.
+  Die Wahrscheinlichkeit, die ersten 100 Stunden zu überleben, ist
+  e<sup>−1</sup> ≈ 0,3679. Und weil die Verteilung gedächtnislos ist, ist
+  die Restwahrscheinlichkeit nach 100 Stunden ohne Ausfall genauso groß:</p>
+<pre>
+round(pexp(50, rate = 0.01, lower.tail = FALSE), 4)  <span class="cmt"># → 0.6065 — überlebt 50 h</span>
+round(pexp(100, rate = 0.01), 4)                     <span class="cmt"># → 0.6321 — Ausfall bis 100 h</span>
+round(pexp(200, rate = 0.01, lower.tail = FALSE) /
+      pexp(100, rate = 0.01, lower.tail = FALSE), 4)
+<span class="cmt"># → 0.3679 — überlebt 200 h, wenn schon 100 h ohne Ausfall</span>
+</pre>
+  <p><strong>Modellgrenze:</strong> Die Exponentialverteilung beschreibt
+  Ausfälle <em>ohne Alterung</em>: Die Rate bleibt konstant, was in der
+  Vergangenheit passiert ist, ändert sie nicht. In der Praxis nimmt die
+  Ausfallrate bei Verschleiß oft zu. Dann passt ein Modell mit steigender
+  Rate besser — in KM6/KM9b lernst du die <strong>Weibullverteilung</strong>
+  kennen; die Exponentialverteilung ist ihr Spezialfall mit Formparameter 1.
+  (Auch die Hotline ist nur näherungsweise exponentiell: Nachts kommen
+  weniger Anrufe als tagsüber, die Rate ist also nicht wirklich konstant.)</p>
+
+  <div class="quiz" data-titel="Quiz: rate-einheiten-und-anwendung">
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zur Rate-Umrechnung
+      und zur Anwendung stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km5-07-q15" value="0" data-grund="Richtig — R rechnet keine Einheiten um; 15 Anrufe pro Stunde sind 15/60 = 0,25 Anrufe pro Minute, und x und rate müssen dieselbe Zeiteinheit haben."> Bei R müssen Rate und x in derselben Zeiteinheit stehen: 15 pro Stunde = 0,25 pro Minute</label>
+        <label><input type="checkbox" data-richtig name="km5-07-q15" value="1" data-grund="Richtig — 4 Minuten sind 4/60 Stunden; pexp(4/60, rate = 15) liefert dasselbe (0,6321) wie pexp(4, rate = 15/60)."> <code>pexp(4 / 60, rate = 15)</code> liefert dasselbe wie <code>pexp(4, rate = 15 / 60)</code></label>
+        <label><input type="checkbox" data-richtig name="km5-07-q15" value="2" data-grund="Richtig — E(X) = 1/λ; mit λ = 0,01 pro Stunde sind das 100 Stunden, und σ = 1/λ = 100 Stunden."> Eine konstante Ausfallrate λ = 0,01 pro Stunde bedeutet eine mittlere Lebensdauer von 100 Stunden</label>
+        <label><input type="checkbox" data-richtig name="km5-07-q15" value="3" data-grund="Richtig — die Exponentialverteilung unterstellt eine konstante Rate ohne Alterung; bei zunehmendem Verschleiß braucht man ein Modell mit steigender Rate (Ausblick Weibull in KM6/KM9b)."> Die Exponentialverteilung passt zu Ausfällen ohne Alterung; bei Verschleiß braucht man Weibull</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Eine Maschine hat die konstante Ausfallrate
+      λ = 0,02 pro Stunde. Welche zwei Aussagen stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" data-richtig name="km5-07-q16" value="0" data-grund="Richtig — E(X) = 1/λ = 1/0,02 = 50 Stunden; die Standardabweichung ist ebenfalls 50 Stunden."> Die mittlere Lebensdauer beträgt 1 / 0,02 = 50 Stunden</label>
+        <label><input type="checkbox" data-richtig name="km5-07-q16" value="1" data-grund="Richtig — P(X ≤ 50) = 1 − e^(−0,02·50) = 1 − e^(−1) ≈ 0,6321."> Die Wahrscheinlichkeit, in den ersten 50 Stunden auszufallen, ist rund 0,6321</label>
+        <label><input type="checkbox" name="km5-07-q16" value="2" data-grund="Falsch — wegen der Gedächtnislosigkeit ist P(X &gt; 100 | X &gt; 50) = P(X &gt; 50) = e^(−1) ≈ 0,3679, also genauso groß wie die Chance, von Anfang an 50 Stunden zu überleben."> Nach 50 Stunden ohne Ausfall ist die Chance auf 50 weitere Stunden kleiner als zu Beginn</label>
+        <label><input type="checkbox" name="km5-07-q16" value="3" data-grund="Falsch — der Median ist ln(2)/λ ≈ 34,66 Stunden und liegt wegen der Rechtsschiefe unter dem Erwartungswert 50 Stunden."> Der Median der Lebensdauer ist 50 Stunden, weil der Mittelwert 50 Stunden ist</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <div class="baustein">Jetzt du!</div>
+  <p>Alles im Skript — erst vermuten, dann ausführen:</p>
+  <ol>
+    <li><strong>Vorhersage zuerst.</strong> Hotline mit λ = 0,25 pro
+      Minute: Wie wahrscheinlich ist eine Wartezeit von <strong>mehr als
+      8 Minuten</strong>? Schätze zuerst, prüfe dann mit
+      <code>pexp()</code>. Und wie groß ist P(X &gt; 12 | X &gt; 8)? Warum
+      muss dort dasselbe herauskommen wie für P(X &gt; 4)?</li>
+  </ol>
+<pre>
+round(pexp(8, 0.25, lower.tail = FALSE), 4)
+<span class="cmt"># → 0.1353</span>
+round(pexp(12, 0.25, lower.tail = FALSE) /
+      pexp(8, 0.25, lower.tail = FALSE), 4)
+<span class="cmt"># → 0.3679 — Gedächtnislosigkeit</span>
+</pre>
+  <ol start="2">
+    <li><strong>Neue Rate, neue Einheit.</strong> An einer Kassa kommen im
+      Mittel 30 Kund:innen pro Stunde an. Berechne λ pro Minute, die
+      mittlere Wartezeit, P(Wartezeit &lt; 1 Minute), P(mindestens 3
+      Minuten) und den Median. Prüfe deine Werte mit R.</li>
+  </ol>
+<pre>
+round(pexp(1, rate = 0.5), 4)                        <span class="cmt"># → 0.3935</span>
+round(pexp(3, rate = 0.5, lower.tail = FALSE), 4)    <span class="cmt"># → 0.2231</span>
+round(qexp(0.5, rate = 0.5), 4)                      <span class="cmt"># → 1.3863</span>
+</pre>
+  <ol start="3">
+    <li><strong>Simulation prüfen.</strong> Ziehe 1000 Wartezeiten mit
+      <code>rate = 0.5</code> und <code>set.seed(7)</code>. Vergleiche
+      <code>mean()</code> und <code>sd()</code> mit der Theorie (2 Minuten).
+      Warum ist der Mittelwert nicht exakt 2?</li>
+  </ol>
+<pre>
+set.seed(7)
+warte_kassa &lt;- rexp(1000, rate = 0.5)
+round(mean(warte_kassa), 3)   <span class="cmt"># → 2.043</span>
+round(sd(warte_kassa), 3)     <span class="cmt"># → 1.936</span>
+</pre>
+</section>
+
+<section>
+  <div class="baustein">Typische Fehler</div>
+
+  <h3>Fehler 1 — λ mit dem Mittelwert verwechseln</h3>
+<pre>
+rate &lt;- 0.25
+round(rate, 2)      <span class="cmt"># → 0.25 — Anti-Beispiel: das ist die Rate pro Minute</span>
+round(1 / rate, 2)  <span class="cmt"># → 4 — das ist die mittlere Wartezeit in Minuten</span>
+</pre>
+  <p>λ = 0,25 ist keine Wartezeit von 0,25 Minuten. Die Rate sagt, wie
+  viele Ereignisse pro Zeiteinheit passieren; die mittlere Wartezeit ist ihr
+  Kehrwert 1/λ = 4 Minuten. In R heißt der Parameter deshalb
+  <code>rate</code> und nicht <code>mean</code>.</p>
+
+  <h3>Fehler 2 — <code>lower.tail = FALSE</code> vergessen</h3>
+<pre>
+round(pexp(10, rate = 0.25), 4)                     <span class="cmt"># → 0.9179 — höchstens 10 Minuten</span>
+round(pexp(10, rate = 0.25, lower.tail = FALSE), 4) <span class="cmt"># → 0.0821 — mehr als 10 Minuten</span>
+</pre>
+  <p><code>pexp</code> zählt standardmäßig von links. „Mindestens 10
+  Minuten“ ist bei einer stetigen Verteilung dasselbe wie „mehr als 10
+  Minuten“ und braucht <code>lower.tail = FALSE</code> (oder
+  <code>1 - pexp(10, 0.25)</code>). Wer <code>pexp(10, 0.25)</code> nimmt,
+  rechnet die Gegenwahrscheinlichkeit aus.</p>
+
+  <h3>Fehler 3 — Gedächtnislosigkeit auf andere Verteilungen übertragen</h3>
+<pre>
+# Anti-Beispiel: Normalverteilung N(0, 1) ist NICHT gedächtnislos
+round(pnorm(4, lower.tail = FALSE) /
+      pnorm(2, lower.tail = FALSE), 4)   <span class="cmt"># → 0.0014</span>
+round(pnorm(2, lower.tail = FALSE), 4)   <span class="cmt"># → 0.0228</span>
+</pre>
+  <p>Die beiden Werte sind verschieden: Bei der Normalverteilung hängt die
+  Restwahrscheinlichkeit von der Vorgeschichte ab. „Die letzte Stunde ohne
+  Anruf ändert nichts“ ist eine Aussage über die Exponentialverteilung mit
+  konstanter Rate — nicht über jede Verteilung.</p>
+
+  <h3>Fehler 4 — Dichte mit Wahrscheinlichkeit verwechseln</h3>
+<pre>
+round(dexp(4, rate = 0.25), 3)                 <span class="cmt"># → 0.092 — Dichte, keine Wahrscheinlichkeit</span>
+round(pexp(4.01, 0.25) - pexp(3.99, 0.25), 4)  <span class="cmt"># → 0.0018 — Wahrscheinlichkeit für [3,99; 4,01]</span>
+round(pexp(4, 0.25) - pexp(4, 0.25), 4)        <span class="cmt"># → 0 — P(X = 4) ist null</span>
+</pre>
+  <p><code>dexp(4, rate = 0.25)</code> = 0,092 ist die Höhe der Dichte, nicht
+  die Wahrscheinlichkeit für genau 4 Minuten. Bei einer stetigen Variable ist
+  P(X = 4) = 0; eine Wahrscheinlichkeit entsteht erst als Fläche über einem
+  Intervall, z. B. 0,0018 für [3,99; 4,01].</p>
+
+  <h3>Fehler 5 — Rate pro Stunde mit Minuten mischen</h3>
+<pre>
+round(pexp(4, rate = 15), 4)       <span class="cmt"># → 1 — Anti-Beispiel: Minuten mit Rate pro Stunde</span>
+round(pexp(4, rate = 15 / 60), 4)  <span class="cmt"># → 0.6321 — 15/h = 0,25/min</span>
+round(pexp(4 / 60, rate = 15), 4)  <span class="cmt"># → 0.6321 — 4 min = 4/60 h</span>
+</pre>
+  <p>R rechnet Einheiten nicht um. Wer x = 4 Minuten einsetzt, braucht eine
+  Rate pro Minute (15 / 60 = 0,25); wer die Rate 15 pro Stunde nimmt, muss
+  x in Stunden einsetzen (4 / 60). Gemischt ergibt
+  <code>pexp(4, rate = 15)</code> praktisch 1 — die Wahrscheinlichkeit
+  „höchstens 4 Minuten“ wäre dann fast sicher, was offensichtlich falsch
+  ist.</p>
+</section>
+
+<section>
+  <h2>Zusammenfassung</h2>
+  <table>
+    <tr><th>Baustein</th><th>Das Wichtigste</th></tr>
+    <tr><td>Rate λ</td><td>Ereignisse pro Zeiteinheit; λ = 0,25 pro Minute heißt im Mittel ein Ereignis alle 4 Minuten</td></tr>
+    <tr><td>Dichte</td><td><code>f(x) = λ · e^(−λx)</code> für x ≥ 0 · <code>dexp(x, rate = λ)</code> · Höhe, keine Wahrscheinlichkeit</td></tr>
+    <tr><td>Verteilungsfunktion</td><td><code>F(x) = P(X ≤ x) = 1 − e^(−λx)</code> · <code>pexp(x, rate = λ)</code> · rechte Fläche mit <code>lower.tail = FALSE</code></td></tr>
+    <tr><td>Erwartungswert &amp; Streuung</td><td><code>E(X) = 1/λ</code> und <code>σ = 1/λ</code>; rechtsschief, Median <code>ln(2)/λ</code> kleiner als E(X)</td></tr>
+    <tr><td>Gedächtnislosigkeit</td><td><code>P(X &gt; s+t | X &gt; s) = P(X &gt; t)</code>; die Restzeit ist wieder exponential mit derselben Rate</td></tr>
+    <tr><td>Poisson-Brücke</td><td>Ereignisse in t: Poisson mit λ·t ↔ Wartezeit bis zum Ereignis: exponential mit λ; <code>dpois(0, λt) = P(X &gt; t)</code></td></tr>
+    <tr><td>R-Funktionen</td><td><code>dexp()</code>, <code>pexp()</code>, <code>qexp()</code>, <code>rexp()</code>; <code>rate</code> = λ, Einheiten von x und rate müssen passen</td></tr>
+    <tr><td>Modellgrenze</td><td>konstante Rate, unabhängige Ereignisse, keine Alterung; bei Verschleiß Weibull (KM6/KM9b)</td></tr>
+  </table>
+  <p><strong>Ausblick:</strong> Die Exponentialverteilung ist der einfachste
+  Baustein für Lebensdauern und Wartezeiten. Sobald die Ausfallrate mit dem
+  Alter steigt (Verschleiß), brauchst du die <strong>Weibullverteilung</strong>
+  — sie kommt in KM6/KM9b und hat die Exponentialverteilung als Spezialfall
+  mit Formparameter 1. Und die Schätzfrage aus
+  <a href="../KM5-05-parameter-vs-schaetzwert/lesson.html">KM5-05</a>
+  begleitet dich weiter: In der Praxis kennst du λ nicht, sondern schätzt es
+  aus beobachteten Wartezeiten.</p>
+</section>
+
+<section>
+  <div class="baustein">Aufgabe</div>
+  <p>Vertiefe die Exponentialverteilung mit der
+  <a href="aufgabe.md">Aufgabe KM5-07 — Exponentialverteilung</a>:
+  Wartezeiten an der Hotline berechnen, einen WÜ-Selbsttest zu Rate, Dichte
+  und Gedächtnislosigkeit lösen und das Modell auf Ausfälle einer Anlage
+  übertragen.
+  — <strong>Abgabe:</strong> nach Vorgabe deiner Lehrperson.</p>
+</section>
+
+<details class="lehrplan">
+  <summary>Lehrplan &amp; Einordnung</summary>
+  <ul>
+    <li><strong>Lehrplan:</strong> KM5 „Statistische Grundlagen:
+      Verteilungen &amp; Schätzer“ — Lehrstoff „Statistische Grundlagen der
+      Qualitätssicherung“ und „Parameter statistischer Verteilungen und ihre
+      Schätzwerte“, Teil Wahrscheinlichkeitsverteilungen; KM5-Steckbrief.</li>
+    <li><strong>KM-Bezug:</strong> Exponentialverteilung als stetiges
+      Wartezeitmodell: Rate λ, Dichte f(x) = λ·e^(−λx), Verteilungsfunktion
+      F(x) = 1 − e^(−λx), E(X) = σ = 1/λ, Gedächtnislosigkeit,
+      <code>dexp()</code>/<code>pexp()</code>/<code>qexp()</code>/<code>rexp()</code>,
+      Verbindung zur Poisson-Verteilung und zur
+      <a href="../KM5-06-normalverteilung-und-standardisierung/lesson.html">Normalverteilung
+      (KM5-06)</a>; Ausblick Weibull in KM6/KM9b.</li>
+    <li><strong>Runtime:</strong> R 4.5, Base-R <code>dexp()</code>,
+      <code>pexp()</code>, <code>qexp()</code>, <code>rexp()</code>,
+      <code>dpois()</code>, <code>pnorm()</code>, <code>set.seed()</code> —
+      keine Zusatzpakete.</li>
+  </ul>
+</details>
+
+<footer class="navi">
+  <p><strong>Quelle zum Weiterlesen:</strong> Navarro,
+  <a href="https://learningstatisticswithr.com/09-probability.html">Kap. 9</a>
+  (Hauptlektüre) · NIST,
+  <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3667.htm">Exponential
+  Distribution</a> · Dichte-Grundlage:
+  <a href="../KM5-06-normalverteilung-und-standardisierung/lesson.html">Lektion
+  KM5-06 — Normalverteilung und Standardisierung</a> · diskrete Gegenseite:
+  <a href="../KM5-02-binomialverteilung-und-annahmeschwelle/lesson.html">Lektion
+  KM5-02 — Binomialverteilung und Annahmeschwelle</a>.</p>
+  <p>Fragen? Frag Georg im Unterricht oder per Mail/Teams — keine Frage
+  ist zu klein, solange du den Code dabei hast.</p>
+  <p>Zurück: <a href="../KM5-06-normalverteilung-und-standardisierung/lesson.html">Lektion
+  KM5-06 — Normalverteilung und Standardisierung</a> · Weiter:
+  <a href="../KM5-04-lage-und-streumasse/lesson.html">Lektion KM5-04 —
+  Lage- &amp; Streumaße</a></p>
+</footer>
+
+</body>
+</html>

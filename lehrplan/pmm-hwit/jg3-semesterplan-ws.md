@@ -42,7 +42,8 @@ Track-Zuordnung: **Track 1** (Verteilungen) liegt komplett im WS; **Track 2**
 |---|---------|
 | 03 | — (Selbststudium-Fassung privat in `~/svn/georg/Selbststudium-PMM/prepared-lessons/`) |
 | 04 | — (Selbststudium-Fassung privat in `~/svn/georg/Selbststudium-PMM/prepared-lessons/`) |
-| 05–06 | — (noch zu bauen) |
+| 05 | [Lektion](../../unterricht/KM5-06-normalverteilung-und-standardisierung/lesson.html) |
+| 06 | [Lektion](../../unterricht/KM5-07-exponentialverteilung/lesson.html) |
 | 07 | [Lektion](../../unterricht/KM5-04-lage-und-streumasse/lesson.html) |
 | 08 | [Lektion](../../unterricht/KM5-05-parameter-vs-schaetzwert/lesson.html) |
 

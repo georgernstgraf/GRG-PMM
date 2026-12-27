@@ -77,10 +77,14 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | CLT | Central Limit Theorem (Zentraler Grenzwertsatz) | Stichprobenmittel → approx. normal für großes n; UE 5 (KM7, 4HWIT WS) |
 | Cp / Cpk | Process Capability (Prozessfähigkeitsindizes) | Toleranzbreite vs. Streuung (Cpk zusätzlich lagebezogen); KM8 |
 | CUSUM | Cumulative Sum (Regelkarte) | Sensitiv für kleine, anhaltende Shifts; KM8 |
+| Dichte (Wahrscheinlichkeitsdichte) | probability density | Höhe f(x) der Verteilungskurve — keine Wahrscheinlichkeit, darf > 1 sein; Wahrscheinlichkeit = Fläche unter der Kurve; `KM5-06` |
 | EDA | Exploratory Data Analysis | Explorative Datenanalyse; R4DS Kap. 10, UE 3 (KM7, 4HWIT WS) |
+| Ereignisrate λ | rate (lambda) | Mittlere Anzahl Ereignisse pro Zeiteinheit; Kehrwert der mittleren Wartezeit (1/λ); `KM5-07` |
 | Erwartungstreue | unbiasedness | Schätzer trifft den Parameter im Mittel über viele Stichproben mit festem n; eine einzelne Stichprobe darf abweichen; `KM5-05` |
 | EWMA | Exponentially Weighted Moving Average (Karte) | Regelkarte mit „Gedächtnis"; KM8 |
+| Exponentialverteilung | exponential distribution | Stetige Verteilung der Wartezeit bis zum nächsten Ereignis bei konstanter Rate λ: f(x) = λe^(−λx), F(x) = 1 − e^(−λx), E(X) = σ = 1/λ; R: `dexp`/`pexp`/`qexp`/`rexp`; `KM5-07` |
 | FWER | Family-Wise Error Rate | α-Inflation bei multiplen Tests; Korrektur: Bonferroni-Holm |
+| Gedächtnislosigkeit | memorylessness | Eigenschaft der Exponentialverteilung: P(X > s + t | X > s) = P(X > t) — die Restwartezeit hängt nicht von der bereits gewarteten Zeit ab; `KM5-07` |
 | Gesetz der großen Zahlen (GGZ) | law of large numbers | Laufender Mittelwert einer wachsenden Stichprobe nähert sich μ — nicht monoton, nicht exakt; `KM5-05` |
 | H0 / H1 | Null- / Alternativhypothese | Grundgerüst jedes Tests; UE 6 (KM7, 4HWIT WS) |
 | Histogramm | Histogram | Diagramm für **stetige** Merkmale (Klassen/Bins); kategorial → Balkendiagramm (`geom_bar`); UE 4 (KM7, 4HWIT WS) |
@@ -93,6 +97,7 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | MSA | Measurement System Analysis (Messsystemanalyse) | Prüfmittelfähigkeit, Gage R&R; KM8, NIST Kap. 2 |
 | MTBF / MTTF / MTTR | Mean Time Between Failures / To Failure / To Repair | Zuverlässigkeits- und Instandhaltungskennzahlen; KM9b, UE 12 (KM9a, 5HWIT WS) |
 | Naive Varianz | naive variance | `mean((x - mean(x))^2)` mit Division durch n; unterschätzt σ² im Mittel um den Faktor (n−1)/n; `KM5-05` |
+| Normalverteilung | normal distribution | Stetige, glockenförmige Verteilung mit Parametern μ (Lage) und σ (Streuung), N(μ, σ²); R: `dnorm`/`pnorm`/`qnorm`/`rnorm`; Wahrscheinlichkeiten sind Flächen; `KM5-06` |
 | OC-Kurve | Operating Characteristic | Annahmewahrscheinlichkeit in Abhängigkeit vom Qualitätsniveau; UE 9 (KM7, 4HWIT WS) |
 | p-Wert | — | Wahrscheinlichkeit für Daten, die unter H0 mindestens so extrem sind — **nicht** die Wahrscheinlichkeit, dass H0 gilt!; UE 6 (KM7, 4HWIT WS) |
 | Pascalsches Dreieck | Pascal's triangle | Zahlenmuster: Zeile n = die `(n über k)`; „zwei darüber addieren"; R: `choose(n, 0:n)`; UE 4 (KM5-Wiederholung, `KM5-01`) |
@@ -106,6 +111,8 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 | Sollwert | Target value | Zielwert eines Merkmals, auf den der Prozess mittig einstellt (z. B. 10,00 mm); Lektion 0003 (R-On-Ramp, 5AHWIT WS) |
 | Spannweite | range | Maximum − Minimum, `diff(range(x))`; empfindlich gegen Ausreißer; `KM5-04` |
 | SPC | Statistical Process Control (Statistische Prozesslenkung) | Prozessüberwachung mit Regelkarten; KM8-Kern |
+| Standardisierung (z-Transformation) | standardisation / z-score | z = (x − μ)/σ misst den Abstand in Standardabweichungen, ist einheitenlos und führt zu N(0, 1); mit σ, nicht s; `KM5-06`, KM7-01 |
+| Standardnormalverteilung | standard normal distribution | Normalverteilung mit μ = 0 und σ = 1, Ziel der Standardisierung; `qnorm(0.975) = 1,96`; `KM5-06` |
 | Toleranz | Tolerance | Erlaubte Abweichung vom Sollwert (z. B. ±0,15 mm); Lektion 0003 (R-On-Ramp, 5AHWIT WS) |
 | T²-Karte | Hotelling's T² | Multivariate Regelkarte; KM8 |
 | Varianz | variance | Mittlere quadrierte Abweichung vom Mittelwert, `var(x)` (Division durch n − 1); Einheit² (mm²), empfindlich; `KM5-04`, `KM5-05` |
@@ -161,13 +168,13 @@ Diese Begriffe haben **zwei Bedeutungen** — Kontext entscheidet:
 
 | Begriff | Bedeutung | Kurzerklärung & Kontext |
 |---|---|---|
-| 68-95-Regel | „68–95“-Daumenregel | Bei glockenförmiger Verteilung liegen ~68 % der Werte im Bereich ±1 sd und ~95 % im Bereich ±2 sd um den Mittelwert — Faustregel, keine Formel-Garantie; Grundlage der Regelkarten (Brücke zu KM 8); SA-03 |
+| 68-95-99,7-Regel | empirical rule | Bei Normalverteilung liegen ~68,3 % / 95,4 % / 99,7 % der Werte innerhalb μ ± 1/2/3σ — Näherung, gilt nur für Normalverteilung; Grundlage der Regelkarten (Brücke zu KM 8); `KM5-06`, SA-03 |
 | 0-basiert | zero-based | D3/JavaScript zählt Elemente ab 0, R ab 1 — deshalb `match(...) - 1`, wenn networkD3 eine Kantenliste liest; UE 12 (KM7, 4HWIT WS) |
 | Arbeitsverzeichnis | Working Directory | Ordner, in dem R Dateien sucht und speichert; mit `getwd()` abfragbar; im RStudio-Projekt = Projektordner; KM7-04 |
 | Batch-Ausführung | Batch Mode | Ein Skript komplett und ohne Interaktion ausführen; in R per `Rscript`; KM7-05 |
 | CDN | Content Delivery Network | Zentrale Auslieferung von Bibliotheken (CSS/JS) über das Netz statt lokale Dateien — im Repo nicht mehr im Einsatz, Lessons laufen ohne CDN |
 | CRAN | Comprehensive R Archive Network | Offizielles Paket-Repository für R |
-| d/p/q/r | density / probability / quantile / random | R-Funktionsfamilien für Verteilungen (`dnorm`, `pnorm`, `qnorm`, `rnorm`, …); UE 4 (KM7, 4HWIT WS) |
+| d/p/q/r | density / probability / quantile / random | R-Funktionsfamilien für Verteilungen (`dnorm`, `pnorm`, `qnorm`, `rnorm`, …; `dexp`/`pexp`/`qexp`/`rexp`); UE 4 (KM7, 4HWIT WS), `KM5-06`, `KM5-07` |
 | choose / dbinom / pbinom | — | `choose(n,k)` Koeffizient · `dbinom(k,n,p)` genau k · `pbinom(k,n,p)` höchstens k; UE 4 (KM5-Wiederholung, `KM5-01`) |
 | data frame | — | Tabellarische Datenstruktur in R (Zeilen = Beobachtungen, Spalten = Variablen) |
 | desc() | descending | dplyr-Helper für absteigende Sortierung in `arrange()`; SA-02 |

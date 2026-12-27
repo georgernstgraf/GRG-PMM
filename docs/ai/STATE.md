@@ -41,6 +41,14 @@ sources:
 Current status as of 2026-12-22.
 
 ## Current Focus
+**KM5-Lektionen L05 + L06 gebaut (#71 — closing, 2026-12-27):**
+`unterricht/KM5-06-normalverteilung-und-standardisierung/` (L05) und
+`unterricht/KM5-07-exponentialverteilung/` (L06) sind im Manifest
+(`group: "km5"`) gelistet und im `jg3-semesterplan-ws.md` verlinkt
+(Lern-Lektionen-Tabelle vollständig 03–08); Glossar ergänzt;
+`jg3-verlauf.html` in der SVN-Ablage auf ✅ für 05/06. Damit ist der
+KM5-Lektionspfad (L03–L08) öffentlich komplett; offen bleibt nur L04
+Abschnitt 3 (Poisson) im privaten Selbststudium.
 **KM5-Lektionen L07 + L08 gebaut (#70 — closing, 2026-12-27):**
 `unterricht/KM5-04-lage-und-streumasse/` (L07: Modus, Schiefe,
 Robustheit, Streuungsmaße, eigener Datensatz `daten/wartezeiten.csv`) und

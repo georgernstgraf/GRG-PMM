@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lektion KM5-06 — Normalverteilung &amp; Standardisierung</title>
+<script>(function(){var s=location.pathname.split("/");s.pop();(function t(){if(!s.length)return;var r=s.join("/")+"/",e=document.createElement("script");e.src=r+"assets/loader.js";e.setAttribute("data-css","lesson.css");e.setAttribute("data-js","quiz.js,theme.js");e.onerror=function(){s.pop();t()};e.onload=function(){if(!window.__SITE_ROOT__){s.pop();t()}};document.head.appendChild(e)})()})();</script>
+
+</head>
+<body>
+
+<header class="meta">
+  <button type="button" class="theme-toggle" id="theme-toggle"
+          aria-pressed="false">Dunkel</button>
+  <span class="kicker">Lektion KM5-06 · Normalverteilung &amp; Standardisierung</span>
+  <h1>Die Glocke: warum 0,21 mm nicht dasselbe ist wie 10,2 g</h1>
+  <p class="subtitle">Normalverteilung, Dichte als Fläche, 68-95-99,7 und die
+  z-Transformation — der Weg von Millimetern und Gramm auf eine gemeinsame
+  Skala.</p>
+</header>
+
+<div class="callout tipp">
+  <span class="label">Lektüre</span>
+  <p>Navarro, <a href="https://learningstatisticswithr.com/09-probability.html">Learning
+     Statistics with R</a> (englisch) — lies <strong>Kap. 9
+     (Introduction to probability)</strong> und
+     <a href="https://learningstatisticswithr.com/10-estimation.html"><strong>Kap. 10
+     (Estimating unknown quantities from a sample)</strong></a> vor der
+     Aufgabe. Kap. 9 erklärt die Normalverteilung und warum Wahrscheinlichkeiten
+     Flächen sind; Kap. 10 schließt an
+     <a href="../KM5-05-parameter-vs-schaetzwert/lesson.html">KM5-05</a> an
+     (Parameter μ, σ vs. Schätzwerte x̄, s). Die
+     <a href="aufgabe.md">Aufgabe KM5-06</a> bezieht sich auf diese Kapitel.</p>
+</div>
+
+<section>
+  <div class="baustein">Einstiegsfrage</div>
+  <p>Maschine M3 fertigt Hülsen mit Sollmaß <strong>10,00 mm</strong>; die
+  Streuung des Prozesses beträgt <strong>σ = 0,15 mm</strong>. Ein Teil misst
+  <strong>10,21 mm</strong>. Eine Abfüllanlage soll <strong>500 g</strong>
+  einfüllen, mit <strong>σ = 6 g</strong>; eine Packung wiegt
+  <strong>510,2 g</strong>.</p>
+  <p><strong>Welche Abweichung ist außergewöhnlicher — und wie viele Hülsen
+  liegen außerhalb der Toleranz ±0,15 mm?</strong></p>
+  <p>Die beiden Zahlen haben verschiedene Einheiten: Millimeter gegen Gramm.
+  Vergleichen kann man sie erst, wenn man sie auf dieselbe Skala bringt. Genau
+  das macht die Normalverteilung heute — mit Flächen, Quantilen und der
+  z-Transformation.</p>
+</section>
+
+<section>
+  <div class="baustein">Ziel-Artefakt</div>
+  <p>Am Ende beantwortest du jede dieser drei Fragen mit einem R-Aufruf — und
+  mit einer Zahl, die du erklären kannst:</p>
+  <table>
+    <tr><th>Frage</th><th>R-Aufruf</th><th>Ergebnis (Hülse)</th></tr>
+    <tr><td>Fläche links von 10,15 mm</td>
+        <td><code>pnorm(10.15, 10, 0.15)</code></td><td>0,8413</td></tr>
+    <tr><td>Wert, unter dem 95 % liegen</td>
+        <td><code>qnorm(0.95, 10, 0.15)</code></td><td>10,25 mm</td></tr>
+    <tr><td>Abstand in Standardabweichungen</td>
+        <td><code>(10.21 - 10) / 0.15</code></td><td>1,40</td></tr>
+  </table>
+  <p>Dazu kommt die Verteilungsgrafik: ein Histogramm der simulierten Längen
+  mit der theoretischen Dichtekurve darüber. Beides — die Fläche und die
+  z-Skala — brauchst du, um die Antwort auf die Einstiegsfrage zu begründen.</p>
+</section>
+
+<section>
+  <h2>Schritt 1 — Die Normalverteilung und ihre zwei Parameter</h2>
+  <p>Viele Messgrößen streuen symmetrisch um einen mittleren Wert: Längen,
+  Gewichte, Füllmengen. Ihre Verteilung hat eine Glockenform und heißt
+  <strong>Normalverteilung</strong> (Gauß-Verteilung). Sie ist
+  <strong>stetig</strong>: zwischen zwei Werten liegt immer noch ein
+  möglicher Wert, gemessen wird in Dezimalzahlen.</p>
+  <p>Zwei Parameter legen die Glocke vollständig fest — dieselben μ und σ, die
+  du aus <a href="../KM5-05-parameter-vs-schaetzwert/lesson.html">KM5-05</a>
+  kennst:</p>
+  <ul>
+    <li><strong>μ</strong> (Mittelwert) — die Lage der Mitte. Verschiebst du
+      μ, wandert die Glocke nach links oder rechts.</li>
+    <li><strong>σ</strong> (Standardabweichung) — die Streuung. Ein größeres σ
+      macht die Glocke breiter und flacher; die Fläche bleibt trotzdem 1.</li>
+  </ul>
+  <p>Die Kurzschreibweise ist <code>N(μ, σ²)</code> — man schreibt also die
+  Varianz σ² hin. In R heißt das Argument dagegen <code>sd =</code> und
+  erwartet die Standardabweichung σ. Und <code>x̄</code> und <code>s</code>
+  aus <a href="../SA-03-daten-einlesen-deskriptiv/lesson.html">SA-03</a> und
+  <a href="../KM5-04-lage-und-streumasse/lesson.html">KM5-04</a> sind
+  Schätzwerte bzw. Stichprobenkennzahlen — <code>μ</code> und <code>σ</code>
+  sind Parameter der Verteilung.</p>
+
+  <table>
+    <tr><th>Funktion</th><th>Fragt</th></tr>
+    <tr><td><code>dnorm(x, mean, sd)</code></td>
+        <td>Wie hoch ist die Dichtekurve an der Stelle x?</td></tr>
+    <tr><td><code>pnorm(x, mean, sd)</code></td>
+        <td>Wie groß ist die Fläche links von x, also P(X ≤ x)?</td></tr>
+    <tr><td><code>qnorm(p, mean, sd)</code></td>
+        <td>Welcher Wert x hat die Fläche p links davon?</td></tr>
+    <tr><td><code>rnorm(n, mean, sd)</code></td>
+        <td>Erzeuge n Zufallszahlen aus dieser Verteilung.</td></tr>
+  </table>
+
+  <div class="callout tipp">
+    <span class="label">Anschluss an KM5-05</span>
+    <p><code>μ</code> und <code>σ</code> sind <strong>Parameter</strong> der
+    Verteilung — in der Produktion oft unbekannt. <code>x̄</code> und
+    <code>s</code> aus einer Stichprobe sind <strong>Schätzwerte</strong>
+    (siehe <a href="../KM5-05-parameter-vs-schaetzwert/lesson.html">KM5-05</a>).
+    Die Normalverteilung rechnet mit μ und σ; <code>sd()</code> liefert
+    dagegen s.</p>
+  </div>
+
+  <p><em>Hinweis zu den Quizzes:</em> Bei jeder Frage können keine, eine,
+  mehrere oder alle vier Optionen stimmen.</p>
+
+  <div class="quiz" data-titel="Quiz: normalverteilung-parameter">
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen über die beiden Parameter
+      einer Normalverteilung stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q1" value="0" data-richtig data-grund="Richtig — μ legt die Lage fest und verschiebt die Glocke nach links oder rechts."> μ bestimmt die Lage (Mitte) der Glocke</label>
+        <label><input type="checkbox" name="km5-06-q1" value="1" data-richtig data-grund="Richtig — σ bestimmt die Streuung; ein größeres σ macht die Glocke breiter und flacher."> σ bestimmt die Streuung; größeres σ macht die Glocke breiter</label>
+        <label><input type="checkbox" name="km5-06-q1" value="2" data-grund="Falsch — die Rollen sind vertauscht: μ beschreibt die Lage, σ die Streuung."> μ bestimmt die Streuung, σ die Lage der Glocke</label>
+        <label><input type="checkbox" name="km5-06-q1" value="3" data-grund="Falsch — μ und σ sind Parameter der Verteilung, keine Schätzwerte aus Daten; Schätzwerte sind x̄ und s (KM5-05)."> μ und σ sind Schätzwerte aus einer Stichprobe</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Was bewirkt der Aufruf
+      <code>rnorm(100, mean = 10, sd = 0.15)</code>?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q2" value="0" data-richtig data-grund="Richtig — rnorm zieht Zufallszahlen aus N(10; 0,15²); mean = 10 ist μ, sd = 0.15 ist σ."> Er erzeugt 100 Zufallszahlen aus N(10; 0,15²)</label>
+        <label><input type="checkbox" name="km5-06-q2" value="1" data-grund="Falsch — rnorm erzeugt Zufallszahlen (random); eine Wahrscheinlichkeit berechnet pnorm."> Er berechnet die Wahrscheinlichkeit P(X ≤ 10) für 100 Werte</label>
+        <label><input type="checkbox" name="km5-06-q2" value="2" data-grund="Falsch — das Argument sd ist die Standardabweichung σ, nicht die Varianz σ²; die Varianz wäre 0,15² = 0,0225."> Er erzeugt 100 Werte mit Mittelwert 10 und Varianz 0,15</label>
+        <label><input type="checkbox" name="km5-06-q2" value="3" data-grund="Falsch — die Argumente sind nicht vertauscht: mean = 10 ist der Mittelwert, sd = 0.15 die Streuung."> Er erzeugt 100 Werte mit Mittelwert 0,15 und Streuung 10</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zur Schreibweise
+      <code>N(μ, σ²)</code> und zu R stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q3" value="0" data-richtig data-grund="Richtig — die Notation schreibt σ² (die Varianz); σ selbst ist die Standardabweichung 0,15 mm."> N(10; 0,15²) meint Mittelwert 10 mm und Standardabweichung 0,15 mm</label>
+        <label><input type="checkbox" name="km5-06-q3" value="1" data-richtig data-grund="Richtig — Längen und Gewichte sind stetig; Zählungen wie defekte Teile behandelt die Binomialverteilung (KM5-02)."> Die Normalverteilung ist stetig: Messwerte sind Dezimalzahlen, keine Zählungen</label>
+        <label><input type="checkbox" name="km5-06-q3" value="2" data-grund="Falsch — in der Notation steht σ²; die Varianz ist 0,15² = 0,0225, nicht 0,15."> In N(10; 0,15²) ist die Varianz gleich 0,15</label>
+        <label><input type="checkbox" name="km5-06-q3" value="3" data-grund="Falsch — das Argument sd erwartet die Standardabweichung σ = 0,15, nicht die Varianz."> In R übergibt man an <code>sd =</code> die Varianz σ²</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 2 — Dichte ist keine Wahrscheinlichkeit</h2>
+  <p>Bei einer stetigen Größe wie der Länge einer Hülse hat ein exakt
+  gemessener Wert die Wahrscheinlichkeit 0. „Genau 10,0000… mm“ ist kein
+  Ereignis mit Anteil — die Waagschale enthält nur Intervalle. Deshalb gibt
+  <code>dnorm()</code> keine Wahrscheinlichkeit zurück, sondern die
+  <strong>Dichte</strong> f(x): die Höhe der Kurve an der Stelle x.</p>
+  <p>Wahrscheinlichkeiten sind <strong>Flächen unter der Kurve</strong>. Die
+  ganze Fläche ist 1, und die Fläche zwischen a und b ist
+  P(a ≤ X ≤ b) = F(b) − F(a).</p>
+<pre>
+round(dnorm(10, mean = 10, sd = 0.15), 3)
+<span class="cmt"># → 2.66 — Höhe der Kurve, keine Wahrscheinlichkeit</span>
+
+round(dnorm(9.85, mean = 10, sd = 0.15), 3)
+<span class="cmt"># → 1.613 — Dichte am Rand der Toleranz</span>
+</pre>
+  <p>Die Dichte bei 10,00 mm ist <strong>2,66</strong> — größer als 1. Das
+  ist kein Rechenfehler: Eine Dichte ist eine Höhe pro Maßeinheit (hier
+  1/mm), keine Wahrscheinlichkeit. Erst die Fläche wird zur Wahrscheinlichkeit.
+  Für ein schmales Intervall darfst du sie mit Breite mal Höhe abschätzen:</p>
+<pre>
+round(pnorm(10.01, 10, 0.15) - pnorm(9.99, 10, 0.15), 3)
+<span class="cmt"># → 0.053 — Fläche im Intervall [9.99, 10.01]</span>
+</pre>
+  <p>Das Intervall ist 0,02 mm breit, die Höhe dort etwa 2,66 — das Produkt
+  0,02 · 2,66 ≈ 0,053 stimmt mit der exakten Fläche überein. Genau darum ist
+  <code>dnorm()</code> allein keine Antwort auf „wie wahrscheinlich …?“.</p>
+
+  <div class="callout achtung">
+    <span class="label">Achtung: Dichte darf größer als 1 sein</span>
+    <p>Die Dichte bei 10,00 mm ist 2,66 — größer als 1. Eine Dichte ist eine
+    Höhe pro Maßeinheit (hier 1/mm), keine Wahrscheinlichkeit. Erst die Fläche
+    (Breite × Höhe) wird zur Wahrscheinlichkeit und bleibt zwischen 0 und 1.</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: dichte-vs-wahrscheinlichkeit">
+    <fieldset class="frage">
+      <legend class="frage-text">Was bedeutet das Ergebnis von
+      <code>round(dnorm(10, mean = 10, sd = 0.15), 3)</code> = 2.66?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q4" value="0" data-richtig data-grund="Richtig — dnorm liefert die Dichtekurve f(x); 2,66 ist die Höhe an der Stelle 10, keine Wahrscheinlichkeit."> die Dichte an der Stelle 10 mm — eine Höhe, keine Wahrscheinlichkeit</label>
+        <label><input type="checkbox" name="km5-06-q4" value="1" data-grund="Falsch — bei einer stetigen Verteilung ist P(X = 10) = 0; Wahrscheinlichkeiten sind Flächen, nicht Dichten."> die Wahrscheinlichkeit, dass ein Teil genau 10 mm misst</label>
+        <label><input type="checkbox" name="km5-06-q4" value="2" data-grund="Falsch — diesen Anteil berechnet pnorm(10.15) - pnorm(9.85) = 0,6827; dnorm liefert nur die Höhe bei 10."> der Anteil der Teile zwischen 9,85 und 10,15 mm</label>
+        <label><input type="checkbox" name="km5-06-q4" value="3" data-grund="Falsch — P(X ≤ 10) = pnorm(10, 10, 0.15) = 0,5, nicht 2,66."> die Wahrscheinlichkeit für höchstens 10 mm</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zur stetigen
+      Normalverteilung stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q5" value="0" data-richtig data-grund="Richtig — Wahrscheinlichkeiten sind Flächen unter der Dichtekurve; zwischen 9,85 und 10,15 liegen 0,6827."> P(9,85 ≤ X ≤ 10,15) ist die Fläche zwischen 9,85 und 10,15</label>
+        <label><input type="checkbox" name="km5-06-q5" value="1" data-richtig data-grund="Richtig — die gesamte Fläche unter jeder Dichtekurve ist 1."> Die Fläche unter der gesamten Dichtekurve ist 1</label>
+        <label><input type="checkbox" name="km5-06-q5" value="2" data-grund="Falsch — bei einer stetigen Verteilung ist P(X = x) = 0; positive Wahrscheinlichkeit haben nur Intervalle."> Jeder exakte Messwert x hat eine positive Wahrscheinlichkeit</label>
+        <label><input type="checkbox" name="km5-06-q5" value="3" data-grund="Falsch — f(x) ist die Dichte (Höhe), nicht die Wahrscheinlichkeit für genau x; P(X = x) = 0."> Der Wert f(x) der Dichte ist die Wahrscheinlichkeit für genau x</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zur Dichte f(x) und zur
+      Wahrscheinlichkeit stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q6" value="0" data-grund="Falsch — Dichten dürfen größer als 1 sein: dnorm(10, 10, 0.15) = 2,66. Eine Dichte ist keine Wahrscheinlichkeit."> f(x) ist immer kleiner als 1, weil Wahrscheinlichkeiten höchstens 1 sind</label>
+        <label><input type="checkbox" name="km5-06-q6" value="1" data-grund="Falsch — so werden Höhen subtrahiert; die Wahrscheinlichkeit ist die Fläche F(b) − F(a), also pnorm(b) − pnorm(a)."> P(a ≤ X ≤ b) berechnet man als f(b) − f(a), also aus zwei Dichtewerten</label>
+        <label><input type="checkbox" name="km5-06-q6" value="2" data-grund="Falsch — die Gesamtfläche unter jeder Dichtekurve ist 1; σ bestimmt die Breite, nicht die Gesamtfläche."> Die Gesamtfläche unter der Dichtekurve entspricht der Streuung σ</label>
+        <label><input type="checkbox" name="km5-06-q6" value="3" data-grund="Falsch — bei stetigen Verteilungen ist P(X = x) = 0; positive Wahrscheinlichkeit haben nur Intervalle (Flächen)."> Bei einer stetigen Verteilung hat jeder exakte Messwert eine positive Wahrscheinlichkeit</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 3 — <code>pnorm</code>: die Fläche von links</h2>
+  <p><code>pnorm(x, mean, sd)</code> liefert die Wahrscheinlichkeit
+  <strong>höchstens x</strong> — die Fläche links von x unter der Kurve.
+  Für die Hülse mit μ = 10,00 mm und σ = 0,15 mm:</p>
+<pre>
+round(pnorm(10.15, mean = 10, sd = 0.15), 4)
+<span class="cmt"># → 0.8413 — Fläche links von 10.15 mm</span>
+
+round(pnorm(9.85, mean = 10, sd = 0.15), 4)
+<span class="cmt"># → 0.1587 — Fläche links von 9.85 mm</span>
+
+round(pnorm(10.15, 10, 0.15) - pnorm(9.85, 10, 0.15), 4)
+<span class="cmt"># → 0.6827 — Fläche zwischen den Toleranzgrenzen</span>
+</pre>
+  <p>Die Differenz zweier Flächen ist die Fläche dazwischen:
+  <code>pnorm(b) - pnorm(a)</code> beantwortet „zwischen a und b“. Für die
+  andere Richtung gibt es das Argument <code>lower.tail = FALSE</code>:</p>
+<pre>
+round(pnorm(10.15, mean = 10, sd = 0.15, lower.tail = FALSE), 4)
+<span class="cmt"># → 0.1587 — Fläche rechts von 10.15 mm</span>
+
+round(pnorm(9.85, 10, 0.15) +
+        pnorm(10.15, 10, 0.15, lower.tail = FALSE), 4)
+<span class="cmt"># → 0.3173 — Fläche außerhalb beider Toleranzgrenzen</span>
+</pre>
+  <p>Standardmäßig zählt <code>pnorm</code> also <strong>von unten</strong>.
+  „Mindestens“, „größer als“ oder „über“ braucht <code>lower.tail =
+  FALSE</code>. Bei einer stetigen Verteilung ist P(X &gt; x) gleich
+  P(X ≥ x), weil der einzelne Punkt x ohnehin Wahrscheinlichkeit 0 hat.</p>
+  <p>Weil die Normalverteilung symmetrisch ist, sind die beiden äußeren
+  Flächen bei ±0,15 mm gleich groß (je 0,1587); zusammen ergeben sie 0,3173.
+  Das ist die Wahrscheinlichkeit, dass eine Hülse <strong>außerhalb</strong>
+  der Toleranz liegt.</p>
+
+  <div class="quiz" data-titel="Quiz: pnorm-flaechen">
+    <fieldset class="frage">
+      <legend class="frage-text">Was berechnet
+      <code>pnorm(10.15, mean = 10, sd = 0.15, lower.tail = FALSE)</code>?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q7" value="0" data-richtig data-grund="Richtig — lower.tail = FALSE dreht die Fläche um: P(X &gt; 10,15) = 0,1587."> die Wahrscheinlichkeit P(X &gt; 10,15) = 0,1587</label>
+        <label><input type="checkbox" name="km5-06-q7" value="1" data-grund="Falsch — P(X ≤ 10,15) = 0,8413 ist die Standardrichtung (lower.tail = TRUE), nicht die rechte Fläche."> die Wahrscheinlichkeit P(X ≤ 10,15) = 0,8413</label>
+        <label><input type="checkbox" name="km5-06-q7" value="2" data-grund="Falsch — P(9,85 ≤ X ≤ 10,15) = 0,6827 braucht die Differenz zweier pnorm-Aufrufe."> die Wahrscheinlichkeit P(9,85 ≤ X ≤ 10,15) = 0,6827</label>
+        <label><input type="checkbox" name="km5-06-q7" value="3" data-grund="Falsch — die Grenze ist hier 10,15, nicht 9,85; außerdem ist das Ergebnis 0,1587, nicht 0,8413."> die Wahrscheinlichkeit P(X &gt; 9,85) = 0,8413</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Rechnungen liefern die
+      Wahrscheinlichkeit, dass eine Hülse <strong>außerhalb</strong> der
+      Toleranz 9,85–10,15 mm liegt?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q8" value="0" data-richtig data-grund="Richtig — linker Schwanz plus rechter Schwanz (je 0,1587) ergeben zusammen 0,3173."> <code>pnorm(9.85, 10, 0.15) + pnorm(10.15, 10, 0.15, lower.tail = FALSE)</code></label>
+        <label><input type="checkbox" name="km5-06-q8" value="1" data-richtig data-grund="Richtig — 1 minus Fläche innerhalb der Toleranz: 1 − 0,6827 = 0,3173."> <code>1 - (pnorm(10.15, 10, 0.15) - pnorm(9.85, 10, 0.15))</code></label>
+        <label><input type="checkbox" name="km5-06-q8" value="2" data-grund="Falsch — das ergibt 1,6827: Die Fläche zwischen 9,85 und 10,15 ist doppelt gezählt. Eine Wahrscheinlichkeit über 1 ist unmöglich."> <code>pnorm(10.15, 10, 0.15) + pnorm(9.85, 10, 0.15, lower.tail = FALSE)</code></label>
+        <label><input type="checkbox" name="km5-06-q8" value="3" data-grund="Falsch — die Differenz pnorm(10.15) - pnorm(9.85) = 0,6827 ist die Fläche innerhalb der Toleranz, nicht außerhalb."> <code>pnorm(10.15, 10, 0.15) - pnorm(9.85, 10, 0.15)</code></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Was bedeutet
+      <code>pnorm(10.15, 10, 0.15) - pnorm(9.85, 10, 0.15) = 0.6827</code>
+      in Worten?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q9" value="0" data-richtig data-grund="Richtig — die Fläche zwischen 9,85 und 10,15 ist 0,6827; das sind 68,27 % der Hülsen."> 68,27 % der Hülsen liegen zwischen 9,85 und 10,15 mm</label>
+        <label><input type="checkbox" name="km5-06-q9" value="1" data-grund="Falsch — 0,6827 ist die Fläche innerhalb der Toleranz; außerhalb liegen 1 − 0,6827 = 0,3173."> 68,27 % der Hülsen liegen außerhalb der Toleranz</label>
+        <label><input type="checkbox" name="km5-06-q9" value="2" data-grund="Falsch — P(X = 10) ist bei einer stetigen Verteilung 0, nicht 0,6827."> Die Wahrscheinlichkeit für genau 10 mm beträgt 0,6827</label>
+        <label><input type="checkbox" name="km5-06-q9" value="3" data-grund="Falsch — 0,6827 ist eine Fläche (Wahrscheinlichkeit), keine Dichte; die Dichte bei 10 mm ist 2,66."> Die Dichte bei 10 mm beträgt 0,6827</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 4 — Die 68-95-99,7-Regel</h2>
+  <p>Für jede Normalverteilung gelten drei feste Flächenanteile — egal, wie
+  groß μ und σ sind. Zwischen μ − σ und μ + σ liegen rund 68 %, zwischen
+  μ − 2σ und μ + 2σ rund 95 %, zwischen μ − 3σ und μ + 3σ rund 99,7 %.
+  Exakt sind es 68,27 %, 95,45 % und 99,73 %.</p>
+<pre>
+k &lt;- 1:3
+round(pnorm(10 + k * 0.15, 10, 0.15) -
+        pnorm(10 - k * 0.15, 10, 0.15), 4)
+<span class="cmt"># → 0.6827 0.9545 0.9973 — für k = 1, 2, 3</span>
+</pre>
+  <p>Die Regel gilt wegen der Glockenform: Fast die ganze Fläche liegt nahe
+  der Mitte, die Schwänze werden schnell dünner. Eine Simulation mit 10 000
+  Hülsen zeigt dieselben Anteile — mit kleinen Stichprobenschwankungen:</p>
+<pre>
+set.seed(2028)
+teile &lt;- rnorm(10000, mean = 10, sd = 0.15)
+round(c(
+  mean(abs(teile - 10) &lt;= 0.15),
+  mean(abs(teile - 10) &lt;= 0.30),
+  mean(abs(teile - 10) &lt;= 0.45)
+), 3)
+<span class="cmt"># → 0.675 0.950 0.997 — nahe an 0.683, 0.954, 0.997</span>
+</pre>
+  <p>Die drei Intervalle sind μ ± 1σ, μ ± 2σ und μ ± 3σ. Dass in der
+  Simulation 0,675 statt 0,6827 herauskommt, ist kein Fehler im Code: Eine
+  Stichprobe von 10 000 Werten streut um die wahre Wahrscheinlichkeit.</p>
+
+  <div class="callout achtung">
+    <span class="label">Achtung: Die Regel ist eine Näherung</span>
+    <p>68-95-99,7 gilt für die Normalverteilung — nicht für jede glockenförmige
+    oder schiefe Verteilung. Und sie garantiert nicht, dass alle Werte in
+    ±3σ liegen: etwa 0,27 % bleiben draußen, in der Simulation rund 30 von
+    10 000.</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: regel-68-95-997">
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zur 68-95-99,7-Regel
+      stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q10" value="0" data-richtig data-grund="Richtig — rund 95 % der Werte einer Normalverteilung liegen zwischen μ − 2σ und μ + 2σ (exakt 95,45 %)."> Etwa 95 % der Werte liegen zwischen μ − 2σ und μ + 2σ</label>
+        <label><input type="checkbox" name="km5-06-q10" value="1" data-richtig data-grund="Richtig — nur etwa 0,27 % liegen außerhalb von μ ± 3σ; das sind rund 3 von 1000 Werten."> Etwa 0,3 % der Werte liegen außerhalb von μ ± 3σ</label>
+        <label><input type="checkbox" name="km5-06-q10" value="2" data-grund="Falsch — die Regel gilt nur für die Normalverteilung, nicht für jede Verteilung (z. B. nicht für die Binomialverteilung)."> Die Regel gilt für jede Verteilung, auch für die Binomialverteilung</label>
+        <label><input type="checkbox" name="km5-06-q10" value="3" data-grund="Falsch — auch außerhalb von ±3σ bleiben etwa 0,27 % der Werte; die Regel ist keine Garantie."> Alle Werte einer Normalverteilung liegen garantiert in μ ± 3σ</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Hülsen: μ = 10,00 mm, σ = 0,15 mm. Welches
+      Intervall enthält rund 95 % der Teile?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q11" value="0" data-richtig data-grund="Richtig — 95 % liegen zwischen μ − 2σ und μ + 2σ, also 10 ± 0,30 = 9,70 bis 10,30 mm."> 9,70 bis 10,30 mm (μ ± 2σ)</label>
+        <label><input type="checkbox" name="km5-06-q11" value="1" data-grund="Falsch — 9,85 bis 10,15 mm ist μ ± 1σ und enthält nur rund 68 % der Teile."> 9,85 bis 10,15 mm (μ ± 1σ)</label>
+        <label><input type="checkbox" name="km5-06-q11" value="2" data-grund="Falsch — 9,55 bis 10,45 mm ist μ ± 3σ und enthält rund 99,7 % der Teile."> 9,55 bis 10,45 mm (μ ± 3σ)</label>
+        <label><input type="checkbox" name="km5-06-q11" value="3" data-grund="Falsch — dieses Intervall ist unsymmetrisch um μ und entspricht keinem der 68/95/99,7-Bereiche."> 9,85 bis 10,30 mm (μ − 1σ bis μ + 2σ)</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Die Simulation mit 10 000 Teilen liefert
+      0,675 / 0,950 / 0,997. Welche Aussagen stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q12" value="0" data-richtig data-grund="Richtig — die drei Anteile liegen nahe bei 68,27 %, 95,45 % und 99,73 % und bestätigen die Regel."> Die Anteile innerhalb ±1σ, ±2σ und ±3σ passen zur 68-95-99,7-Regel</label>
+        <label><input type="checkbox" name="km5-06-q12" value="1" data-richtig data-grund="Richtig — bei 10 000 Zufallswerten streuen die Anteile leicht um die wahren Wahrscheinlichkeiten."> Dass 0,675 statt 0,6827 herauskommt, ist normale Stichprobenschwankung</label>
+        <label><input type="checkbox" name="km5-06-q12" value="2" data-grund="Falsch — die Abweichung ist klein und erwartbar; die Regel wird durch die Simulation bestätigt, nicht widerlegt."> Die Simulation zeigt, dass die wahre Wahrscheinlichkeit 67,5 % ist</label>
+        <label><input type="checkbox" name="km5-06-q12" value="3" data-grund="Falsch — eine Stichprobe trifft die exakten Wahrscheinlichkeiten nicht punktgenau; die Abweichung ist kein Codefehler."> Die Werte müssten exakt 0,6827, 0,9545 und 0,9973 sein</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 5 — Standardisieren: von mm und Gramm auf eine Skala</h2>
+  <p>Wie vergleicht man eine Abweichung von 0,21 mm bei σ = 0,15 mm mit
+  einer Abweichung von 10,2 g bei σ = 6 g? Absolute Größen sind nicht
+  vergleichbar, weil die Einheiten verschieden sind. Die Idee ist einfach:
+  Drücke jede Abweichung in <strong>Standardabweichungen</strong> aus.</p>
+<pre>
+z = (x - μ) / σ
+<span class="cmt">Rückweg:  x = μ + z · σ</span>
+</pre>
+  <p>Der <strong>z-Wert</strong> sagt, wie viele σ der Wert x vom Mittelwert μ
+  entfernt liegt. Das Vorzeichen gibt die Richtung an: positiv heißt über dem
+  Mittel, negativ darunter. Bei x = μ ist z = 0. Der z-Wert ist
+  <strong>einheitenlos</strong> — genau deshalb lassen sich Millimeter und
+  Gramm damit vergleichen. Nach der Transformation folgt
+  <code>Z = (X − μ)/σ</code> der <strong>Standardnormalverteilung</strong>
+  N(0, 1).</p>
+<pre>
+z_huelse &lt;- (10.21 - 10) / 0.15
+z_fuellung &lt;- (510.2 - 500) / 6
+round(c(z_huelse, z_fuellung), 2)
+<span class="cmt"># → 1.4 1.7 — Hülse 1,40σ, Füllpackung 1,70σ über dem Mittel</span>
+
+round(pnorm(c(z_huelse, z_fuellung), lower.tail = FALSE), 4)
+<span class="cmt"># → 0.0808 0.0446 — so oft wird der Wert überschritten</span>
+</pre>
+  <p>Die Hülse liegt 1,40 σ über ihrem Mittel, die Füllpackung 1,70 σ. Obwohl
+  10,2 g absolut viel mehr klingt als 0,21 mm, ist die Füllpackung
+  <strong>relativ</strong> weiter vom Mittel entfernt: nur 4,46 % der
+  Packungen sind so schwer oder schwerer, bei den Hülsen sind es 8,08 %.</p>
+<pre>
+round(pnorm(1.4), 6)                 <span class="cmt"># → 0.919243</span>
+round(pnorm(10.21, 10, 0.15), 6)     <span class="cmt"># → 0.919243</span>
+</pre>
+  <p>Die letzte Zeile zeigt die Brücke: <code>pnorm</code> mit z = 1,40
+  liefert dasselbe wie <code>pnorm</code> mit x = 10,21, μ = 10 und
+  σ = 0,15. Standardisieren ändert die Fläche nicht — es verschiebt nur den
+  Maßstab auf ein universelles N(0, 1).</p>
+
+  <div class="callout achtung">
+    <span class="label">Achtung: z rechnet mit σ, nicht mit s</span>
+    <p><code>z = (x − μ)/σ</code> braucht den <strong>Parameter</strong>
+    σ der Verteilung. <code>s</code> aus der Stichprobe ist nur ein
+    Schätzwert für σ (<a href="../KM5-05-parameter-vs-schaetzwert/lesson.html">KM5-05</a>).
+    Setzt du s ein, bekommst du einen anderen Wert (im Beispiel 1,75 statt
+    1,40); der Fall „σ unbekannt, durch s ersetzt“ wird im
+    <a href="../KM7-01-mittelwertsvergleich-t-test/lesson.html">t-Test (KM7-01)</a>
+    behandelt.</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: standardisierung-z">
+    <fieldset class="frage">
+      <legend class="frage-text">Welchen z-Wert hat eine Hülse von 10,21 mm
+      bei μ = 10,00 mm und σ = 0,15 mm?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q13" value="0" data-richtig data-grund="Richtig — z = (10,21 − 10,00) / 0,15 = 0,21 / 0,15 = 1,40."> 1,40 — (10,21 − 10,00) / 0,15</label>
+        <label><input type="checkbox" name="km5-06-q13" value="1" data-grund="Falsch — 1,75 entsteht mit s = 0,12 statt mit σ = 0,15; s ist nur ein Schätzwert aus KM5-05."> 1,75 — (10,21 − 10,00) / 0,12 (mit s statt σ)</label>
+        <label><input type="checkbox" name="km5-06-q13" value="2" data-grund="Falsch — 0,21 ist die Abweichung in mm, nicht in Standardabweichungen; Schritt 2 ist die Division durch σ."> 0,21 — die Abweichung in Millimetern</label>
+        <label><input type="checkbox" name="km5-06-q13" value="3" data-grund="Falsch — hier wurde durch σ² = 0,0225 geteilt statt durch σ = 0,15."> 9,33 — (10,21 − 10,00) / 0,15²</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zur Standardisierung
+      stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q14" value="0" data-richtig data-grund="Richtig — z misst den Abstand von μ in Vielfachen der Standardabweichung σ."> z gibt an, wie viele Standardabweichungen x vom Mittelwert entfernt ist</label>
+        <label><input type="checkbox" name="km5-06-q14" value="1" data-richtig data-grund="Richtig — z ist einheitenlos; daher lassen sich Abweichungen in mm und in g überhaupt sinnvoll vergleichen."> z ist einheitenlos; deshalb lassen sich mm und g vergleichen</label>
+        <label><input type="checkbox" name="km5-06-q14" value="2" data-richtig data-grund="Richtig — die standardisierte Zufallsvariable Z = (X − μ)/σ folgt N(0, 1)."> Nach der Transformation Z = (X − μ)/σ gilt Z ~ N(0, 1)</label>
+        <label><input type="checkbox" name="km5-06-q14" value="3" data-grund="Falsch — ein z von 1,40 bedeutet 1,40 Standardabweichungen, nicht 1,40 mm; das sind hier 0,21 mm."> Ein z von 1,40 bedeutet 1,40 mm über dem Mittelwert</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Hülse 10,21 mm (z = 1,40) gegen Füllpackung
+      510,2 g (z = 1,70). Welche Aussagen stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q15" value="0" data-richtig data-grund="Richtig — 1,70σ ist weiter vom Mittel entfernt als 1,40σ; die Einheiten spielen nach der Standardisierung keine Rolle."> Die Füllpackung liegt relativ weiter vom Mittel entfernt als die Hülse</label>
+        <label><input type="checkbox" name="km5-06-q15" value="1" data-richtig data-grund="Richtig — P(Y ≥ 510,2) = 0,0446 ist kleiner als P(X ≥ 10,21) = 0,0808; die Füllpackung ist seltener so weit oben."> Die Füllpackung wird seltener überschritten als die Hülse</label>
+        <label><input type="checkbox" name="km5-06-q15" value="2" data-grund="Falsch — z-Werte sind keine Millimeter oder Gramm: 0,21 mm sind z = 1,40, 10,2 g sind z = 1,70."> Die Abweichungen entsprechen z = 0,21 und z = 10,2</label>
+        <label><input type="checkbox" name="km5-06-q15" value="3" data-grund="Falsch — erst die Standardisierung macht die Einheiten vergleichbar; danach ist die Füllpackung relativ weiter draußen."> Ohne Standardisierung wäre die Hülse die seltenere Abweichung</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussage zur Wahl von σ und s in der
+      z-Formel stimmt?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q16" value="0" data-richtig data-grund="Richtig — z = (x − μ)/σ braucht den Parameter σ; s schätzt σ nur aus der Stichprobe (KM5-05)."> z = (x − μ)/σ braucht den Prozessparameter σ; s ist nur sein Schätzwert</label>
+        <label><input type="checkbox" name="km5-06-q16" value="1" data-grund="Falsch — s liefert einen anderen Wert (1,75 statt 1,40); der Fall σ unbekannt wird im t-Test (KM7-01) behandelt."> Weil σ unbekannt ist, setzt man in z einfach s ein und rechnet unverändert</label>
+        <label><input type="checkbox" name="km5-06-q16" value="2" data-grund="Falsch — s aus zehn Teilen ist ein Schätzwert; im Beispiel ergibt s = 0,12 den z-Wert 1,75, nicht 1,40."> z mit s aus zehn Teilen ist immer derselbe Wert wie z mit σ</label>
+        <label><input type="checkbox" name="km5-06-q16" value="3" data-grund="Falsch — in die Formel gehört die Standardabweichung σ, nicht die Varianz σ²."> In z = (x − μ)/σ setzt man die Varianz σ² ein</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 6 — <code>qnorm</code>: von der Fläche zurück zum Wert</h2>
+  <p><code>pnorm</code> nimmt einen Wert und liefert eine Fläche;
+  <code>qnorm</code> geht den umgekehrten Weg. Es nimmt einen Anteil p
+  (Fläche links) und liefert den Wert x mit P(X ≤ x) = p — das
+  <strong>Quantil</strong>. So bekommst du aus einer Wahrscheinlichkeit eine
+  Grenze in Millimetern.</p>
+<pre>
+round(qnorm(c(0.025, 0.975), mean = 10, sd = 0.15), 3)
+<span class="cmt"># → 9.706 10.294 — mittlere 95 % der Hülsen</span>
+
+round(qnorm(0.95, mean = 10, sd = 0.15), 2)
+<span class="cmt"># → 10.25 — 95 % liegen darunter, 5 % darüber</span>
+
+qnorm(0.5, mean = 10, sd = 0.15)
+<span class="cmt"># → 10 — der Median ist μ</span>
+
+round(qnorm(0.975), 2)
+<span class="cmt"># → 1.96 — der z-Wert für 95-%-Bereiche in der Standardnormalverteilung</span>
+
+round(pnorm(qnorm(0.95, 10, 0.15), 10, 0.15), 2)
+<span class="cmt"># → 0.95 — qnorm und pnorm heben sich auf</span>
+</pre>
+  <p>Die mittleren 95 % liegen zwischen dem 2,5-%-Quantil und dem
+  97,5-%-Quantil: 9,706 mm bis 10,294 mm. Wer nur die obere Grenze sucht —
+  „welcher Wert wird nur in 5 % der Fälle überschritten?“ — nimmt
+  <code>qnorm(0.95, …)</code> und erhält 10,25 mm. Und die letzte Zeile zeigt:
+  <code>pnorm</code> nach <code>qnorm</code> bringt dich zur Fläche p
+  zurück.</p>
+
+  <div class="quiz" data-titel="Quiz: qnorm-quantile">
+    <fieldset class="frage">
+      <legend class="frage-text">Eine Hülse (μ = 10,00 mm, σ = 0,15 mm) wird
+      mit 95 % Wahrscheinlichkeit höchstens so groß wie welcher Wert?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q17" value="0" data-richtig data-grund="Richtig — qnorm(0.95, 10, 0.15) = 10,2467, also 10,25 mm; 95 % liegen darunter."> 10,25 mm — <code>qnorm(0.95, 10, 0.15)</code></label>
+        <label><input type="checkbox" name="km5-06-q17" value="1" data-grund="Falsch — 9,75 mm ist qnorm(0.05, 10, 0.15), die untere 5-%-Grenze, nicht die obere 95-%-Grenze."> 9,75 mm — <code>qnorm(0.05, 10, 0.15)</code></label>
+        <label><input type="checkbox" name="km5-06-q17" value="2" data-grund="Falsch — 9,71 mm ist die untere Grenze der mittleren 95 % (2,5-%-Quantil), nicht die obere 95-%-Grenze."> 9,71 mm — untere Grenze der mittleren 95 %</label>
+        <label><input type="checkbox" name="km5-06-q17" value="3" data-grund="Falsch — 10,29 mm ist die obere Grenze der mittleren 95 % (97,5-%-Quantil); dort liegen 97,5 % darunter."> 10,29 mm — obere Grenze der mittleren 95 %</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zu <code>pnorm</code> und
+      <code>qnorm</code> stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q18" value="0" data-richtig data-grund="Richtig — qnorm ist die Umkehrung von pnorm: pnorm(qnorm(0.95, …)) liefert wieder 0.95."> <code>qnorm</code> ist die Umkehrung von <code>pnorm</code>: Fläche rein, Wert heraus</label>
+        <label><input type="checkbox" name="km5-06-q18" value="1" data-richtig data-grund="Richtig — die mittleren 95 % liegen zwischen dem 2,5-%- und dem 97,5-%-Quantil."> Die mittleren 95 % erhält man mit <code>qnorm(c(0.025, 0.975), 10, 0.15)</code></label>
+        <label><input type="checkbox" name="km5-06-q18" value="2" data-grund="Falsch — qnorm(0.95, …) liefert nur die obere Grenze (10,25 mm), nicht die beiden Grenzen der mittleren 95 %."> <code>qnorm(0.95, 10, 0.15)</code> liefert die beiden Grenzen der mittleren 95 %</label>
+        <label><input type="checkbox" name="km5-06-q18" value="3" data-grund="Falsch — qnorm(0.5, 10, 0.15) liefert den Median 10 mm, nicht 0; die Fläche links von 10 mm ist 0,5."> <code>qnorm(0.5, 10, 0.15)</code> liefert 0, weil 50 % die Mitte sind</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 7 — Verteilungsgrafik: Histogramm und Dichtekurve</h2>
+  <p>Mit <code>rnorm()</code> erzeugst du eine Stichprobe aus der
+  Normalverteilung. Das Histogramm zeigt die simulierten Daten, die
+  Dichtekurve aus <code>dnorm()</code> zeigt die theoretische Verteilung.
+  Damit beide dieselbe y-Achse sprechen, wird das Histogramm auf Dichten
+  skaliert: <code>aes(y = after_stat(density))</code>. Ohne diese Skalierung
+  stünden Anzahlen gegen Dichten und die Kurve passt nicht.</p>
+<pre>
+library(tidyverse)
+
+set.seed(2029)
+daten &lt;- data.frame(laenge = rnorm(1000, mean = 10, sd = 0.15))
+
+round(mean(daten$laenge), 3)   <span class="cmt"># → 10.002</span>
+round(sd(daten$laenge), 3)     <span class="cmt"># → 0.149</span>
+
+ggplot(daten, aes(x = laenge)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 30,
+                 fill = "steelblue", colour = "white") +
+  stat_function(fun = dnorm, args = list(mean = 10, sd = 0.15),
+                linewidth = 1, colour = "darkblue") +
+  labs(x = "Länge in mm", y = "Dichte") +
+  theme_minimal()
+</pre>
+  <p>Mittelwert 10,002 und Standardabweichung 0,149 liegen nahe bei den
+  Parametern μ = 10 und σ = 0,15 — aber nicht exakt, denn das sind
+  Stichprobenwerte aus 1000 Zufallszahlen (KM5-05). Die Dichtekurve ist die
+  theoretische Glocke; die Balken streuen zufällig um sie herum. Mehr Balken
+  (<code>bins</code>) zeigen mehr Details, wenige Balken sind glatter.</p>
+
+  <div class="quiz" data-titel="Quiz: verteilungsgrafik">
+    <fieldset class="frage">
+      <legend class="frage-text">Warum steht im Histogramm
+      <code>aes(y = after_stat(density))</code>?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q19" value="0" data-richtig data-grund="Richtig — mit density sind die Balkenhöhen Dichten, die Gesamtfläche ist 1 und die dnorm-Kurve liegt auf derselben Skala."> Damit die Balkenhöhen Dichten sind und die Dichtekurve auf dieselbe Skala passt</label>
+        <label><input type="checkbox" name="km5-06-q19" value="1" data-grund="Falsch — after_stat(density) skaliert die y-Achse auf Dichten; die x-Werte werden nicht standardisiert."> Damit die x-Achse automatisch auf z-Werte standardisiert wird</label>
+        <label><input type="checkbox" name="km5-06-q19" value="2" data-grund="Falsch — das Histogramm zeigt immer die simulierte Stichprobe; die Kurve zeigt die theoretische Verteilung dazu."> Damit das Histogramm die theoretische Verteilung exakt statt der Stichprobe zeigt</label>
+        <label><input type="checkbox" name="km5-06-q19" value="3" data-grund="Falsch — absolute Anzahlen je Klasse wären die Standardeinstellung (count); density macht daraus Dichten."> Damit die Balken absolute Anzahlen je Klasse zeigen</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zum Code in Schritt 7
+      stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q20" value="0" data-richtig data-grund="Richtig — set.seed(2029) legt den Zufall fest; dieselbe Zeile liefert beim nächsten Lauf dieselben 1000 Werte."> <code>set.seed(2029)</code> macht die 1000 Zufallszahlen reproduzierbar</label>
+        <label><input type="checkbox" name="km5-06-q20" value="1" data-richtig data-grund="Richtig — die Kurve ist die Theorie (dnorm mit μ = 10, σ = 0,15), das Histogramm ist die simulierte Stichprobe."> Die Kurve zeigt die theoretische Verteilung, das Histogramm die simulierte Stichprobe</label>
+        <label><input type="checkbox" name="km5-06-q20" value="2" data-grund="Falsch — eine Stichprobe trifft μ nicht exakt; 10,002 ist normale Streuung, kein Rechenfehler."> <code>mean(daten$laenge)</code> müsste exakt 10 ergeben, sonst ist der Code falsch</label>
+        <label><input type="checkbox" name="km5-06-q20" value="3" data-grund="Falsch — sd(daten$laenge) schätzt σ aus der Stichprobe; 0,149 statt 0,15 ist normale Stichprobenschwankung."> <code>sd(daten$laenge)</code> müsste exakt 0,15 ergeben, sonst ist <code>rnorm</code> kaputt</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <h2>Schritt 8 — Normal oder binomial? Stetig oder diskret</h2>
+  <p>In <a href="../KM5-02-binomialverteilung-und-annahmeschwelle/lesson.html">KM5-02</a>
+  hast du defekte Teile gezählt: binomial, <strong>diskret</strong>, mit den
+  Parametern n und p. Bei einer Hülse misst du die Länge in mm: normal,
+  <strong>stetig</strong>, mit den Parametern μ und σ. Das ist kein Detail —
+  es entscheidet, welche Funktion du aufrufst und welche Frage du stellst.</p>
+
+  <table>
+    <tr><th>Merkmal</th><th>Binomialverteilung (KM5-02)</th>
+        <th>Normalverteilung (KM5-06)</th></tr>
+    <tr><td>Datentyp</td><td>diskret: Anzahl k = 0, 1, …, n</td>
+        <td>stetig: Messwert in mm, g, …</td></tr>
+    <tr><td>Parameter</td><td>n, p</td><td>μ, σ</td></tr>
+    <tr><td>Frage</td><td>Wie viele defekte Teile?
+        <code>dbinom</code>/<code>pbinom</code></td>
+        <td>Wie lang ist ein Teil? Fläche über <code>pnorm</code></td></tr>
+    <tr><td>Einzelwert</td><td>P(X = k) kann positiv sein
+        (z. B. 0,1068 für k = 6 bei n = 40, p = 0,10)</td>
+        <td>P(X = x) = 0; nur Intervalle haben Wahrscheinlichkeit</td></tr>
+  </table>
+
+  <p>Die beiden Verteilungen lassen sich aber verbinden. Für die M3-Hülse
+  liegt die Wahrscheinlichkeit außerhalb der Toleranz bei 0,3173:</p>
+<pre>
+round(pnorm(9.85, 10, 0.15) +
+        pnorm(10.15, 10, 0.15, lower.tail = FALSE), 4)
+<span class="cmt"># → 0.3173 — Wahrscheinlichkeit, dass eine Hülse außerhalb liegt</span>
+</pre>
+  <p>Wer jetzt 40 Hülsen prüft und zählt, wie viele außerhalb der Toleranz
+  liegen, hat wieder eine Binomialverteilung: n = 40, p = 0,3173. Die
+  Länge einer einzelnen Hülse ist normalverteilt; die <em>Anzahl</em>
+  defekter Hülsen ist binomialverteilt. Genau deshalb hat KM5-02 bei
+  „Wie viele Teile sind zwischen 9,98 und 10,02 mm?“ auf die
+  Normalverteilung verwiesen.</p>
+
+  <div class="callout tipp">
+    <span class="label">Merke: dieselbe Situation, zwei Fragen</span>
+    <p>Länge eines Teils in mm → Normalverteilung (stetig, Fläche mit
+    <code>pnorm</code>). Anzahl der Teile außerhalb der Toleranz →
+    Binomialverteilung (Zählung, <code>dbinom</code>/<code>pbinom</code>,
+    KM5-02).</p>
+  </div>
+
+  <div class="quiz" data-titel="Quiz: normal-vs-binomial">
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Zuordnungen stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q21" value="0" data-richtig data-grund="Richtig — die Anzahl defekter Teile unter 40 ist eine diskrete Zählung mit n = 40 und p; dafür gilt die Binomialverteilung (KM5-02)."> Anzahl defekter Teile unter 40 geprüften → Binomialverteilung</label>
+        <label><input type="checkbox" name="km5-06-q21" value="1" data-richtig data-grund="Richtig — die Länge in mm ist eine stetige Messgröße; dafür gilt die Normalverteilung mit μ und σ."> Länge einer Hülse in mm → Normalverteilung</label>
+        <label><input type="checkbox" name="km5-06-q21" value="2" data-grund="Falsch — die Länge selbst ist stetig und damit normalverteilt; erst die Ja/Nein-Frage in/außerhalb Toleranz wird binomial."> Länge einer Hülse in mm → Binomialverteilung, weil es nur in/außerhalb Toleranz gibt</label>
+        <label><input type="checkbox" name="km5-06-q21" value="3" data-grund="Falsch — eine Normalverteilung gilt nicht für Zählungen; die Anzahl defekter Teile ist diskret und binomialverteilt."> Anzahl defekter Teile → Normalverteilung, weil sie für Zählungen immer gilt</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zu Wahrscheinlichkeiten
+      stetiger und diskreter Verteilungen stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q22" value="0" data-richtig data-grund="Richtig — bei einer stetigen Normalverteilung ist die Wahrscheinlichkeit eines exakten Punktes 0."> Bei der Normalverteilung ist P(X = x) für jeden exakten Wert x gleich 0</label>
+        <label><input type="checkbox" name="km5-06-q22" value="1" data-richtig data-grund="Richtig — Wahrscheinlichkeiten sind Flächen unter der Dichtekurve zwischen a und b."> Bei der Normalverteilung ist P(a ≤ X ≤ b) die Fläche zwischen a und b</label>
+        <label><input type="checkbox" name="km5-06-q22" value="2" data-richtig data-grund="Richtig — bei der Binomialverteilung hat ein einzelner Zählwert k eine positive Wahrscheinlichkeit, z. B. 0,1068 für k = 6."> Bei der Binomialverteilung kann P(X = k) für ein ganzzahliges k positiv sein</label>
+        <label><input type="checkbox" name="km5-06-q22" value="3" data-grund="Falsch — dbinom gilt für diskrete Zählungen (Binomialverteilung); für die stetige Länge braucht man pnorm."> Bei der Normalverteilung berechnet man P(9,85 ≤ X ≤ 10,15) mit <code>dbinom</code></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen verbinden Normal- und
+      Binomialverteilung richtig?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q23" value="0" data-richtig data-grund="Richtig — Binomial: diskret mit n, p; Normal: stetig mit μ, σ."> Binomialverteilung: diskret, Parameter n und p; Normalverteilung: stetig, Parameter μ und σ</label>
+        <label><input type="checkbox" name="km5-06-q23" value="1" data-richtig data-grund="Richtig — pbinom rechnet die Wahrscheinlichkeit für höchstens k; pnorm die Fläche links von x."> <code>pbinom</code> rechnet mit „höchstens k“, <code>pnorm</code> mit der Fläche links von x</label>
+        <label><input type="checkbox" name="km5-06-q23" value="2" data-richtig data-grund="Richtig — die Wahrscheinlichkeit außerhalb der Toleranz (hier 0,3173) kann als p in eine Binomialverteilung für die Anzahl defekter Teile eingehen."> Die Wahrscheinlichkeit außerhalb der Toleranz kann als p in eine Binomialverteilung eingehen</label>
+        <label><input type="checkbox" name="km5-06-q23" value="3" data-richtig data-grund="Richtig — ein Messwert ist stetig (normal); eine Zählung von Ja/Nein-Ergebnissen ist diskret (binomial)."> Ein Messwert braucht die Normalverteilung, eine Ja/Nein-Zählung die Binomialverteilung</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <div class="callout tipp">
+    <span class="label">Antwort auf die Einstiegsfrage</span>
+    <p>Die Toleranz ±0,15 mm entspricht genau ±1σ. Damit liegen 68,27 % der
+    Hülsen darin und <strong>31,73 % außerhalb</strong> — für diesen Prozess
+    ist die Toleranz viel zu eng. Die Hülse mit 10,21 mm liegt
+    <strong>1,40σ</strong> über dem Mittel; nur <strong>8,08 %</strong> der
+    Hülsen sind so lang oder länger. Die Füllpackung mit 510,2 g liegt
+    <strong>1,70σ</strong> über ihrem Mittel; nur <strong>4,46 %</strong> der
+    Packungen sind so schwer oder schwerer. Obwohl 10,2 g absolut viel mehr
+    klingt als 0,21 mm, ist die Füllpackung relativ weiter draußen. Erst die
+    Standardisierung macht die beiden Einheiten vergleichbar.</p>
+  </div>
+<pre>
+round(pnorm(9.85, 10, 0.15) +
+        pnorm(10.15, 10, 0.15, lower.tail = FALSE), 4)
+<span class="cmt"># → 0.3173 — 31,7 % liegen außerhalb der Toleranz</span>
+
+round(pnorm(10.21, 10, 0.15, lower.tail = FALSE), 4)
+<span class="cmt"># → 0.0808 — Hülse mit mindestens 10,21 mm</span>
+
+round(pnorm(510.2, 500, 6, lower.tail = FALSE), 4)
+<span class="cmt"># → 0.0446 — Füllpackung mit mindestens 510,2 g</span>
+</pre>
+
+  <div class="quiz" data-titel="Quiz: einstiegsfrage-bewertet">
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zur Toleranz ±0,15 mm bei
+      μ = 10,00 mm und σ = 0,15 mm stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q24" value="0" data-richtig data-grund="Richtig — ±0,15 mm sind ±1σ; laut 68-95-99,7-Regel liegen 68,27 % darin."> Die Toleranz entspricht ±1σ; 68,27 % der Hülsen liegen darin</label>
+        <label><input type="checkbox" name="km5-06-q24" value="1" data-richtig data-grund="Richtig — 100 % − 68,27 % = 31,73 % liegen außerhalb; die Toleranz ist für den Prozess zu eng."> 31,73 % der Hülsen liegen außerhalb — die Toleranz ist zu eng</label>
+        <label><input type="checkbox" name="km5-06-q24" value="2" data-grund="Falsch — ±0,15 mm ist nur ±1σ und deckt rund 68 % ab, nicht 95 %; für 95 % bräuchte man ±0,30 mm."> Die Toleranz deckt rund 95 % der Hülsen ab, weil sie symmetrisch ist</label>
+        <label><input type="checkbox" name="km5-06-q24" value="3" data-grund="Falsch — außerhalb liegt der linke und der rechte Schwanz zusammen: 0,1587 + 0,1587 = 0,3173, nicht 0,05."> Die Wahrscheinlichkeit außerhalb der Toleranz ist 0,05, weil nur eine Seite zählt</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="frage">
+      <legend class="frage-text">Welche Aussagen zum Vergleich von 10,21 mm
+      (z = 1,40) und 510,2 g (z = 1,70) stimmen?</legend>
+      <div class="optionen">
+        <label><input type="checkbox" name="km5-06-q25" value="0" data-richtig data-grund="Richtig — 1,70σ ist weiter vom Mittel entfernt als 1,40σ; die z-Werte sind einheitenlos und damit vergleichbar."> Die Füllpackung liegt mit 1,70σ relativ weiter vom Mittel entfernt als die Hülse</label>
+        <label><input type="checkbox" name="km5-06-q25" value="1" data-richtig data-grund="Richtig — 0,0446 ist kleiner als 0,0808; die Füllpackung überschreitet ihren Wert seltener."> P(X ≥ 10,21) = 0,0808 und P(Y ≥ 510,2) = 0,0446: die Füllpackung ist seltener so weit oben</label>
+        <label><input type="checkbox" name="km5-06-q25" value="2" data-grund="Falsch — z-Werte sind einheitenlos; erst dadurch lassen sich Millimeter und Gramm sinnvoll vergleichen."> Die z-Werte lassen sich nicht vergleichen, weil mm und g verschiedene Einheiten sind</label>
+        <label><input type="checkbox" name="km5-06-q25" value="3" data-grund="Falsch — 0,21 mm sind z = 1,40, nicht außergewöhnlicher als 10,2 g mit z = 1,70; die Einheit täuscht."> 0,21 mm ist immer außergewöhnlicher als 10,2 g, weil Millimeter kleiner sind</label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section>
+  <div class="baustein">Jetzt du!</div>
+  <p><strong>1. Vorhersage zuerst: Fläche zwischen zwei Grenzen.</strong>
+  Wie wahrscheinlich liegt eine Hülse (μ = 10,00 mm, σ = 0,15 mm) zwischen
+  <strong>9,90 und 10,05 mm</strong>? Schätze zuerst mit der 68-95-Regel —
+  die Grenzen liegen bei etwa −0,67σ und +0,33σ. Prüfe dann:</p>
+<pre>
+pnorm(10.05, mean = 10, sd = 0.15) -
+  pnorm(9.90, mean = 10, sd = 0.15)
+</pre>
+  <p><strong>2. σ oder s?</strong> In KM5-05 lieferte eine Stichprobe von
+  zehn Hülsen x̄ = 10,03 mm und s = 0,12 mm. Berechne z für die obere
+  Toleranzgrenze 10,15 mm einmal mit σ = 0,15 und einmal mit s = 0,12.
+  Welcher Wert gehört in die Verteilung der einzelnen Teile — und warum?</p>
+<pre>
+(10.15 - 10) / 0.15
+(10.15 - 10) / 0.12
+</pre>
+  <p><strong>3. Simulation prüfen.</strong> Ziehe 2000 Hülsen aus
+  N(10; 0,15²) und prüfe, wie viel Prozent innerhalb von ±1σ und ±2σ
+  liegen. Entspricht das der 68-95-99,7-Regel?</p>
+<pre>
+set.seed(42)
+sim &lt;- rnorm(2000, mean = 10, sd = 0.15)
+round(c(mean(abs(sim - 10) &lt;= 0.15),
+        mean(abs(sim - 10) &lt;= 0.30)), 3)
+</pre>
+</section>
+
+<section>
+  <h2>Typische Fehler</h2>
+
+  <h3>Fehler 1 — <code>lower.tail = FALSE</code> vergessen</h3>
+<pre>
+round(pnorm(10.21, 10, 0.15), 4)
+<span class="cmt"># → 0.9192 — Anti-Beispiel: Fläche links von 10.21 mm</span>
+round(pnorm(10.21, 10, 0.15, lower.tail = FALSE), 4)
+<span class="cmt"># → 0.0808 — Fläche rechts: „mindestens 10,21 mm“</span>
+</pre>
+  <p><code>pnorm</code> zählt standardmäßig von links. Wer „mindestens“,
+  „größer als“ oder „wird überschritten“ meint, braucht
+  <code>lower.tail = FALSE</code>. Bei stetigen Verteilungen ist
+  P(X &gt; x) gleich P(X ≥ x), weil der einzelne Punkt x Wahrscheinlichkeit
+  0 hat.</p>
+
+  <h3>Fehler 2 — Dichte als Wahrscheinlichkeit lesen</h3>
+<pre>
+round(dnorm(10, 10, 0.15), 3)
+<span class="cmt"># → 2.66 — Höhe, keine Wahrscheinlichkeit</span>
+round(pnorm(10.15, 10, 0.15) - pnorm(9.85, 10, 0.15), 4)
+<span class="cmt"># → 0.6827 — Fläche, das ist die Wahrscheinlichkeit</span>
+</pre>
+  <p>2,66 ist größer als 1 und trotzdem kein Fehler: <code>dnorm</code>
+  liefert eine Dichte (Höhe pro mm), keine Wahrscheinlichkeit.
+  Wahrscheinlichkeiten sind Flächen; die ganze Fläche ist 1, ein schmales
+  Intervall hat Fläche Breite mal Höhe. Wer <code>dnorm</code> als
+  Wahrscheinlichkeit liest, bekommt Werte über 1 — ein sicheres Zeichen,
+  dass die Dichte gemeint ist.</p>
+
+  <h3>Fehler 3 — z mit s statt mit σ rechnen</h3>
+<pre>
+s &lt;- 0.12   <span class="cmt"># Schätzwert aus KM5-05, nicht der Parameter</span>
+round((10.21 - 10) / s, 2)      <span class="cmt"># → 1.75 — Anti-Beispiel</span>
+round((10.21 - 10) / 0.15, 2)   <span class="cmt"># → 1.4 — Parameter σ</span>
+</pre>
+  <p>Der z-Wert vergleicht mit dem Parameter σ der Verteilung. s aus der
+  Stichprobe ist nur ein Schätzwert für σ (KM5-05) und liefert einen anderen
+  Wert: 1,75 statt 1,40. Für die Verteilung einzelner Teile gilt σ; wer s
+  einsetzt, behandelt eine Schätzung wie einen bekannten Parameter — der
+  Fall „σ unbekannt, durch s ersetzt“ steckt im
+  <a href="../KM7-01-mittelwertsvergleich-t-test/lesson.html">t-Test (KM7-01)</a>.</p>
+
+  <h3>Fehler 4 — Überlappende Flächen doppelt zählen</h3>
+<pre>
+round(pnorm(10.15, 10, 0.15) +
+        pnorm(9.85, 10, 0.15, lower.tail = FALSE), 4)
+<span class="cmt"># → 1.6827 — Anti-Beispiel: die Mitte ist doppelt gezählt</span>
+</pre>
+  <p>Wer „innerhalb oder oberhalb“ aus zwei <code>pnorm</code>-Aufrufen
+  addiert, zählt die Fläche zwischen 9,85 und 10,15 doppelt — das Ergebnis
+  1,68 ist größer als 1 und damit unmöglich. Eine Wahrscheinlichkeit kann nie
+  größer als 1 werden; passiert das, überschneiden sich die Flächen oder du
+  hast eine Dichte als Wahrscheinlichkeit gelesen. Für „außerhalb der
+  Toleranz“ nimmst du die beiden Schwänze außen (je 0,1587, zusammen 0,3173)
+  oder 1 minus die Innenfläche.</p>
+</section>
+
+<section>
+  <h2>Zusammenfassung</h2>
+  <table>
+    <tr><th>Baustein</th><th>Das Wichtigste</th></tr>
+    <tr><td>Normalverteilung</td>
+        <td>stetig, glockenförmig; Parameter μ (Lage) und σ (Streuung);
+        Notation N(μ, σ²)</td></tr>
+    <tr><td>Dichte <code>dnorm()</code></td>
+        <td>Höhe der Kurve, keine Wahrscheinlichkeit; darf größer als 1 sein</td></tr>
+    <tr><td>Wahrscheinlichkeit</td>
+        <td>Fläche unter der Kurve; ganze Fläche ist 1;
+        P(a ≤ X ≤ b) = F(b) − F(a)</td></tr>
+    <tr><td><code>pnorm(x, mean, sd)</code></td>
+        <td>Fläche links von x = P(X ≤ x);
+        <code>lower.tail = FALSE</code> für die rechte Fläche</td></tr>
+    <tr><td>68-95-99,7-Regel</td>
+        <td>rund 68,3 / 95,4 / 99,7 % innerhalb μ ± 1σ / 2σ / 3σ;
+        Näherung, gilt für Normalverteilung, keine Garantie</td></tr>
+    <tr><td>Standardisierung</td>
+        <td>z = (x − μ)/σ; Abstand in Standardabweichungen; einheitenlos;
+        Z ~ N(0, 1)</td></tr>
+    <tr><td>σ vs. s</td>
+        <td>σ ist Parameter der Verteilung, s Schätzwert aus der Stichprobe
+        (KM5-05) — in z gehört σ</td></tr>
+    <tr><td><code>qnorm(p, mean, sd)</code></td>
+        <td>Wert x, unter dem der Anteil p liegt; Umkehrung von pnorm</td></tr>
+    <tr><td>Grafik &amp; Simulation</td>
+        <td><code>rnorm()</code> erzeugt Stichproben; Histogramm mit
+        <code>after_stat(density)</code> + <code>stat_function(dnorm)</code>;
+        <code>set.seed()</code></td></tr>
+    <tr><td>Normal vs. Binomial</td>
+        <td>stetig vs. diskret; Fläche vs. Zählwert; <code>pnorm</code> vs.
+        <code>pbinom</code>/<code>dbinom</code> (KM5-02)</td></tr>
+  </table>
+  <p><strong>Ausblick:</strong> Als Nächstes kommt die
+  <strong>Exponentialverteilung</strong> (KM5-07): Wartezeiten und
+  Ausfallzeiten, Rate λ und <code>pexp()</code>. Die Normalverteilung trägst
+  du in die Inferenz weiter: In KM6 brauchst du Quantile wie
+  <code>qnorm(0.975) = 1.96</code> für Vertrauensbereiche, und im
+  <a href="../KM7-01-mittelwertsvergleich-t-test/lesson.html">t-Test (KM7-01)</a>
+  wird σ durch s ersetzt.</p>
+</section>
+
+<section>
+  <div class="baustein">Aufgabe</div>
+  <p>Vertiefe Normalverteilung und Standardisierung mit der
+  <a href="aufgabe.md">Aufgabe KM5-06 — Normalverteilung &amp;
+  Standardisierung</a>: Flächen und z-Werte an der Hülse berechnen, einen
+  WÜ-Selbsttest zu Dichte, pnorm und qnorm lösen und das Gelernte auf eine
+  neue Produktionssituation übertragen.
+  — <strong>Abgabe:</strong> nach Vorgabe deiner Lehrperson.</p>
+</section>
+
+<details class="lehrplan">
+  <summary>Lehrplan &amp; Einordnung</summary>
+  <ul>
+    <li><strong>Lehrplan:</strong> KM5 „Statistische Grundlagen:
+      Verteilungen &amp; Schätzer“ — Lehrstoff „Statistische Grundlagen der
+      Qualitätssicherung“ und „Parameter statistischer Verteilungen und ihre
+      Schätzwerte“; Bildungs- und Lehraufgabe: die grundlegenden Funktionen,
+      mit denen Wahrscheinlichkeiten durch statistische Verteilungen
+      beschrieben werden, anwenden.</li>
+    <li><strong>KM-Bezug:</strong> Normalverteilung mit μ und σ, Dichte vs.
+      Wahrscheinlichkeit, 68-95-99,7-Regel, Standardisierung
+      z = (x − μ)/σ, <code>pnorm</code>/<code>qnorm</code>/<code>rnorm</code>,
+      Abgrenzung zur Binomialverteilung (stetig vs. diskret, KM5-02).
+      Knüpft an <a href="../KM5-05-parameter-vs-schaetzwert/lesson.html">KM5-05</a>
+      (μ/σ vs. x̄/s), <a href="../KM5-04-lage-und-streumasse/lesson.html">KM5-04</a>
+      (Lage- und Streumaße) und
+      <a href="../SA-03-daten-einlesen-deskriptiv/lesson.html">SA-03</a>
+      (deskriptive Statistik) an; grundlegend für KM6 und den t-Test in KM7-01.</li>
+    <li><strong>Runtime:</strong> R 4.5, Base-R <code>dnorm()</code>,
+      <code>pnorm()</code>, <code>qnorm()</code>, <code>rnorm()</code>;
+      tidyverse/ggplot2 für die Verteilungsgrafik
+      (<code>geom_histogram()</code>, <code>after_stat(density)</code>,
+      <code>stat_function()</code>) — sonst keine Zusatzpakete.</li>
+  </ul>
+</details>
+
+<footer class="navi">
+  <p><strong>Quelle zum Weiterlesen:</strong> Navarro,
+  <a href="https://learningstatisticswithr.com/09-probability.html">Kap. 9
+  Introduction to probability</a> und
+  <a href="https://learningstatisticswithr.com/10-estimation.html">Kap. 10
+  Estimating unknown quantities from a sample</a> (Hauptlektüre) · Anschluss:
+  <a href="../KM5-05-parameter-vs-schaetzwert/lesson.html">Lektion KM5-05 —
+  Parameter vs. Schätzwerte</a>.</p>
+  <p>Fragen? Frag Georg im Unterricht oder per Mail/Teams — keine Frage ist zu
+  klein, solange du den Code dabei hast.</p>
+  <p>Zurück: <a href="../KM5-05-parameter-vs-schaetzwert/lesson.html">Lektion
+  KM5-05 — Parameter vs. Schätzwerte</a> · Weiter:
+  <a href="../KM5-07-exponentialverteilung/lesson.html">Lektion KM5-07 —
+  Exponentialverteilung</a> · danach:
+  <a href="../KM5-04-lage-und-streumasse/lesson.html">Lektion KM5-04 —
+  Lage- &amp; Streumaße</a> · <a href="../KM6-01-boxplot-und-grafikwahl/lesson.html">KM6-01 —
+  Boxplot &amp; Grafikwahl</a></p>
+</footer>
+
+</body>
+</html>

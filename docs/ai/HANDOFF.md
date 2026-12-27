@@ -201,11 +201,12 @@ Hypergeometrisch ✅ (LR 08/09); Poisson offen.
 Didaktik-Präferenzen: kleine Häppchen, komplette Angabe bei jeder
 Wiederholung, keine neuen Begriffe ungeklärt in Aufgaben, kein LaTeX im
 Chat (teach-Skill).
-**Action:** L07 + L08 sind als öffentliche Prepared Lessons gebaut
-(`unterricht/KM5-04-lage-und-streumasse/`, `unterricht/KM5-05-parameter-vs-schaetzwert/`,
-#70); `jg3-verlauf.html` in der SVN-Ablage steht auf ✅. L05/L06 bleiben
-vorerst „noch zu bauen“; L04 Abschnitt 3 (Poisson) weiterhin teachen — LR
-und `jg3-verlauf.html` in der SVN-Ablage pflegen.
+**Action:** L05–L08 sind als öffentliche Prepared Lessons gebaut
+(`unterricht/KM5-06-normalverteilung-und-standardisierung/`,
+`KM5-07-exponentialverteilung/` #71; `KM5-04-lage-und-streumasse/`,
+`KM5-05-parameter-vs-schaetzwert/` #70); `jg3-verlauf.html` in der
+SVN-Ablage steht für 05–08 auf ✅. Offen bleibt L04 Abschnitt 3 (Poisson)
+teachen — LR und `jg3-verlauf.html` in der SVN-Ablage pflegen.
 
 ### Kommentar in `opencode-helpers/skills/lernplattform/SKILL.md` nachziehen (Observed Drift, #69)
 **Priority:** low
