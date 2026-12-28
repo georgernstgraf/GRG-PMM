@@ -1,5 +1,10 @@
 # Persistence Log
 
+## 2026-12-28
+* **Update (#66)**: [STATE.md](STATE.md) — #66-Eintrag auf Abschlussstand gebracht (Commits `2a3fc30`, `6ded48c`, `fe3df72`; Code-Review Runde 2 approved; Default-Lauf `check-links.sh --strict` Exit 0, 77 OK / 0 WARN / 0 FAIL); `generated.at`/`verified.at` nachgezogen.
+* **Update (#66, Nachtrag)**: [HANDOFF.md](HANDOFF.md) — fehlende Log-Zeile zu `fe3df72` nachgetragen: SA-08-Punkt (e) auf EDPB-Link-Ersatz statt „HTTP 500“ aktualisiert, neuer Task „Dunkelmodus: Link-Kontrast“.
+* **Update (#66, Nachtrag)**: [PITFALLS.md](PITFALLS.md) — fehlende Log-Zeile zu `fe3df72` nachgetragen: Float-Eintrag mit dem korrekten Rezept `round(abs(masse_mm - 10), 2) > 0.15` (Differenz runden, nicht den Messwert).
+
 ## 2026-12-27
 * **Creation (#68)**: `Unterlagen/build-ressourcen.py` + `unterricht/ressourcen/{glossar,videos}.html` — Generator aus `GLOSSAR.md` bzw. `lehrplan/ressourcen-youtube.md` (nicht Teil des OKF-Bundles, hier nur zur Nachvollziehbarkeit im Log).
 * **Update (#68)**: [DECISIONS.md](DECISIONS.md) — ADR „Nachschlage-Seiten generiert, konkrete Video-Tipps pro Lesson“; `sources` um #68 erweitert.

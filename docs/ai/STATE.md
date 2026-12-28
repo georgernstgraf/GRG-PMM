@@ -3,8 +3,8 @@ type: State
 title: STATE — GRG-PMM
 description: Aktueller Projektstatus — Fokus, abgeschlossene Zyklen, offene Punkte
 tags: [pmm, status]
-generated: { by: opencode/knowledge-persistence, at: 2026-12-27T12:00:00Z}
-verified: { by: opencode/knowledge-persistence, at: 2026-12-27T12:00:00Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-28T08:55:00Z}
+verified: { by: opencode/knowledge-persistence, at: 2026-12-28T08:55:00Z }
 status: stable
 sources:
   - id: issue-68
@@ -94,7 +94,7 @@ schließt, Fokus zurück), Lesson-Seite (KM7-02) regressionsfrei (☰ und ≡,
 Panel-Wechsel, Esc). Commit `0c3d877`; Pitfall in `PITFALLS.md`. Offene
 HANDOFF-Tasks, die nicht zu #67 gehören, bleiben unberührt.
 
-**KM5 Binomial: drei Voraussetzungen + Schätzwert-Abschnitt (#66 — closing, 2026-12-16):**
+**KM5 Binomial: drei Voraussetzungen + Schätzwert-Abschnitt (#66 — closing, 2026-12-28):**
 `KM5-02` lehrt die drei Voraussetzungen vollständig (zwei Ausgänge,
 konstantes p, Unabhängigkeit), den Kurzpassus „ohne Zurücklegen →
 hypergeometrisch (KM5-03)", die Quizfrage `q1` auf „drei Bedingungen"
@@ -107,14 +107,15 @@ p̂" zwischen Schritt 5 und „Jetzt du!" mit R-Einzeiler (`0.15`), Quizfrage
 „Binomial-Voraussetzungen" und p/p̂ erweitert; `PITFALLS.md`/`HANDOFF.md`
 mit Float-Falle und Folge-Tasks; kein Manifest-Touch (bestehende Lesson).
 Commits `9f415a5` (Inhalt), `9dfff11` (Wissen), `9c5187f` (Wortlaut
-„p-Dach“ in Schritt 6). Browser-Smoke am finalen Stand unabhängig wiederholt
-(Headless-Chrome per CDP: Quiz-Auswertung q1/q11/q12, Infokugel, TOC-Sprung,
-Dunkelmodus, 360 px, Druck, p̂-Darstellung) — grün. Review Runde 1
-(`6ded48c`): toter EDPS-Link in SA-08 durch die EDPB-EDPS-Joint-Opinion-
-Seite ersetzt (`check-links.sh --strict` wieder grün), KM5-02-Tafelzeilen
-per `<br>` umgebrochen (kein innerer Querscroll), Float-Rezept in
-PITFALLS/HANDOFF/STATE auf `round(abs(masse_mm - 10), 2) > 0.15` korrigiert.
-Details: DECISIONS 2026-12-16.
+„p-Dach“ in Schritt 6), `2a3fc30` (Abschlussstand). Code-Review Runde 1
+(`6ded48c`, `fe3df72`): toter EDPS-Link in SA-08 durch die EDPB-EDPS-Joint-
+Opinion-Seite ersetzt (Default-Lauf `check-links.sh --strict` Exit 0,
+77 OK / 0 WARN / 0 FAIL), KM5-02-Tafelzeilen per `<br>` umgebrochen
+(kein innerer Querscroll), Float-Rezept in PITFALLS/HANDOFF/STATE auf
+`round(abs(masse_mm - 10), 2) > 0.15` korrigiert. Code-Review Runde 2:
+approved. Browser-Smoke am finalen Stand 30/30 grün (Headless-Chrome per
+CDP: Quiz-Auswertung q1/q11/q12, Infokugel, TOC-Sprung, Dunkelmodus,
+360 px, Druck, p̂-Darstellung). Details: DECISIONS 2026-12-16.
 
 **Docs-Sidebars + Lesson-Manifest (#65 — closing, 2026-12-16):**
 Die Lernplattform hat das Docs-Sidebar-Pattern (getbootstrap.com-Nachbau in
